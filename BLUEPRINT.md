@@ -243,6 +243,11 @@ canary; model-level vs compiler-level injection counts; CI checks kept counts, h
 - 25 Nov 2026: Rifli chose Gemini as baseline author. The comparison is now a local 9B model vs a cloud model, not vs a human.
 - 25 Nov 2026: Rifli approved phase 1, the Chromium install, the witness checkpoint and the scope changes. 9b only for now: the 4b and 2b suites (and their downloads) are decided in phase 3.
 
+- 25 Nov 2026 (after phase 1 build, before any LLM run): destructive words now include logout and pay, and exclude plain "cancel" words, in all three languages. Exempt paths may end in . A script with no setup and no leading goto starts at the app start path. Test titles are generated (T01 [R4]), never model text. Partial runs are rejected.
+- 25 Nov 2026 (before any LLM run): in both arms the plan decides id, title, requirement and setup, and the scripter only writes the steps or the body. Keeps the arms paired. Free-form roots are  and .
+- 25 Nov 2026: all three apps' mutants stay sealed through phase 2, not only B and C. Sealed set sha256: edits 423dcee67544231cf84bc629dfecfc3abe7e9f5b1a789361b708b277b4d21ccd, mutant files 1d5c174399ce6886a7a21f054faa76e06c7a9ca15568ad50dd75521600843d2e.
+- 25 Nov 2026: the DSL ceiling is biased. The mutant author knew the DSL when choosing the edits, and one witness needs a trick (press Enter on a disabled button). The DSL has no disabled or pressed assertion.
+
 ## 13. Decisions for Rifli
 
 1. **Baseline author.** Decided 25 Nov 2026 by Rifli: Gemini 4 Neon writes it. `author: gemini-4-neon`; "hand-written" appears nowhere, including the CV line.
