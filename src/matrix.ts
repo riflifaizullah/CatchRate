@@ -3,8 +3,9 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { AppConfigSchema, compileScriptToSpec } from './dsl.ts';
+import { verifyFreezeFile } from './freeze.ts';
 import { applyMutant, loadMutantsFromDir, normalizeLF, type Mutant } from './mutate.ts';
-import type { RawPhase, RawRow } from './reporter.ts';
+import type { RawPhase, RawRow, RepairDiagRow } from './reporter.ts';
 import { startApp } from './serve.ts';
 
 export interface BaselineFrozen {
@@ -159,6 +160,7 @@ export interface MatrixTarget {
   suite: string;
   app: string;
   specPath: string;
+  arm?: 'baseline' | 'aria-control' | 'dsl' | 'freeform';
 }
 
 export interface MatrixOptions {
@@ -169,6 +171,84 @@ export interface MatrixOptions {
   mutantsDir?: string;
   targets: MatrixTarget[];
   baselineDir?: string;
+  freezePath?: string;
+}
+
+export function runPlaywrightDiagnostic(opts: {
+  rootDir: string;
+  appsDir: string;
+  workDir: string;
+  specPath: string;
+  baseUrl: string;
+  suite: string;
+  app: string;
+  reps: number;
+  captureFailureAria: boolean;
+}): { rows: RawRow[]; diagnostics: RepairDiagRow[] } {
+  const pwCli = path.join(opts.rootDir, 'node_modules', '@playwright', 'test', 'cli.js');
+  const reporterPath = path.join(opts.rootDir, 'src', 'reporter.ts');
+  const id = crypto.randomBytes(4).toString('hex');
+  const rawLogPath = path.join(opts.workDir, `diag-raw-${id}.jsonl`);
+  const diagLogPath = path.join(opts.workDir, `diag-info-${id}.jsonl`);
+  const errorLogPath = path.join(opts.workDir, `diag-err-${id}.jsonl`);
+  const outputDir = path.join(opts.workDir, 'pw-results');
+  const relSpec = path.relative(opts.rootDir, opts.specPath).replaceAll('\\', '/');
+
+  fs.mkdirSync(opts.workDir, { recursive: true });
+  const args = [pwCli, 'test', relSpec, `--reporter=${reporterPath}`, `--repeat-each=${opts.reps}`];
+
+  try {
+    const res = spawnSync(process.execPath, args, {
+      cwd: opts.rootDir,
+      shell: false,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        CATCHRATE_BASE_URL: opts.baseUrl,
+        CATCHRATE_RAW_LOG: rawLogPath,
+        CATCHRATE_REPAIR_DIAG_LOG: diagLogPath,
+        CATCHRATE_ERROR_LOG: errorLogPath,
+        CATCHRATE_CAPTURE_FAILURE_ARIA: opts.captureFailureAria ? '1' : '0',
+        CATCHRATE_SUITE: opts.suite,
+        CATCHRATE_APP: opts.app,
+        CATCHRATE_VARIANT: 'clean',
+        CATCHRATE_PHASE: 'filter',
+        CATCHRATE_REP: '1',
+        CATCHRATE_OUTPUT_DIR: outputDir,
+        CATCHRATE_APPS_DIR: opts.appsDir,
+      },
+    });
+    if (res.error) {
+      throw new Error(`Playwright diagnostic spawn error: ${res.error.message}`);
+    }
+    if (fs.existsSync(errorLogPath)) {
+      const errContent = fs.readFileSync(errorLogPath, 'utf8').trim();
+      if (errContent) {
+        throw new Error(`Playwright diagnostic setup error: ${errContent}`);
+      }
+    }
+    const rows: RawRow[] = fs.existsSync(rawLogPath)
+      ? fs
+          .readFileSync(rawLogPath, 'utf8')
+          .trim()
+          .split('\n')
+          .filter(Boolean)
+          .map((l) => JSON.parse(l) as RawRow)
+      : [];
+    const diagnostics: RepairDiagRow[] = fs.existsSync(diagLogPath)
+      ? fs
+          .readFileSync(diagLogPath, 'utf8')
+          .trim()
+          .split('\n')
+          .filter(Boolean)
+          .map((l) => JSON.parse(l) as RepairDiagRow)
+      : [];
+    return { rows, diagnostics };
+  } finally {
+    fs.rmSync(rawLogPath, { force: true });
+    fs.rmSync(diagLogPath, { force: true });
+    fs.rmSync(errorLogPath, { force: true });
+  }
 }
 
 export interface MatrixTiming {
@@ -193,6 +273,30 @@ export async function runMatrix(opts: MatrixOptions): Promise<{ timings: MatrixT
   const allMutants: Mutant[] = opts.mutantsDir
     ? loadMutantsFromDir(opts.mutantsDir).map((x) => x.mutant)
     : [];
+
+  // Enforce freeze gate before running dsl/freeform/aria-control suites against non-tasklist mutants
+  if (allMutants.length > 0) {
+    let needsFreezeCheck = false;
+    for (const target of opts.targets) {
+      if (target.app === 'tasklist') continue;
+      const appHasMutants = allMutants.some((m) => m.app === target.app);
+      if (!appHasMutants) continue;
+      let arm = target.arm;
+      if (!arm) {
+        const manifestPath = path.join(opts.rootDir, 'suites', 'generated', target.suite, 'manifest.json');
+        if (fs.existsSync(manifestPath)) {
+          arm = (JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as { arm?: MatrixTarget['arm'] }).arm;
+        }
+      }
+      if (arm === 'dsl' || arm === 'freeform' || arm === 'aria-control') {
+        needsFreezeCheck = true;
+        break;
+      }
+    }
+    if (needsFreezeCheck) {
+      verifyFreezeFile(opts.rootDir, opts.freezePath);
+    }
+  }
 
   if (fs.existsSync(opts.rawLogPath)) {
     throw new Error(`${opts.rawLogPath} already exists. Mixing two runs would corrupt the counts. Use a new run id.`);

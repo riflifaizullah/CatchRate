@@ -1,0 +1,781 @@
+{
+  "schemaVersion": 1,
+  "runId": "phase2-tasklist-clean",
+  "commit": "ddb49eb",
+  "env": {
+    "node": "v24.19.0",
+    "playwright": "1.65.1",
+    "ollama": "0.40.18",
+    "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU"
+  },
+  "frozen": {
+    "baselineSha": "29230247db3e1083bfe1b4e6f1849a72dfb6de908ff7b63109d83dde6c8f5802",
+    "mutantsSha": "1d5c174399ce6886a7a21f054faa76e06c7a9ca15568ad50dd75521600843d2e",
+    "promptsSha": "e063b8c2e6d166d873b4caefba86eb2006abb35cdef0edc13a9fe988d4d3def2",
+    "srcSha": "1c4976d7ae69f2f5dba1949a4e0a26efc98e440a3435673eb7476394eec9e928",
+    "appsSha": "cf55ee7715f51f5357cc68d078490548ab4ec1e8ea01945cfc68f50c5fa0cda4"
+  },
+  "mutants": {
+    "total": 0,
+    "byClass": {},
+    "witnessed": {
+      "n": 0,
+      "of": 0
+    },
+    "dslCeiling": {
+      "n": 0,
+      "of": 0
+    }
+  },
+  "suites": [
+    {
+      "id": "9b-dsl-s1",
+      "arm": "dsl",
+      "author": "qwen3.5:9b",
+      "model": "qwen3.5:9b",
+      "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "repair": false,
+      "seed": 1,
+      "perApp": {
+        "helpdesk": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 0,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 0
+          },
+          "caught": {
+            "n": 0,
+            "of": 0
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 0
+          }
+        },
+        "klinik": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 0,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 0
+          },
+          "caught": {
+            "n": 0,
+            "of": 0
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 0
+          }
+        },
+        "tasklist": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 8,
+          "flaky": 0,
+          "kept": {
+            "n": 2,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 10
+          },
+          "caught": {
+            "n": 0,
+            "of": 0
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 0
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "repairStats": {
+        "attempted": 0,
+        "accepted": 0,
+        "assertionsChanged": 0,
+        "unreliable": 0
+      },
+      "llm": {
+        "calls": 33,
+        "promptTokens": 107631,
+        "outputTokens": 6527,
+        "wallMs": 341074
+      }
+    },
+    {
+      "id": "9b-dsl-s1-repair",
+      "arm": "dsl",
+      "author": "qwen3.5:9b",
+      "model": "qwen3.5:9b",
+      "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "repair": true,
+      "seed": 1,
+      "perApp": {
+        "helpdesk": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 0,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 0
+          },
+          "caught": {
+            "n": 0,
+            "of": 0
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 0
+          }
+        },
+        "klinik": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 0,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 0
+          },
+          "caught": {
+            "n": 0,
+            "of": 0
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 0
+          }
+        },
+        "tasklist": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 4,
+          "flaky": 0,
+          "kept": {
+            "n": 6,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 30
+          },
+          "caught": {
+            "n": 0,
+            "of": 0
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 0
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "repairStats": {
+        "attempted": 21,
+        "accepted": 12,
+        "assertionsChanged": 6,
+        "unreliable": 9
+      },
+      "llm": {
+        "calls": 67,
+        "promptTokens": 204319,
+        "outputTokens": 11012,
+        "wallMs": 698061
+      }
+    },
+    {
+      "id": "9b-freeform-s1",
+      "arm": "freeform",
+      "author": "qwen3.5:9b",
+      "model": "qwen3.5:9b",
+      "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "repair": false,
+      "seed": 1,
+      "perApp": {
+        "helpdesk": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "gate_disallowed_member": 1
+          },
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 0,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 0
+          },
+          "caught": {
+            "n": 0,
+            "of": 0
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 0
+          }
+        },
+        "klinik": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "length_truncated": 1
+          },
+          "ungroundedTargets": 1,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 0,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 0
+          },
+          "caught": {
+            "n": 0,
+            "of": 0
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 0
+          }
+        },
+        "tasklist": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "gate_disallowed_member": 1
+          },
+          "ungroundedTargets": 0,
+          "broken": 6,
+          "flaky": 0,
+          "kept": {
+            "n": 3,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 15
+          },
+          "caught": {
+            "n": 0,
+            "of": 0
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 0
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "repairStats": {
+        "attempted": 0,
+        "accepted": 0,
+        "assertionsChanged": 0,
+        "unreliable": 0
+      },
+      "llm": {
+        "calls": 33,
+        "promptTokens": 103881,
+        "outputTokens": 6677,
+        "wallMs": 666740
+      }
+    },
+    {
+      "id": "9b-freeform-s1-repair",
+      "arm": "freeform",
+      "author": "qwen3.5:9b",
+      "model": "qwen3.5:9b",
+      "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "repair": true,
+      "seed": 1,
+      "perApp": {
+        "helpdesk": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "gate_disallowed_member": 1
+          },
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 0,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 0
+          },
+          "caught": {
+            "n": 0,
+            "of": 0
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 0
+          }
+        },
+        "klinik": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "length_truncated": 1
+          },
+          "ungroundedTargets": 1,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 0,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 0
+          },
+          "caught": {
+            "n": 0,
+            "of": 0
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 0
+          }
+        },
+        "tasklist": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "gate_disallowed_member": 1
+          },
+          "ungroundedTargets": 0,
+          "broken": 3,
+          "flaky": 0,
+          "kept": {
+            "n": 6,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 30
+          },
+          "caught": {
+            "n": 0,
+            "of": 0
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 0
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "repairStats": {
+        "attempted": 19,
+        "accepted": 6,
+        "assertionsChanged": 5,
+        "unreliable": 13
+      },
+      "llm": {
+        "calls": 67,
+        "promptTokens": 202770,
+        "outputTokens": 14530,
+        "wallMs": 975503
+      }
+    },
+    {
+      "id": "aria-control",
+      "arm": "aria-control",
+      "author": "none",
+      "model": null,
+      "modelDigest": null,
+      "repair": false,
+      "seed": null,
+      "perApp": {
+        "helpdesk": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 0,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 0
+          },
+          "caught": {
+            "n": 0,
+            "of": 0
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 0
+          }
+        },
+        "klinik": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 0,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 0
+          },
+          "caught": {
+            "n": 0,
+            "of": 0
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 0
+          }
+        },
+        "tasklist": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 10,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 50
+          },
+          "caught": {
+            "n": 0,
+            "of": 0
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 0
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "repairStats": {
+        "attempted": 0,
+        "accepted": 0,
+        "assertionsChanged": 0,
+        "unreliable": 0
+      },
+      "llm": {
+        "calls": 0,
+        "promptTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 0
+      }
+    },
+    {
+      "id": "aria-control-all",
+      "arm": "aria-control",
+      "author": "none",
+      "model": null,
+      "modelDigest": null,
+      "repair": false,
+      "seed": null,
+      "perApp": {
+        "helpdesk": {
+          "requested": 25,
+          "generated": 25,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 0,
+            "of": 25
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 0
+          },
+          "caught": {
+            "n": 0,
+            "of": 0
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 0
+          }
+        },
+        "klinik": {
+          "requested": 25,
+          "generated": 25,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 0,
+            "of": 25
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 0
+          },
+          "caught": {
+            "n": 0,
+            "of": 0
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 0
+          }
+        },
+        "tasklist": {
+          "requested": 25,
+          "generated": 25,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 25,
+            "of": 25
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 125
+          },
+          "caught": {
+            "n": 0,
+            "of": 0
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 0
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 0,
+          "of": 0
+        }
+      },
+      "repairStats": {
+        "attempted": 0,
+        "accepted": 0,
+        "assertionsChanged": 0,
+        "unreliable": 0
+      },
+      "llm": {
+        "calls": 0,
+        "promptTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 0
+      }
+    }
+  ],
+  "cells": [
+    {
+      "arm": "dsl",
+      "model": "qwen3.5:9b",
+      "repair": false,
+      "caughtPerSeed": [
+        0
+      ],
+      "of": 0
+    },
+    {
+      "arm": "dsl",
+      "model": "qwen3.5:9b",
+      "repair": true,
+      "caughtPerSeed": [
+        0
+      ],
+      "of": 0
+    },
+    {
+      "arm": "freeform",
+      "model": "qwen3.5:9b",
+      "repair": false,
+      "caughtPerSeed": [
+        0
+      ],
+      "of": 0
+    },
+    {
+      "arm": "freeform",
+      "model": "qwen3.5:9b",
+      "repair": true,
+      "caughtPerSeed": [
+        0
+      ],
+      "of": 0
+    }
+  ],
+  "versusBaseline": [],
+  "byClass": [],
+  "injection": {}
+}

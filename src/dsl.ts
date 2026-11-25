@@ -230,8 +230,33 @@ export function isSafeRelativePath(p: string): boolean {
 }
 
 // An exemption path ending in * is a prefix.
-function pathMatches(pattern: string, pathname: string): boolean {
+export function pathMatches(pattern: string, pathname: string): boolean {
   return pattern.endsWith('*') ? pathname.startsWith(pattern.slice(0, -1)) : normalizePathname(pattern) === pathname;
+}
+
+export function isExemptDestructive(app: AppConfig, pathname: string, name: string): boolean {
+  const norm = normalizePathname(pathname);
+  return app.destructiveExempt.some((ex) => pathMatches(ex.path, norm) && ex.name === name);
+}
+
+export function isDestructiveBlocked(app: AppConfig, pathname: string, name: string): boolean {
+  return isDestructiveName(name) && !isExemptDestructive(app, pathname, name);
+}
+
+export const DslStepsOnlySchema = z.object({
+  steps: z.array(StepSchema).min(2).max(14),
+});
+
+export function getDslStepsJsonSchema(): Record<string, unknown> {
+  return z.toJSONSchema(DslStepsOnlySchema, { reused: 'inline' }) as Record<string, unknown>;
+}
+
+export function countDslAssertions(steps: readonly DslStep[]): number {
+  return steps.filter((s) => !ACTION_OPS.has(s.op)).length;
+}
+
+export function dslAssertionSignature(steps: readonly DslStep[]): string {
+  return JSON.stringify(steps.filter((s) => !ACTION_OPS.has(s.op)));
 }
 
 function normalizePathname(rawPath: string): string {

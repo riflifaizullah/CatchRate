@@ -1,0 +1,52 @@
+{
+  "id": "9b-freeform-s1-repair",
+  "arm": "freeform",
+  "author": "qwen3.5:9b",
+  "model": "qwen3.5:9b",
+  "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "ollamaVersion": "0.40.18",
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "repair": true,
+  "seed": 1,
+  "perApp": {
+    "tasklist": {
+      "requested": 10,
+      "generated": 9,
+      "rejected": {
+        "gate_disallowed_member": 1
+      },
+      "ungroundedTargets": 0,
+      "planFailures": 0
+    },
+    "helpdesk": {
+      "requested": 10,
+      "generated": 9,
+      "rejected": {
+        "gate_disallowed_member": 1
+      },
+      "ungroundedTargets": 0,
+      "planFailures": 0
+    },
+    "klinik": {
+      "requested": 10,
+      "generated": 9,
+      "rejected": {
+        "length_truncated": 1
+      },
+      "ungroundedTargets": 1,
+      "planFailures": 0
+    }
+  },
+  "repairStats": {
+    "attempted": 19,
+    "accepted": 6,
+    "assertionsChanged": 5,
+    "unreliable": 13
+  },
+  "llm": {
+    "calls": 67,
+    "promptTokens": 202770,
+    "outputTokens": 14530,
+    "wallMs": 975503
+  }
+}

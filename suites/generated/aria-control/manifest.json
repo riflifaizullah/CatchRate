@@ -1,0 +1,29 @@
+{
+  "id": "aria-control",
+  "arm": "aria-control",
+  "author": "none",
+  "model": null,
+  "modelDigest": null,
+  "repair": false,
+  "seed": null,
+  "perApp": {
+    "tasklist": {
+      "requested": 10,
+      "generated": 10,
+      "rejected": {},
+      "ungroundedTargets": 0
+    },
+    "helpdesk": {
+      "requested": 10,
+      "generated": 10,
+      "rejected": {},
+      "ungroundedTargets": 0
+    },
+    "klinik": {
+      "requested": 10,
+      "generated": 10,
+      "rejected": {},
+      "ungroundedTargets": 0
+    }
+  }
+}

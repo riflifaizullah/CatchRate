@@ -1,0 +1,625 @@
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":982}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":1099}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":4071}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3478}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3801}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"action","ms":3616}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"action","ms":403}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3378}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":270}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"action","ms":3350}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3333}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":389}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"action","ms":3184}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3379}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3172}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3553}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"action","ms":284}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3249}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":235}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"action","ms":3313}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3222}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":342}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"action","ms":3151}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3305}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3127}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"action","ms":270}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3648}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3288}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"action","ms":3281}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":435}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":319}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3404}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3424}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3598}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"action","ms":3269}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"action","ms":293}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3247}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3270}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":359}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"action","ms":3325}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3299}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":405}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"action","ms":3213}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3448}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3159}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3517}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3265}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"action","ms":418}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"action","ms":3312}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3252}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":1165}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":1204}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":1717}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":760}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":658}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":713}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":534}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":728}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":327}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":490}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":577}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":508}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3631}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3660}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3367}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3242}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":672}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":302}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":250}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3655}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3318}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3219}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3296}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":365}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3387}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3281}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":291}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":259}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3236}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3394}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3234}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3352}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":298}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3365}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3244}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":355}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":327}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3173}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3333}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3246}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3357}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":288}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3543}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3282}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":313}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":225}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3201}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3324}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3280}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3195}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":310}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3324}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3248}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3210}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3282}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":558}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":563}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":545}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":363}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":377}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":429}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":498}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":458}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":421}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":428}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":421}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":305}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":372}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":493}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":357}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":656}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":746}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":963}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":1286}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":310}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"action","ms":318}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3350}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3756}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3632}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":362}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":440}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":488}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":477}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":1098}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":311}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"action","ms":230}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3633}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3587}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3195}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":346}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":315}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":294}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":339}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":939}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":180}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"action","ms":137}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3422}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3539}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3141}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":276}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":292}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":288}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":364}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":1019}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":253}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"action","ms":213}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3502}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3341}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3149}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":359}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":343}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":456}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":557}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":1043}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3601}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":254}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3842}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":225}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3225}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"action","ms":351}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":1244}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":640}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":786}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":599}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":366}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":376}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":291}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":274}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":259}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":466}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":339}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":1189}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":284}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":362}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":365}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":253}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":1121}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":362}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":296}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":344}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":306}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":184}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":359}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":302}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":1072}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":337}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":154}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":1033}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":472}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":352}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":529}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":531}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":291}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":344}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":220}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":268}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":331}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3469}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3161}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3200}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":475}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":278}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":171}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3260}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":288}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":438}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3166}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":294}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":243}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":273}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":318}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":195}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":280}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3268}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3299}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":297}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3152}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":261}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":256}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3182}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":322}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":274}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":290}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3300}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3167}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":344}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":271}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3204}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":351}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":286}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":197}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":274}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3366}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3189}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3228}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":718}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":710}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":822}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":428}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":558}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":402}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":338}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":240}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":413}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":507}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":492}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":493}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":351}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":384}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":257}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":315}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":397}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":417}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":370}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":365}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":244}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":317}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":376}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":405}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":399}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":373}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":262}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":310}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":398}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":375}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":534}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":648}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":620}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":394}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":394}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":409}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":380}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":494}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":400}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":412}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":531}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":605}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":629}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":402}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":427}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":407}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":419}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":557}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":408}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":435}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":557}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":649}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":753}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":395}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":452}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":397}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":458}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":438}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":470}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":645}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":446}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":490}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":403}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":457}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":399}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":493}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":710}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":529}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":504}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":511}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":416}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":593}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":586}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":527}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":486}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":549}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":529}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":718}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":465}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":418}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":428}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":487}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":508}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":355}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":372}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":376}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":354}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":334}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":475}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":372}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":443}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":513}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":555}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":363}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":408}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":414}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":421}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":417}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":566}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":407}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":270}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":338}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":273}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":291}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":300}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":308}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":301}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":465}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":281}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":329}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":309}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":317}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":385}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":364}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":391}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":342}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":399}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":416}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":605}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":330}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":358}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":291}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":412}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":556}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":477}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":641}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":504}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":456}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":468}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":566}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":1307}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":1398}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":1541}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":603}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":600}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":660}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":875}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":541}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":576}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":519}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":579}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":617}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":618}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":503}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":538}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":431}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":508}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":455}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":540}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":690}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":703}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":759}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":1105}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":772}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":818}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":590}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":607}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":667}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":395}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":404}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":354}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":438}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":418}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":446}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":611}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":426}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":405}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":420}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":398}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":483}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":472}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":485}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":456}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":330}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":338}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":373}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":362}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":404}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":407}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":361}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":381}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":411}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":327}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":302}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":380}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":366}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":497}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":324}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":354}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":339}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":379}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":354}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":344}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":476}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":331}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":315}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":359}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":342}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":348}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":368}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":400}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":366}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":406}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":400}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":424}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":348}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":364}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":289}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":327}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":364}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":366}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":422}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":360}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":287}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":289}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":283}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":280}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":307}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":297}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":468}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":288}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":317}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":260}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":264}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":248}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":273}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":291}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":333}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":327}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":312}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":304}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":350}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":452}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":426}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":673}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":626}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":316}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":354}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":411}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":296}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":325}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":315}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":406}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":283}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":289}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":276}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":297}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":264}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":276}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":302}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":294}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":268}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":318}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":316}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":288}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":514}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":485}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":517}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":303}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":355}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":361}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":360}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":323}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":301}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":331}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":290}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":298}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":294}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":266}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":312}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":324}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":318}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":316}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":244}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":259}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":260}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":289}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":321}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":296}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":317}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":354}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":245}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":286}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":360}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":430}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":340}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":327}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":372}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":377}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":376}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":352}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":349}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":528}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":315}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":329}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":310}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":333}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":323}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":309}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":311}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":328}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":290}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":361}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":388}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":331}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":268}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":318}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":319}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":387}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":450}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":330}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":293}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":291}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":305}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":298}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":296}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":301}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":459}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":269}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":262}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":284}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":270}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":266}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":260}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":263}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":286}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":277}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":324}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":318}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":286}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":260}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":216}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":251}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":315}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":358}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":260}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":299}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":280}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":281}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":275}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":271}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":385}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":267}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":245}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":243}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":287}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":305}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":254}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":213}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":221}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":249}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":238}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":277}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":297}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":299}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":273}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":272}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":249}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":280}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":280}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":310}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":305}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":448}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":302}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":301}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":299}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":333}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":313}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":328}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":490}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":294}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":268}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":269}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":272}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":282}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":274}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":273}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":352}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":329}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":320}

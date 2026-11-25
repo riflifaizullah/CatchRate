@@ -84,6 +84,20 @@ export const test = base.extend({
     });
     await use(context);
   },
+  page: async ({ page }, use, testInfo) => {
+    await use(page);
+    if (process.env.CATCHRATE_CAPTURE_FAILURE_ARIA === '1' && testInfo.status !== testInfo.expectedStatus) {
+      try {
+        const snap = (await page.locator('body').ariaSnapshot({ timeout: 2000 })).replaceAll('\r\n', '\n');
+        await testInfo.attach('failure-aria-snapshot', {
+          body: Buffer.from(snap, 'utf8'),
+          contentType: 'text/plain',
+        });
+      } catch {
+        // page may already be closed
+      }
+    }
+  },
 });
 
 export { expect };
