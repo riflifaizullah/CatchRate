@@ -1,0 +1,27 @@
+{
+  "id": "F-01",
+  "app": "miniapp",
+  "class": "logic",
+  "requirement": "R1",
+  "author": "fixture",
+  "description": "Wrong initial price displayed",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "<p id=\"price\">Price: 10</p>",
+      "replace": "<p id=\"price\">Price: 99</p>"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "W-F01",
+      "title": "Initial price is 10",
+      "requirement": "R1",
+      "steps": [
+        { "op": "goto", "path": "/" },
+        { "op": "expectText", "text": "Price: 10" }
+      ]
+    }
+  }
+}

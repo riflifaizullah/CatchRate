@@ -1,0 +1,16 @@
+{
+  "id": "helpdesk",
+  "startPaths": ["/login", "/tickets"],
+  "setups": {
+    "login": [
+      { "op": "goto", "path": "/login" },
+      { "op": "fill", "role": "textbox", "name": "Email", "value": "agent@desklite.local" },
+      { "op": "fill", "role": "textbox", "name": "Password", "value": "desk-pass-2026" },
+      { "op": "click", "role": "button", "name": "Sign in" }
+    ]
+  },
+  "destructiveExempt": [
+    { "path": "/tickets", "name": "Delete" },
+    { "path": "/tickets", "name": "Clear filters" }
+  ]
+}

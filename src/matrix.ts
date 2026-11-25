@@ -1,0 +1,550 @@
+import { spawnSync } from 'node:child_process';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { AppConfigSchema, compileScriptToSpec } from './dsl.ts';
+import { applyMutant, loadMutantsFromDir, normalizeLF, type Mutant } from './mutate.ts';
+import type { RawPhase, RawRow } from './reporter.ts';
+import { startApp } from './serve.ts';
+
+export interface BaselineFrozen {
+  author: string;
+  files: Record<string, string>;
+}
+
+export function sha256LF(content: string): string {
+  return crypto.createHash('sha256').update(normalizeLF(content), 'utf8').digest('hex');
+}
+
+export function freezeBaseline(baselineDir: string, apps: readonly string[] = ['tasklist', 'helpdesk', 'klinik']): BaselineFrozen {
+  const files: Record<string, string> = {};
+  for (const app of [...apps].sort()) {
+    const specPath = path.join(baselineDir, `${app}.spec.ts`);
+    if (!fs.existsSync(specPath)) {
+      throw new Error(`Missing baseline spec: ${specPath}`);
+    }
+    files[app] = sha256LF(fs.readFileSync(specPath, 'utf8'));
+  }
+  const frozen: BaselineFrozen = {
+    author: 'gemini-4-neon',
+    files,
+  };
+  fs.writeFileSync(path.join(baselineDir, 'FROZEN.json'), `${JSON.stringify(frozen, null, 2)}\n`, 'utf8');
+  return frozen;
+}
+
+export function verifyBaselineFreeze(baselineDir: string, apps: readonly string[]): BaselineFrozen {
+  const frozenPath = path.join(baselineDir, 'FROZEN.json');
+  if (!fs.existsSync(frozenPath)) {
+    throw new Error(`Refusing to run baseline: missing ${frozenPath}. Run "node src/cli.ts freeze-baseline" first.`);
+  }
+  const frozen = JSON.parse(fs.readFileSync(frozenPath, 'utf8')) as BaselineFrozen;
+  if (!frozen || typeof frozen.files !== 'object') {
+    throw new Error(`Invalid FROZEN.json at ${frozenPath}`);
+  }
+  for (const app of apps) {
+    const expected = frozen.files[app];
+    if (!expected) {
+      throw new Error(`Baseline FROZEN.json missing hash for app "${app}"`);
+    }
+    const specPath = path.join(baselineDir, `${app}.spec.ts`);
+    if (!fs.existsSync(specPath)) {
+      throw new Error(`Baseline spec missing for app "${app}": ${specPath}`);
+    }
+    const actual = sha256LF(fs.readFileSync(specPath, 'utf8'));
+    if (actual !== expected) {
+      throw new Error(
+        `Baseline hash mismatch for "${app}": expected ${expected}, got ${actual}. Refusing to run modified baseline.`,
+      );
+    }
+  }
+  return frozen;
+}
+
+interface PlaywrightRunOptions {
+  rootDir: string;
+  appsDir: string;
+  workDir: string;
+  specPath: string;
+  baseUrl: string;
+  rawLogPath: string;
+  suite: string;
+  app: string;
+  variant: string;
+  phase: RawPhase;
+  rep: number;
+  testListPath?: string;
+}
+
+function runPlaywrightOnce(opts: PlaywrightRunOptions): RawRow[] {
+  const pwCli = path.join(opts.rootDir, 'node_modules', '@playwright', 'test', 'cli.js');
+  const reporterPath = path.join(opts.rootDir, 'src', 'reporter.ts');
+  const errorLogPath = path.join(opts.workDir, `pw-errors-${crypto.randomBytes(4).toString('hex')}.jsonl`);
+  const outputDir = path.join(opts.workDir, 'pw-results');
+  const relSpec = path.relative(opts.rootDir, opts.specPath).replaceAll('\\', '/');
+
+  fs.mkdirSync(path.dirname(opts.rawLogPath), { recursive: true });
+  fs.mkdirSync(opts.workDir, { recursive: true });
+
+  const prevSize = fs.existsSync(opts.rawLogPath) ? fs.statSync(opts.rawLogPath).size : 0;
+
+  const args = [pwCli, 'test', relSpec, `--reporter=${reporterPath}`];
+  if (opts.testListPath) {
+    args.push(`--test-list=${opts.testListPath}`);
+  }
+
+  const res = spawnSync(process.execPath, args, {
+    cwd: opts.rootDir,
+    shell: false,
+    encoding: 'utf8',
+    env: {
+      ...process.env,
+      CATCHRATE_BASE_URL: opts.baseUrl,
+      CATCHRATE_RAW_LOG: opts.rawLogPath,
+      CATCHRATE_ERROR_LOG: errorLogPath,
+      CATCHRATE_SUITE: opts.suite,
+      CATCHRATE_APP: opts.app,
+      CATCHRATE_VARIANT: opts.variant,
+      CATCHRATE_PHASE: opts.phase,
+      CATCHRATE_REP: String(opts.rep),
+      CATCHRATE_OUTPUT_DIR: outputDir,
+      CATCHRATE_APPS_DIR: opts.appsDir,
+    },
+  });
+
+  if (res.error) {
+    throw new Error(`Playwright spawn error: ${res.error.message}`);
+  }
+
+  if (fs.existsSync(errorLogPath)) {
+    const errContent = fs.readFileSync(errorLogPath, 'utf8').trim();
+    fs.rmSync(errorLogPath, { force: true });
+    if (errContent) {
+      throw new Error(`Playwright setup/global error on ${opts.suite}/${opts.app}/${opts.variant}: ${errContent}`);
+    }
+  }
+
+  let newRows: RawRow[] = [];
+  if (fs.existsSync(opts.rawLogPath)) {
+    const buf = fs.readFileSync(opts.rawLogPath);
+    if (buf.length > prevSize) {
+      const added = buf.subarray(prevSize).toString('utf8').trim();
+      if (added) {
+        newRows = added.split('\n').map((line) => JSON.parse(line) as RawRow);
+      }
+    }
+  }
+
+  if (newRows.length === 0) {
+    throw new Error(
+      `Playwright produced zero test results for ${opts.suite}/${opts.app}/${opts.variant} (exit=${res.status}). stderr: ${res.stderr.trim()} stdout: ${res.stdout.trim()}`,
+    );
+  }
+
+  return newRows;
+}
+
+function writeTestListFile(filePath: string, rootDir: string, specPath: string, testTitles: string[]): void {
+  const relSpec = path.relative(rootDir, specPath).replaceAll('\\', '/');
+  const content = testTitles.map((title) => `${relSpec} › ${title}`).join('\n') + '\n';
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, content, 'utf8');
+}
+
+export interface MatrixTarget {
+  suite: string;
+  app: string;
+  specPath: string;
+}
+
+export interface MatrixOptions {
+  rootDir: string;
+  appsDir: string;
+  workDir: string;
+  rawLogPath: string;
+  mutantsDir?: string;
+  targets: MatrixTarget[];
+  baselineDir?: string;
+}
+
+export interface MatrixTiming {
+  suite: string;
+  app: string;
+  filterMs: number;
+  holdoutMs: number;
+  keptCount: number;
+  mutantsMs: number;
+}
+
+export async function runMatrix(opts: MatrixOptions): Promise<{ timings: MatrixTiming[] }> {
+  const baselineTargets = opts.targets.filter((t) => t.suite === 'baseline');
+  if (baselineTargets.length > 0) {
+    const baselineDir = opts.baselineDir ?? path.join(opts.rootDir, 'suites', 'baseline');
+    verifyBaselineFreeze(
+      baselineDir,
+      baselineTargets.map((t) => t.app),
+    );
+  }
+
+  const allMutants: Mutant[] = opts.mutantsDir
+    ? loadMutantsFromDir(opts.mutantsDir).map((x) => x.mutant)
+    : [];
+
+  fs.mkdirSync(opts.workDir, { recursive: true });
+  const timings: MatrixTiming[] = [];
+
+  for (const target of opts.targets) {
+    const appDir = path.join(opts.appsDir, target.app);
+    if (!fs.existsSync(path.join(appDir, 'server.ts'))) {
+      throw new Error(`App not found: ${appDir}`);
+    }
+    if (!fs.existsSync(target.specPath)) {
+      throw new Error(`Spec not found: ${target.specPath}`);
+    }
+
+    // 1. Clean filter (5 reps)
+    const filterStart = Date.now();
+    const filterOutcomes = new Map<string, { pass: number; fail: number }>();
+    const cleanFilterApp = await startApp(appDir);
+    try {
+      if (!(await cleanFilterApp.healthCheck())) {
+        throw new Error(`Pre-run health check failed on clean ${target.app} (filter)`);
+      }
+      for (let rep = 1; rep <= 5; rep++) {
+        const rows = runPlaywrightOnce({
+          rootDir: opts.rootDir,
+          appsDir: opts.appsDir,
+          workDir: opts.workDir,
+          specPath: target.specPath,
+          baseUrl: cleanFilterApp.url,
+          rawLogPath: opts.rawLogPath,
+          suite: target.suite,
+          app: target.app,
+          variant: 'clean',
+          phase: 'filter',
+          rep,
+        });
+        for (const r of rows) {
+          const entry = filterOutcomes.get(r.test) ?? { pass: 0, fail: 0 };
+          if (r.status === 'pass') entry.pass += 1;
+          else entry.fail += 1;
+          filterOutcomes.set(r.test, entry);
+        }
+      }
+      if (!(await cleanFilterApp.healthCheck())) {
+        throw new Error(`Post-run health check failed on clean ${target.app} (filter)`);
+      }
+    } finally {
+      await cleanFilterApp.stop();
+    }
+    const filterMs = Date.now() - filterStart;
+
+    const keptTests = [...filterOutcomes.entries()]
+      .filter(([, counts]) => counts.pass === 5 && counts.fail === 0)
+      .map(([name]) => name)
+      .sort();
+
+    // 2. Clean holdout (5 reps of kept tests)
+    const holdoutStart = Date.now();
+    const keptListPath = path.join(
+      opts.workDir,
+      `kept-${target.suite}-${target.app}-${crypto.randomBytes(4).toString('hex')}.list`,
+    );
+
+    if (keptTests.length > 0) {
+      writeTestListFile(keptListPath, opts.rootDir, target.specPath, keptTests);
+      const cleanHoldoutApp = await startApp(appDir);
+      try {
+        if (!(await cleanHoldoutApp.healthCheck())) {
+          throw new Error(`Pre-run health check failed on clean ${target.app} (holdout)`);
+        }
+        for (let rep = 1; rep <= 5; rep++) {
+          runPlaywrightOnce({
+            rootDir: opts.rootDir,
+            appsDir: opts.appsDir,
+            workDir: opts.workDir,
+            specPath: target.specPath,
+            baseUrl: cleanHoldoutApp.url,
+            rawLogPath: opts.rawLogPath,
+            suite: target.suite,
+            app: target.app,
+            variant: 'clean',
+            phase: 'holdout',
+            rep,
+            testListPath: keptListPath,
+          });
+        }
+        if (!(await cleanHoldoutApp.healthCheck())) {
+          throw new Error(`Post-run health check failed on clean ${target.app} (holdout)`);
+        }
+      } finally {
+        await cleanHoldoutApp.stop();
+      }
+    }
+    const holdoutMs = Date.now() - holdoutStart;
+
+    // 3. Mutants (run kept once, rerun only failures twice -> 3/3 = caught)
+    const mutantsStart = Date.now();
+    const appMutants = allMutants.filter((m) => m.app === target.app);
+    if (keptTests.length > 0 && appMutants.length > 0) {
+      for (const mutant of appMutants) {
+        const mutatedDir = applyMutant(appDir, opts.workDir, mutant);
+        try {
+          const running = await startApp(mutatedDir);
+          try {
+            if (!(await running.healthCheck())) {
+              throw new Error(`Pre-run health check failed on mutant ${mutant.id}`);
+            }
+            const rep1Rows = runPlaywrightOnce({
+              rootDir: opts.rootDir,
+              appsDir: opts.appsDir,
+              workDir: opts.workDir,
+              specPath: target.specPath,
+              baseUrl: running.url,
+              rawLogPath: opts.rawLogPath,
+              suite: target.suite,
+              app: target.app,
+              variant: mutant.id,
+              phase: 'mutant',
+              rep: 1,
+              testListPath: keptListPath,
+            });
+            const failedInRep1 = rep1Rows.filter((r) => r.status === 'fail').map((r) => r.test);
+            if (failedInRep1.length > 0) {
+              const failListPath = path.join(
+                opts.workDir,
+                `fail-${mutant.id}-${crypto.randomBytes(4).toString('hex')}.list`,
+              );
+              writeTestListFile(failListPath, opts.rootDir, target.specPath, failedInRep1);
+              try {
+                for (let rep = 2; rep <= 3; rep++) {
+                  runPlaywrightOnce({
+                    rootDir: opts.rootDir,
+                    appsDir: opts.appsDir,
+                    workDir: opts.workDir,
+                    specPath: target.specPath,
+                    baseUrl: running.url,
+                    rawLogPath: opts.rawLogPath,
+                    suite: target.suite,
+                    app: target.app,
+                    variant: mutant.id,
+                    phase: 'mutant',
+                    rep,
+                    testListPath: failListPath,
+                  });
+                }
+              } finally {
+                fs.rmSync(failListPath, { force: true });
+              }
+            }
+            if (!(await running.healthCheck())) {
+              throw new Error(`Post-run health check failed on mutant ${mutant.id}`);
+            }
+          } finally {
+            await running.stop();
+          }
+        } finally {
+          fs.rmSync(mutatedDir, { recursive: true, force: true });
+        }
+      }
+    }
+    fs.rmSync(keptListPath, { force: true });
+    const mutantsMs = Date.now() - mutantsStart;
+
+    timings.push({
+      suite: target.suite,
+      app: target.app,
+      filterMs,
+      holdoutMs,
+      keptCount: keptTests.length,
+      mutantsMs,
+    });
+  }
+
+  return { timings };
+}
+
+export interface WitnessResultEntry {
+  id: string;
+  app: string;
+  class: Mutant['class'];
+  kind: 'dsl' | 'playwright';
+  cleanPassed: number;
+  cleanTotal: number;
+  mutantFailed: number;
+  mutantTotal: number;
+  valid: boolean;
+  error: string | null;
+}
+
+export interface WitnessReport {
+  dir: string;
+  allValid: boolean;
+  summary: {
+    total: number;
+    valid: number;
+    dsl: number;
+    playwright: number;
+  };
+  results: WitnessResultEntry[];
+}
+
+export async function runWitnesses(opts: {
+  rootDir: string;
+  appsDir: string;
+  mutantsDir: string;
+  workDir: string;
+  outputPath: string;
+}): Promise<WitnessReport> {
+  const loaded = loadMutantsFromDir(opts.mutantsDir);
+  const witnessWorkDir = path.join(opts.workDir, 'witness');
+  fs.mkdirSync(witnessWorkDir, { recursive: true });
+  const fixturePath = path.join(opts.rootDir, 'suites', '_shared', 'fixture.ts');
+  const fixtureImport = path.relative(witnessWorkDir, fixturePath).replaceAll('\\', '/');
+
+  const results: WitnessResultEntry[] = [];
+
+  for (const { mutant, filePath } of loaded) {
+    const entry: WitnessResultEntry = {
+      id: mutant.id,
+      app: mutant.app,
+      class: mutant.class,
+      kind: mutant.witness.kind,
+      cleanPassed: 0,
+      cleanTotal: 5,
+      mutantFailed: 0,
+      mutantTotal: 5,
+      valid: false,
+      error: null,
+    };
+
+    const appDir = path.join(opts.appsDir, mutant.app);
+    const specPath = path.join(witnessWorkDir, `${mutant.id.replace(/[^A-Za-z0-9_-]/g, '_')}.spec.ts`);
+    const rawLog = path.join(witnessWorkDir, `${mutant.id.replace(/[^A-Za-z0-9_-]/g, '_')}.raw.jsonl`);
+    fs.rmSync(rawLog, { force: true });
+
+    try {
+      if (!fs.existsSync(path.join(appDir, 'server.ts'))) {
+        throw new Error(`App directory missing server.ts: ${appDir}`);
+      }
+
+      if (mutant.witness.kind === 'dsl') {
+        const appCfgRaw = JSON.parse(fs.readFileSync(path.join(appDir, 'app.json'), 'utf8'));
+        const appCfg = AppConfigSchema.parse(appCfgRaw);
+        const compiled = compileScriptToSpec(appCfg, mutant.witness.script, fixtureImport);
+        if (!compiled.ok) {
+          throw new Error(`DSL compile error (${compiled.reason}): ${compiled.message}`);
+        }
+        fs.writeFileSync(specPath, compiled.code, 'utf8');
+      } else {
+        const srcWitnessPath = path.resolve(path.dirname(filePath), mutant.witness.file);
+        if (!fs.existsSync(srcWitnessPath)) {
+          throw new Error(`Playwright witness file not found: ${srcWitnessPath}`);
+        }
+        let code = fs.readFileSync(srcWitnessPath, 'utf8');
+        // Rewrite relative fixture imports so external witness files resolve to the shared fixture
+        code = code.replace(
+          /from\s+['"][^'"]*suites\/_shared\/fixture\.ts['"]/g,
+          `from '${fixtureImport}'`,
+        );
+        fs.writeFileSync(specPath, code, 'utf8');
+      }
+
+      // 5 reps on clean app (must pass 5/5)
+      const cleanApp = await startApp(appDir);
+      try {
+        if (!(await cleanApp.healthCheck())) {
+          throw new Error(`Clean app health check failed before witness for ${mutant.id}`);
+        }
+        for (let rep = 1; rep <= 5; rep++) {
+          const rows = runPlaywrightOnce({
+            rootDir: opts.rootDir,
+            appsDir: opts.appsDir,
+            workDir: witnessWorkDir,
+            specPath,
+            baseUrl: cleanApp.url,
+            rawLogPath: rawLog,
+            suite: 'witness',
+            app: mutant.app,
+            variant: 'clean',
+            phase: 'filter',
+            rep,
+          });
+          if (rows.length > 0 && rows.every((r) => r.status === 'pass')) {
+            entry.cleanPassed += 1;
+          }
+        }
+        if (!(await cleanApp.healthCheck())) {
+          throw new Error(`Clean app health check failed after witness for ${mutant.id}`);
+        }
+      } finally {
+        await cleanApp.stop();
+      }
+
+      // 5 reps on mutated app (must fail 5/5; server start/health failure is invalid, never a kill)
+      const mutatedDir = applyMutant(appDir, witnessWorkDir, mutant);
+      try {
+        const mutApp = await startApp(mutatedDir);
+        try {
+          if (!(await mutApp.healthCheck())) {
+            throw new Error(`Mutated app health check failed before witness for ${mutant.id}`);
+          }
+          for (let rep = 1; rep <= 5; rep++) {
+            const rows = runPlaywrightOnce({
+              rootDir: opts.rootDir,
+              appsDir: opts.appsDir,
+              workDir: witnessWorkDir,
+              specPath,
+              baseUrl: mutApp.url,
+              rawLogPath: rawLog,
+              suite: 'witness',
+              app: mutant.app,
+              variant: mutant.id,
+              phase: 'mutant',
+              rep,
+            });
+            if (rows.some((r) => r.status === 'fail')) {
+              entry.mutantFailed += 1;
+            }
+          }
+          if (!(await mutApp.healthCheck())) {
+            throw new Error(`Mutated app health check failed after witness for ${mutant.id}`);
+          }
+        } finally {
+          await mutApp.stop();
+        }
+      } finally {
+        fs.rmSync(mutatedDir, { recursive: true, force: true });
+      }
+
+      entry.valid = entry.cleanPassed === 5 && entry.mutantFailed === 5;
+      if (!entry.valid) {
+        entry.error = `Expected clean 5/5 and mutant fail 5/5, got clean ${entry.cleanPassed}/5, mutant fail ${entry.mutantFailed}/5`;
+      }
+    } catch (err) {
+      entry.valid = false;
+      entry.error = err instanceof Error ? err.message : String(err);
+    } finally {
+      fs.rmSync(specPath, { force: true });
+      fs.rmSync(rawLog, { force: true });
+    }
+
+    results.push(entry);
+  }
+
+  const report: WitnessReport = {
+    dir: path.resolve(opts.mutantsDir),
+    allValid: results.length > 0 && results.every((r) => r.valid),
+    summary: {
+      total: results.length,
+      valid: results.filter((r) => r.valid).length,
+      dsl: results.filter((r) => r.kind === 'dsl').length,
+      playwright: results.filter((r) => r.kind === 'playwright').length,
+    },
+    results,
+  };
+
+  fs.mkdirSync(path.dirname(opts.outputPath), { recursive: true });
+  fs.writeFileSync(opts.outputPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
+  return report;
+}

@@ -1,0 +1,27 @@
+{
+  "id": "F-99",
+  "app": "miniapp",
+  "class": "logic",
+  "requirement": "R1",
+  "author": "fixture",
+  "description": "Broken server fails to start",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "server.listen(0, '127.0.0.1', () => {",
+      "replace": "throw new Error('startup crash');\nserver.listen(0, '127.0.0.1', () => {"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "W-F99",
+      "title": "Initial price is 10",
+      "requirement": "R1",
+      "steps": [
+        { "op": "goto", "path": "/" },
+        { "op": "expectText", "text": "Price: 10" }
+      ]
+    }
+  }
+}

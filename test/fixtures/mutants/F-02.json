@@ -1,0 +1,19 @@
+{
+  "id": "F-02",
+  "app": "miniapp",
+  "class": "ui-state",
+  "requirement": "R2",
+  "author": "fixture",
+  "description": "Increment button missing",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "<button id=\"inc\" type=\"button\">Add one</button>",
+      "replace": "<span>Disabled</span>"
+    }
+  ],
+  "witness": {
+    "kind": "playwright",
+    "file": "F-02.witness.spec.ts"
+  }
+}

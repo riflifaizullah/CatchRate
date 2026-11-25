@@ -1,0 +1,36 @@
+{
+  "dir": "C:\\Users\\rifli\\Music\\Project\\AI PROJECTS\\CatchRate\\test\\fixtures\\mutants",
+  "allValid": true,
+  "summary": {
+    "total": 2,
+    "valid": 2,
+    "dsl": 1,
+    "playwright": 1
+  },
+  "results": [
+    {
+      "id": "F-01",
+      "app": "miniapp",
+      "class": "logic",
+      "kind": "dsl",
+      "cleanPassed": 5,
+      "cleanTotal": 5,
+      "mutantFailed": 5,
+      "mutantTotal": 5,
+      "valid": true,
+      "error": null
+    },
+    {
+      "id": "F-02",
+      "app": "miniapp",
+      "class": "ui-state",
+      "kind": "playwright",
+      "cleanPassed": 5,
+      "cleanTotal": 5,
+      "mutantFailed": 5,
+      "mutantTotal": 5,
+      "valid": true,
+      "error": null
+    }
+  ]
+}

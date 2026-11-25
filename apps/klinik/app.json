@@ -1,0 +1,22 @@
+{
+  "id": "klinik",
+  "startPaths": ["/", "/book"],
+  "setups": {
+    "langEn": [
+      { "op": "goto", "path": "/" },
+      { "op": "click", "role": "button", "name": "English" }
+    ],
+    "langMs": [
+      { "op": "goto", "path": "/" },
+      { "op": "click", "role": "button", "name": "Bahasa Melayu" }
+    ]
+  },
+  "destructiveExempt": [
+    { "path": "/", "name": "Batalkan" },
+    { "path": "/", "name": "Ya, Batalkan" },
+    { "path": "/", "name": "Batal" },
+    { "path": "/", "name": "Ya, Batal" },
+    { "path": "/", "name": "Cancel" },
+    { "path": "/", "name": "Yes, Cancel" }
+  ]
+}

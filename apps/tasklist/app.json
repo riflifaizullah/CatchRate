@@ -1,0 +1,10 @@
+{
+  "id": "tasklist",
+  "startPaths": ["/", "/summary"],
+  "setups": {},
+  "destructiveExempt": [
+    { "path": "/", "name": "Delete" },
+    { "path": "/", "name": "Clear bought" },
+    { "path": "/", "name": "Reset filters" }
+  ]
+}
