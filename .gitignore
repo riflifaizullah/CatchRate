@@ -1,0 +1,9 @@
+node_modules/
+.work/
+test-results/
+playwright-report/
+*.log
+# private planning notes
+IDEA_BRIEF.md
+START_PROMPT.md
+PROPOSAL.md
