@@ -389,7 +389,6 @@ export interface WitnessResultEntry {
 }
 
 export interface WitnessReport {
-  dir: string;
   allValid: boolean;
   summary: {
     total: number;
@@ -539,7 +538,6 @@ export async function runWitnesses(opts: {
   }
 
   const report: WitnessReport = {
-    dir: path.resolve(opts.mutantsDir),
     allValid: results.length > 0 && results.every((r) => r.valid),
     summary: {
       total: results.length,
