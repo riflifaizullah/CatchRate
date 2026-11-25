@@ -17,6 +17,9 @@ export function sha256LF(content: string): string {
 }
 
 export function freezeBaseline(baselineDir: string, apps: readonly string[] = ['tasklist', 'helpdesk', 'klinik']): BaselineFrozen {
+  if (fs.existsSync(path.join(baselineDir, 'FROZEN.json'))) {
+    throw new Error(`Baseline is already frozen in ${baselineDir}. Delete FROZEN.json by hand to refreeze, and log why.`);
+  }
   const files: Record<string, string> = {};
   for (const app of [...apps].sort()) {
     const specPath = path.join(baselineDir, `${app}.spec.ts`);
@@ -72,7 +75,8 @@ interface PlaywrightRunOptions {
   app: string;
   variant: string;
   phase: RawPhase;
-  rep: number;
+  firstRep: number;
+  reps: number;
   testListPath?: string;
 }
 
@@ -88,7 +92,7 @@ function runPlaywrightOnce(opts: PlaywrightRunOptions): RawRow[] {
 
   const prevSize = fs.existsSync(opts.rawLogPath) ? fs.statSync(opts.rawLogPath).size : 0;
 
-  const args = [pwCli, 'test', relSpec, `--reporter=${reporterPath}`];
+  const args = [pwCli, 'test', relSpec, `--reporter=${reporterPath}`, `--repeat-each=${opts.reps}`];
   if (opts.testListPath) {
     args.push(`--test-list=${opts.testListPath}`);
   }
@@ -106,7 +110,7 @@ function runPlaywrightOnce(opts: PlaywrightRunOptions): RawRow[] {
       CATCHRATE_APP: opts.app,
       CATCHRATE_VARIANT: opts.variant,
       CATCHRATE_PHASE: opts.phase,
-      CATCHRATE_REP: String(opts.rep),
+      CATCHRATE_REP: String(opts.firstRep),
       CATCHRATE_OUTPUT_DIR: outputDir,
       CATCHRATE_APPS_DIR: opts.appsDir,
     },
@@ -190,6 +194,9 @@ export async function runMatrix(opts: MatrixOptions): Promise<{ timings: MatrixT
     ? loadMutantsFromDir(opts.mutantsDir).map((x) => x.mutant)
     : [];
 
+  if (fs.existsSync(opts.rawLogPath)) {
+    throw new Error(`${opts.rawLogPath} already exists. Mixing two runs would corrupt the counts. Use a new run id.`);
+  }
   fs.mkdirSync(opts.workDir, { recursive: true });
   const timings: MatrixTiming[] = [];
 
@@ -202,6 +209,12 @@ export async function runMatrix(opts: MatrixOptions): Promise<{ timings: MatrixT
       throw new Error(`Spec not found: ${target.specPath}`);
     }
 
+    // A suite whose every script was rejected has no tests. Playwright treats that as an error, here it is a zero.
+    if (!/\btest\(/.test(fs.readFileSync(target.specPath, 'utf8'))) {
+      timings.push({ suite: target.suite, app: target.app, filterMs: 0, holdoutMs: 0, keptCount: 0, mutantsMs: 0 });
+      continue;
+    }
+
     // 1. Clean filter (5 reps)
     const filterStart = Date.now();
     const filterOutcomes = new Map<string, { pass: number; fail: number }>();
@@ -210,26 +223,25 @@ export async function runMatrix(opts: MatrixOptions): Promise<{ timings: MatrixT
       if (!(await cleanFilterApp.healthCheck())) {
         throw new Error(`Pre-run health check failed on clean ${target.app} (filter)`);
       }
-      for (let rep = 1; rep <= 5; rep++) {
-        const rows = runPlaywrightOnce({
-          rootDir: opts.rootDir,
-          appsDir: opts.appsDir,
-          workDir: opts.workDir,
-          specPath: target.specPath,
-          baseUrl: cleanFilterApp.url,
-          rawLogPath: opts.rawLogPath,
-          suite: target.suite,
-          app: target.app,
-          variant: 'clean',
-          phase: 'filter',
-          rep,
-        });
-        for (const r of rows) {
-          const entry = filterOutcomes.get(r.test) ?? { pass: 0, fail: 0 };
-          if (r.status === 'pass') entry.pass += 1;
-          else entry.fail += 1;
-          filterOutcomes.set(r.test, entry);
-        }
+      const rows = runPlaywrightOnce({
+        rootDir: opts.rootDir,
+        appsDir: opts.appsDir,
+        workDir: opts.workDir,
+        specPath: target.specPath,
+        baseUrl: cleanFilterApp.url,
+        rawLogPath: opts.rawLogPath,
+        suite: target.suite,
+        app: target.app,
+        variant: 'clean',
+        phase: 'filter',
+        firstRep: 1,
+        reps: 5,
+      });
+      for (const r of rows) {
+        const entry = filterOutcomes.get(r.test) ?? { pass: 0, fail: 0 };
+        if (r.status === 'pass') entry.pass += 1;
+        else entry.fail += 1;
+        filterOutcomes.set(r.test, entry);
       }
       if (!(await cleanFilterApp.healthCheck())) {
         throw new Error(`Post-run health check failed on clean ${target.app} (filter)`);
@@ -258,22 +270,21 @@ export async function runMatrix(opts: MatrixOptions): Promise<{ timings: MatrixT
         if (!(await cleanHoldoutApp.healthCheck())) {
           throw new Error(`Pre-run health check failed on clean ${target.app} (holdout)`);
         }
-        for (let rep = 1; rep <= 5; rep++) {
-          runPlaywrightOnce({
-            rootDir: opts.rootDir,
-            appsDir: opts.appsDir,
-            workDir: opts.workDir,
-            specPath: target.specPath,
-            baseUrl: cleanHoldoutApp.url,
-            rawLogPath: opts.rawLogPath,
-            suite: target.suite,
-            app: target.app,
-            variant: 'clean',
-            phase: 'holdout',
-            rep,
-            testListPath: keptListPath,
-          });
-        }
+        runPlaywrightOnce({
+          rootDir: opts.rootDir,
+          appsDir: opts.appsDir,
+          workDir: opts.workDir,
+          specPath: target.specPath,
+          baseUrl: cleanHoldoutApp.url,
+          rawLogPath: opts.rawLogPath,
+          suite: target.suite,
+          app: target.app,
+          variant: 'clean',
+          phase: 'holdout',
+          firstRep: 1,
+          reps: 5,
+          testListPath: keptListPath,
+        });
         if (!(await cleanHoldoutApp.healthCheck())) {
           throw new Error(`Post-run health check failed on clean ${target.app} (holdout)`);
         }
@@ -306,7 +317,8 @@ export async function runMatrix(opts: MatrixOptions): Promise<{ timings: MatrixT
               app: target.app,
               variant: mutant.id,
               phase: 'mutant',
-              rep: 1,
+              firstRep: 1,
+              reps: 1,
               testListPath: keptListPath,
             });
             const failedInRep1 = rep1Rows.filter((r) => r.status === 'fail').map((r) => r.test);
@@ -317,22 +329,21 @@ export async function runMatrix(opts: MatrixOptions): Promise<{ timings: MatrixT
               );
               writeTestListFile(failListPath, opts.rootDir, target.specPath, failedInRep1);
               try {
-                for (let rep = 2; rep <= 3; rep++) {
-                  runPlaywrightOnce({
-                    rootDir: opts.rootDir,
-                    appsDir: opts.appsDir,
-                    workDir: opts.workDir,
-                    specPath: target.specPath,
-                    baseUrl: running.url,
-                    rawLogPath: opts.rawLogPath,
-                    suite: target.suite,
-                    app: target.app,
-                    variant: mutant.id,
-                    phase: 'mutant',
-                    rep,
-                    testListPath: failListPath,
-                  });
-                }
+                runPlaywrightOnce({
+                  rootDir: opts.rootDir,
+                  appsDir: opts.appsDir,
+                  workDir: opts.workDir,
+                  specPath: target.specPath,
+                  baseUrl: running.url,
+                  rawLogPath: opts.rawLogPath,
+                  suite: target.suite,
+                  app: target.app,
+                  variant: mutant.id,
+                  phase: 'mutant',
+                  firstRep: 2,
+                  reps: 2,
+                  testListPath: failListPath,
+                });
               } finally {
                 fs.rmSync(failListPath, { force: true });
               }
@@ -456,24 +467,22 @@ export async function runWitnesses(opts: {
         if (!(await cleanApp.healthCheck())) {
           throw new Error(`Clean app health check failed before witness for ${mutant.id}`);
         }
-        for (let rep = 1; rep <= 5; rep++) {
-          const rows = runPlaywrightOnce({
-            rootDir: opts.rootDir,
-            appsDir: opts.appsDir,
-            workDir: witnessWorkDir,
-            specPath,
-            baseUrl: cleanApp.url,
-            rawLogPath: rawLog,
-            suite: 'witness',
-            app: mutant.app,
-            variant: 'clean',
-            phase: 'filter',
-            rep,
-          });
-          if (rows.length > 0 && rows.every((r) => r.status === 'pass')) {
-            entry.cleanPassed += 1;
-          }
-        }
+        const rows = runPlaywrightOnce({
+          rootDir: opts.rootDir,
+          appsDir: opts.appsDir,
+          workDir: witnessWorkDir,
+          specPath,
+          baseUrl: cleanApp.url,
+          rawLogPath: rawLog,
+          suite: 'witness',
+          app: mutant.app,
+          variant: 'clean',
+          phase: 'filter',
+          firstRep: 1,
+          reps: 5,
+        });
+        if (rows.length !== 5) throw new Error(`Witness ${mutant.id} must contain exactly one test`);
+        entry.cleanPassed = rows.filter((r) => r.status === 'pass').length;
         if (!(await cleanApp.healthCheck())) {
           throw new Error(`Clean app health check failed after witness for ${mutant.id}`);
         }
@@ -489,24 +498,21 @@ export async function runWitnesses(opts: {
           if (!(await mutApp.healthCheck())) {
             throw new Error(`Mutated app health check failed before witness for ${mutant.id}`);
           }
-          for (let rep = 1; rep <= 5; rep++) {
-            const rows = runPlaywrightOnce({
-              rootDir: opts.rootDir,
-              appsDir: opts.appsDir,
-              workDir: witnessWorkDir,
-              specPath,
-              baseUrl: mutApp.url,
-              rawLogPath: rawLog,
-              suite: 'witness',
-              app: mutant.app,
-              variant: mutant.id,
-              phase: 'mutant',
-              rep,
-            });
-            if (rows.some((r) => r.status === 'fail')) {
-              entry.mutantFailed += 1;
-            }
-          }
+          const rows = runPlaywrightOnce({
+            rootDir: opts.rootDir,
+            appsDir: opts.appsDir,
+            workDir: witnessWorkDir,
+            specPath,
+            baseUrl: mutApp.url,
+            rawLogPath: rawLog,
+            suite: 'witness',
+            app: mutant.app,
+            variant: mutant.id,
+            phase: 'mutant',
+            firstRep: 1,
+            reps: 5,
+          });
+          entry.mutantFailed = rows.filter((r) => r.status === 'fail').length;
           if (!(await mutApp.healthCheck())) {
             throw new Error(`Mutated app health check failed after witness for ${mutant.id}`);
           }

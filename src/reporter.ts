@@ -72,7 +72,7 @@ export default class CatchRateReporter implements Reporter {
       test: test.title,
       variant: this.variant,
       phase: this.phase,
-      rep: this.rep,
+      rep: this.rep + test.repeatEachIndex,
       status: result.status === 'passed' ? 'pass' : 'fail',
       failKind: classifyFailKind(result),
       ms: Math.round(result.duration),

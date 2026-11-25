@@ -146,6 +146,39 @@ export interface MetricsInput {
 const FILTER_REPS = 5;
 const MUTANT_REPS = 3;
 
+// A crashed or partial run must not read as "bug missed".
+export function assertCompleteRows(rows: RawRow[], manifests: SuiteManifest[], mutants: Mutant[]): void {
+  const repsOf = new Map<string, RawRow[]>();
+  for (const r of rows) {
+    const key = JSON.stringify([r.suite, r.app, r.phase, r.variant, r.test]);
+    repsOf.set(key, [...(repsOf.get(key) ?? []), r]);
+  }
+  const get = (...key: string[]) => repsOf.get(JSON.stringify(key)) ?? [];
+  const check = (got: RawRow[], want: number, label: string) => {
+    const reps = got.map((r) => r.rep).sort((a, b) => a - b);
+    if (reps.length !== want || reps.some((rep, i) => rep !== i + 1)) {
+      throw new Error(`Incomplete run: ${label} has repetitions [${reps.join(',')}], expected 1..${want}`);
+    }
+  };
+  for (const { id } of manifests) {
+    const tests = new Set(
+      rows.filter((r) => r.suite === id && r.phase === 'filter').map((r) => JSON.stringify([r.app, r.test])),
+    );
+    for (const key of tests) {
+      const [app, name] = JSON.parse(key) as [string, string];
+      const filter = get(id, app, 'filter', 'clean', name);
+      check(filter, FILTER_REPS, `${id}/${app}/${name} filter`);
+      if (filter.some((r) => r.status === 'fail')) continue;
+      check(get(id, app, 'holdout', 'clean', name), FILTER_REPS, `${id}/${app}/${name} holdout`);
+      for (const m of mutants.filter((x) => x.app === app)) {
+        const got = get(id, app, 'mutant', m.id, name);
+        const first = got.find((r) => r.rep === 1);
+        check(got, first?.status === 'fail' ? MUTANT_REPS : 1, `${id}/${app}/${name} on ${m.id}`);
+      }
+    }
+  }
+}
+
 function sortObjectKeys<T>(record: Record<string, T>): Record<string, T> {
   const out: Record<string, T> = {};
   for (const key of Object.keys(record).sort()) {
@@ -166,15 +199,10 @@ export function computeMetrics(input: MetricsInput): MetricsReport {
     byClassCounts[m.class] = (byClassCounts[m.class] ?? 0) + 1;
   }
 
-  const witnessList = input.witnessResults ?? [];
-  const witnessedCount =
-    witnessList.length > 0
-      ? witnessList.filter((w) => w.valid).length
-      : 0;
-  const dslCeilingCount =
-    witnessList.length > 0
-      ? witnessList.filter((w) => w.valid && w.kind === 'dsl').length
-      : sortedMutants.filter((m) => m.witness.kind === 'dsl').length;
+  const mutantIds = new Set(sortedMutants.map((m) => m.id));
+  const witnessList = (input.witnessResults ?? []).filter((w) => mutantIds.has(w.id));
+  const witnessedCount = witnessList.filter((w) => w.valid).length;
+  const dslCeilingCount = witnessList.filter((w) => w.valid && w.kind === 'dsl').length;
 
   const devMutants = sortedMutants.filter((m) => m.app === 'tasklist');
   const heldOutMutants = sortedMutants.filter((m) => m.app !== 'tasklist');
@@ -394,7 +422,7 @@ export function computeMetrics(input: MetricsInput): MetricsReport {
     commit: input.commit,
     env: {
       node: input.env?.node ?? process.version,
-      playwright: input.env?.playwright ?? '1.65.1',
+      playwright: input.env?.playwright ?? '',
       ollama: input.env?.ollama ?? '',
       gpu: input.env?.gpu ?? '',
     },

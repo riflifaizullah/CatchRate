@@ -9,7 +9,7 @@ import {
   type MatrixTarget,
   type WitnessReport,
 } from './matrix.ts';
-import { computeMetrics, type SuiteManifest, type WitnessSummaryItem } from './metrics.ts';
+import { assertCompleteRows, computeMetrics, type SuiteManifest, type WitnessSummaryItem } from './metrics.ts';
 import { loadMutantsFromDir } from './mutate.ts';
 import type { RawRow } from './reporter.ts';
 
@@ -61,6 +61,17 @@ function getGitCommit(): string {
   }
 }
 
+function getPlaywrightVersion(): string {
+  return JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'node_modules', '@playwright', 'test', 'package.json'), 'utf8'))
+    .version as string;
+}
+
+function loadWitnessResults(file: string): WitnessSummaryItem[] | undefined {
+  if (!fs.existsSync(file)) return undefined;
+  const parsed = JSON.parse(fs.readFileSync(file, 'utf8')) as WitnessReport;
+  return parsed.results.map((r) => ({ id: r.id, kind: r.kind, valid: r.valid }));
+}
+
 function printWitnessTable(report: WitnessReport): void {
   const header = ['ID', 'App', 'Class', 'Kind', 'Clean', 'MutantFail', 'Status'];
   const rows = report.results.map((r) => [
@@ -91,7 +102,7 @@ function resolveSuiteSpec(suite: string, app: string): string {
   return path.join(ROOT_DIR, 'suites', 'generated', suite, `${app}.spec.ts`);
 }
 
-function loadSuiteManifest(suite: string): SuiteManifest {
+function loadSuiteManifest(suite: string, allowMissing = false): SuiteManifest {
   if (suite === 'baseline') {
     const frozenPath = path.join(ROOT_DIR, 'suites', 'baseline', 'FROZEN.json');
     const author = fs.existsSync(frozenPath)
@@ -111,6 +122,7 @@ function loadSuiteManifest(suite: string): SuiteManifest {
   if (fs.existsSync(manifestPath)) {
     return JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as SuiteManifest;
   }
+  if (!allowMissing) throw new Error(`Suite "${suite}" has no ${manifestPath}`);
   return {
     id: suite,
     arm: 'dsl',
@@ -204,14 +216,17 @@ async function main(): Promise<void> {
           .map((l) => JSON.parse(l) as RawRow)
       : [];
     const mutants = mutantsDir && fs.existsSync(mutantsDir) ? loadMutantsFromDir(mutantsDir).map((x) => x.mutant) : [];
-    const manifests = suites.map(loadSuiteManifest);
+    const manifests = suites.map((s) => loadSuiteManifest(s, specOverride !== undefined));
+    assertCompleteRows(rows, manifests, mutants);
     const metrics = computeMetrics({
       runId,
       commit: getGitCommit(),
+      env: { playwright: getPlaywrightVersion() },
       frozen: { baselineSha: getBaselineSha() },
       rows,
       manifests,
       mutants,
+      witnessResults: loadWitnessResults(path.join(ROOT_DIR, 'results', 'witness.json')),
     });
     const metricsPath = path.join(resultDir, 'metrics.json');
     fs.writeFileSync(metricsPath, `${JSON.stringify(metrics, null, 2)}\n`, 'utf8');
@@ -242,17 +257,15 @@ async function main(): Promise<void> {
       .filter(Boolean)
       .map((line) => JSON.parse(line) as RawRow);
     const suiteIds = [...new Set(rows.map((r) => r.suite))].sort();
-    const manifests = suiteIds.map(loadSuiteManifest);
+    const manifests = suiteIds.map((s) => loadSuiteManifest(s));
     const mutants = mutantsDir ? loadMutantsFromDir(mutantsDir).map((x) => x.mutant) : [];
-    let witnessResults: WitnessSummaryItem[] | undefined;
-    if (witnessPath && fs.existsSync(path.resolve(witnessPath))) {
-      const parsed = JSON.parse(fs.readFileSync(path.resolve(witnessPath), 'utf8')) as WitnessReport;
-      witnessResults = parsed.results.map((r) => ({ id: r.id, kind: r.kind, valid: r.valid }));
-    }
+    const witnessResults = witnessPath ? loadWitnessResults(path.resolve(witnessPath)) : undefined;
+    assertCompleteRows(rows, manifests, mutants);
 
     const report = computeMetrics({
       runId,
       commit: getGitCommit(),
+      env: { playwright: getPlaywrightVersion() },
       frozen: { baselineSha: getBaselineSha() },
       rows,
       manifests,

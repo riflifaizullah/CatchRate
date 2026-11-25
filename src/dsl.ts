@@ -172,6 +172,8 @@ export const AppConfigSchema = z.object({
   id: z.string().min(1),
   startPaths: z.array(z.string().min(1)).min(1),
   setups: z.record(z.string(), z.array(ActionStepSchema)),
+  // Path the app shows after a setup finishes (a setup can end in a redirect the compiler cannot see).
+  setupLanding: z.record(z.string(), z.string().min(1)).optional(),
   destructiveExempt: z.array(
     z.object({
       path: z.string().min(1),
@@ -199,21 +201,19 @@ const DESTRUCTIVE_WORDS_RE = new RegExp(
   '\\b(?:' +
     [
       // English
-      'delete', 'remove', 'destroy', 'drop', 'purge', 'wipe', 'erase', 'reset',
-      'clear', 'revoke', 'terminate', 'deactivate', 'archive', 'truncate', 'uninstall', 'format', 'kill',
+      'delete', 'remove', 'destroy', 'drop', 'purge', 'wipe', 'erase', 'reset', 'clear', 'deactivate',
+      'logout', 'log\\s+out', 'sign\\s+out', 'pay', 'purchase',
       // Indonesian
-      'hapus', 'buang', 'kosongkan', 'batalkan', 'musnahkan', 'bersihkan', 'cabut', 'nonaktifkan',
+      'hapus', 'buang', 'kosongkan', 'musnahkan', 'nonaktifkan', 'keluar', 'bayar', 'setel\\s+ulang',
       // Malay
-      'padam', 'batal', 'hapuskan', 'singkir', 'musnah', 'nyahaktif',
+      'padam', 'padamkan', 'hapuskan', 'singkir', 'musnah', 'nyahaktif', 'set\\s+semula',
     ].join('|') +
     ')\\b',
   'i',
 );
 
-const DESTRUCTIVE_PHRASES_RE = /\b(?:setel\s+ulang|set\s+semula)\b/i;
-
 export function isDestructiveName(name: string): boolean {
-  return DESTRUCTIVE_WORDS_RE.test(name) || DESTRUCTIVE_PHRASES_RE.test(name);
+  return DESTRUCTIVE_WORDS_RE.test(name);
 }
 
 export function isSafeRelativePath(p: string): boolean {
@@ -227,6 +227,11 @@ export function isSafeRelativePath(p: string): boolean {
   } catch {
     return false;
   }
+}
+
+// An exemption path ending in * is a prefix.
+function pathMatches(pattern: string, pathname: string): boolean {
+  return pattern.endsWith('*') ? pathname.startsWith(pattern.slice(0, -1)) : normalizePathname(pattern) === pathname;
 }
 
 function normalizePathname(rawPath: string): string {
@@ -246,7 +251,7 @@ export function createAppScriptSchema(app: AppConfig) {
     id: z.string().min(1),
     title: z.string().min(1),
     requirement: z.enum(REQUIREMENTS),
-    setup: z.enum(setupNames).optional(),
+    setup: z.enum(setupNames),
     steps: z.array(StepSchema).min(2).max(14),
   });
 }
@@ -382,7 +387,7 @@ function emitStepLines(step: DslStep): string[] {
   }
 }
 
-export function validateAndCompileScript(app: AppConfig, raw: unknown): CompileScriptResult {
+export function validateAndCompileScript(app: AppConfig, raw: unknown, index = 0): CompileScriptResult {
   const parsed = BaseScriptSchema.safeParse(raw);
   if (!parsed.success) {
     return {
@@ -430,6 +435,9 @@ export function validateAndCompileScript(app: AppConfig, raw: unknown): CompileS
     }
   }
 
+  const landing = setupName !== 'none' ? app.setupLanding?.[setupName] : undefined;
+  if (landing) currentPath = normalizePathname(landing);
+
   for (const step of script.steps) {
     if (step.op === 'goto' || step.op === 'expectUrl') {
       if (!isSafeRelativePath(step.path)) {
@@ -442,25 +450,31 @@ export function validateAndCompileScript(app: AppConfig, raw: unknown): CompileS
       if (step.op === 'goto') {
         currentPath = normalizePathname(step.path);
       }
-    } else if (step.op === 'click') {
-      if (isDestructiveName(step.name)) {
+    } else if (step.op === 'click' || step.op === 'press') {
+      if (step.name !== undefined && isDestructiveName(step.name)) {
         const exempt = app.destructiveExempt.some(
-          (ex) => normalizePathname(ex.path) === currentPath && ex.name === step.name,
+          (ex) => pathMatches(ex.path, currentPath) && ex.name === step.name,
         );
         if (!exempt) {
           return {
             ok: false,
             reason: 'destructive_target',
-            message: `Destructive click "${step.name}" is not exempt on path "${currentPath}"`,
+            message: `Destructive target "${step.name}" is not exempt on path "${currentPath}"`,
           };
         }
       }
     }
   }
 
-  const testTitle = `${script.id} [${script.requirement}] ${script.title}`;
+  // Titles key every result row and the Playwright test list, so they never come from the model.
+  const testTitle = `T${String(index + 1).padStart(2, '0')} [${script.requirement}]`;
   const lines: string[] = [];
-  lines.push(`test(${jsString(testTitle)}, async ({ page }) => {`);
+  lines.push(
+    `test(${jsString(testTitle)}, { annotation: { type: 'title', description: ${jsString(script.title)} } }, async ({ page }) => {`,
+  );
+  if (setupName === 'none' && script.steps[0].op !== 'goto') {
+    lines.push(`  await page.goto(${jsString(app.startPaths[0])});`);
+  }
   if (setupName !== 'none') {
     lines.push(`  await runSetup(page, ${jsString(app.id)}, ${jsString(setupName)});`);
   }
@@ -506,7 +520,7 @@ export function compileScriptsToSpec(
   const rejectedByReason: Record<string, number> = {};
 
   for (let i = 0; i < rawScripts.length; i++) {
-    const res = validateAndCompileScript(app, rawScripts[i]);
+    const res = validateAndCompileScript(app, rawScripts[i], i);
     if (res.ok) {
       blocks.push(res.body);
     } else {

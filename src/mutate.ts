@@ -136,9 +136,12 @@ export function loadMutantsFromDir(mutantsDir: string): LoadedMutant[] {
   }
   walk(absDir);
 
+  const seen = new Set<string>();
   return jsonFiles.map((filePath) => {
     const raw = JSON.parse(fs.readFileSync(filePath, 'utf8'));
     const mutant = MutantSchema.parse(raw);
+    if (seen.has(mutant.id)) throw new Error(`Duplicate mutant id "${mutant.id}" in ${filePath}`);
+    seen.add(mutant.id);
     return { mutant, filePath };
   });
 }
