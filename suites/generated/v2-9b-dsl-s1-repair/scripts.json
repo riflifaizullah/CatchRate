@@ -1,0 +1,958 @@
+{
+  "tasklist": [
+    {
+      "index": 0,
+      "id": "T01",
+      "title": "Verify seeded list and initial counter",
+      "requirement": "R1",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Visiting / displays four items (Milk, Bread, Bananas, Soap) and counter '3 items remaining (4 units)'.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectVisible\",\"target\":\"region: Add shopping item\"},{\"op\":\"expectVisible\",\"target\":\"region: Items\"},{\"op\":\"expectVisible\",\"target\":\"cell: Whole Milk\"},{\"op\":\"expectVisible\",\"target\":\"cell: Sourdough Bread\"},{\"op\":\"expectVisible\",\"target\":\"cell: Bananas\"},{\"op\":\"expectVisible\",\"target\":\"cell: Dish Soap\"},{\"op\":\"expectText\",\"text\":\"3 items remaining (4 units)\"}]}",
+      "steps": [
+        {
+          "op": "expectVisible",
+          "role": "region",
+          "name": "Add shopping item"
+        },
+        {
+          "op": "expectVisible",
+          "role": "region",
+          "name": "Items"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "Whole Milk"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "Sourdough Bread"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "Bananas"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "Dish Soap"
+        },
+        {
+          "op": "expectText",
+          "text": "3 items remaining (4 units)"
+        }
+      ],
+      "assertionCount": 7,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"region\",\"name\":\"Add shopping item\"},{\"op\":\"expectVisible\",\"role\":\"region\",\"name\":\"Items\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"Whole Milk\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"Sourdough Bread\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"Bananas\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"Dish Soap\"},{\"op\":\"expectText\",\"text\":\"3 items remaining (4 units)\"}]"
+    },
+    {
+      "index": 1,
+      "id": "T02",
+      "title": "Add new item and verify persistence",
+      "requirement": "R2",
+      "setup": "none",
+      "states": [
+        "S23",
+        "S01"
+      ],
+      "transition": "S23",
+      "goal": "Submitting a valid item adds it, clears name, resets quantity, updates counter, and persists.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectText\",\"text\":\"4 items remaining (6 units)\",\"within\":{ \"role\": \"status\",\"text\": \"4 items remaining (6 units)\" }},{\"op\":\"expectText\",\"text\":\"Sample entry text\",\"within\":{ \"role\": \"cell\",\"text\": \"Sample entry text\" }},{\"op\":\"expectValue\",\"target\":\"textbox: Item name\",\"value\":\"\"},{\"op\":\"expectValue\",\"target\":\"spinbutton: Quantity\",\"value\":\"1\"},{\"op\":\"expectChecked\",\"target\":\"checkbox: Mark Sample entry text as bought\",\"checked\":false},{\"op\":\"expectCount\",\"role\":\"row\",\"count\":4,\"within\":{ \"role\": \"row\",\"text\": \"Mark Whole Milk as bought\" } }]}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Item name",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Category",
+          "value": "Dairy"
+        },
+        {
+          "op": "fill",
+          "role": "spinbutton",
+          "name": "Quantity",
+          "value": "2"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Add item"
+        },
+        {
+          "op": "expectText",
+          "text": "4 items remaining (6 units)",
+          "within": {
+            "role": "status",
+            "text": "4 items remaining (6 units)"
+          }
+        },
+        {
+          "op": "expectText",
+          "text": "Sample entry text",
+          "within": {
+            "role": "cell",
+            "text": "Sample entry text"
+          }
+        },
+        {
+          "op": "expectValue",
+          "role": "textbox",
+          "name": "Item name",
+          "value": ""
+        },
+        {
+          "op": "expectValue",
+          "role": "spinbutton",
+          "name": "Quantity",
+          "value": "1"
+        },
+        {
+          "op": "expectChecked",
+          "role": "checkbox",
+          "name": "Mark Sample entry text as bought",
+          "checked": false
+        },
+        {
+          "op": "expectCount",
+          "role": "row",
+          "count": 4,
+          "within": {
+            "role": "row",
+            "text": "Mark Whole Milk as bought"
+          }
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Item name",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Category",
+          "value": "Dairy"
+        },
+        {
+          "op": "fill",
+          "role": "spinbutton",
+          "name": "Quantity",
+          "value": "2"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Add item"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectText",
+          "text": "4 items remaining (6 units)",
+          "within": {
+            "role": "status",
+            "text": "4 items remaining (6 units)"
+          }
+        },
+        {
+          "op": "expectText",
+          "text": "Sample entry text",
+          "within": {
+            "role": "cell",
+            "text": "Sample entry text"
+          }
+        },
+        {
+          "op": "expectValue",
+          "role": "textbox",
+          "name": "Item name",
+          "value": ""
+        },
+        {
+          "op": "expectValue",
+          "role": "spinbutton",
+          "name": "Quantity",
+          "value": "1"
+        },
+        {
+          "op": "expectChecked",
+          "role": "checkbox",
+          "name": "Mark Sample entry text as bought",
+          "checked": false
+        },
+        {
+          "op": "expectCount",
+          "role": "row",
+          "count": 4,
+          "within": {
+            "role": "row",
+            "text": "Mark Whole Milk as bought"
+          }
+        }
+      ],
+      "assertionCount": 6,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"4 items remaining (6 units)\",\"within\":{\"role\":\"status\",\"text\":\"4 items remaining (6 units)\"}},{\"op\":\"expectText\",\"text\":\"Sample entry text\",\"within\":{\"role\":\"cell\",\"text\":\"Sample entry text\"}},{\"op\":\"expectValue\",\"role\":\"textbox\",\"name\":\"Item name\",\"value\":\"\"},{\"op\":\"expectValue\",\"role\":\"spinbutton\",\"name\":\"Quantity\",\"value\":\"1\"},{\"op\":\"expectChecked\",\"role\":\"checkbox\",\"name\":\"Mark Sample entry text as bought\",\"checked\":false},{\"op\":\"expectCount\",\"role\":\"row\",\"count\":4,\"within\":{\"role\":\"row\",\"text\":\"Mark Whole Milk as bought\"}}]"
+    },
+    {
+      "index": 2,
+      "id": "T03",
+      "title": "Validate empty item name error",
+      "requirement": "R3",
+      "setup": "none",
+      "states": [
+        "S03",
+        "S01"
+      ],
+      "transition": "S03",
+      "goal": "Submitting an empty name displays alert 'Item name is required' and does not add an item.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Item name is required\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"textbox: Item name\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"combobox: Category\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"spinbutton: Quantity\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Add item"
+        },
+        {
+          "op": "expectText",
+          "text": "Item name is required"
+        },
+        {
+          "op": "expectVisible",
+          "role": "textbox",
+          "name": "Item name"
+        },
+        {
+          "op": "expectVisible",
+          "role": "combobox",
+          "name": "Category"
+        },
+        {
+          "op": "expectVisible",
+          "role": "spinbutton",
+          "name": "Quantity"
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Add item"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectText",
+          "text": "Item name is required"
+        },
+        {
+          "op": "expectVisible",
+          "role": "textbox",
+          "name": "Item name"
+        },
+        {
+          "op": "expectVisible",
+          "role": "combobox",
+          "name": "Category"
+        },
+        {
+          "op": "expectVisible",
+          "role": "spinbutton",
+          "name": "Quantity"
+        }
+      ],
+      "assertionCount": 4,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Item name is required\"},{\"op\":\"expectVisible\",\"role\":\"textbox\",\"name\":\"Item name\"},{\"op\":\"expectVisible\",\"role\":\"combobox\",\"name\":\"Category\"},{\"op\":\"expectVisible\",\"role\":\"spinbutton\",\"name\":\"Quantity\"}]"
+    },
+    {
+      "index": 3,
+      "id": "T04",
+      "title": "Toggle bought state and update counter",
+      "requirement": "R4",
+      "setup": "none",
+      "states": [
+        "S24",
+        "S01"
+      ],
+      "transition": "S24",
+      "goal": "Checking 'Mark Bananas as bought' updates state, persists, and changes counter grammar to '2 items remaining'.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectVisible\",\"target\":\"cell: Mark Bananas as bought\",\"text\":\"checked\",\"within\":{\"role\":\"checkbox\",\"text\":\"Mark Bananas as bought\"}},{\"op\":\"expectText\",\"text\":\"2 items remaining (4 units)\",\"target\":\"region: Items\"}]}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Add item"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "To buy"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "Mark Bananas as bought",
+          "text": "checked",
+          "within": {
+            "role": "checkbox",
+            "text": "Mark Bananas as bought"
+          }
+        },
+        {
+          "op": "expectText",
+          "text": "2 items remaining (4 units)",
+          "role": "region",
+          "name": "Items"
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Add item"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "To buy"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "Mark Bananas as bought",
+          "text": "checked",
+          "within": {
+            "role": "checkbox",
+            "text": "Mark Bananas as bought"
+          }
+        },
+        {
+          "op": "expectText",
+          "text": "2 items remaining (4 units)",
+          "role": "region",
+          "name": "Items"
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"Mark Bananas as bought\",\"text\":\"checked\",\"within\":{\"role\":\"checkbox\",\"text\":\"Mark Bananas as bought\"}},{\"op\":\"expectText\",\"text\":\"2 items remaining (4 units)\",\"role\":\"region\",\"name\":\"Items\"}]"
+    },
+    {
+      "index": 4,
+      "id": "T05",
+      "title": "Increase item quantity to upper bound",
+      "requirement": "R5",
+      "setup": "none",
+      "states": [
+        "S13",
+        "S01"
+      ],
+      "transition": "S13",
+      "goal": "Increasing Dish Soap quantity updates counter immediately and disables increase button at 99.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectText\",\"text\":\"3 items remaining (5 units)\",\"within\":{\"role\":\"status\",\"text\":\"3 items remaining (5 units)\"}},{\"op\":\"expectValue\",\"target\":\"cell: 2\",\"value\":\"2\",\"within\":{\"role\":\"cell\",\"text\":\"2\"}},{\"op\":\"expectChecked\",\"target\":\"cell: Mark Dish Soap as bought\",\"checked\":true,\"within\":{\"role\":\"checkbox\",\"text\":\"Mark Dish Soap as bought\"}},{\"op\":\"expectHidden\",\"target\":\"button: Increase quantity for Dish Soap\",\"within\":{\"role\":\"button\",\"text\":\"Increase quantity for Dish Soap\"}},{\"op\":\"expectVisible\",\"target\":\"button: Decrease quantity for Dish Soap\",\"within\":{\"role\":\"button\",\"text\":\"Decrease quantity for Dish Soap\"}}]\n}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Increase quantity for Dish Soap"
+        },
+        {
+          "op": "expectText",
+          "text": "3 items remaining (5 units)",
+          "within": {
+            "role": "status",
+            "text": "3 items remaining (5 units)"
+          }
+        },
+        {
+          "op": "expectValue",
+          "role": "cell",
+          "name": "2",
+          "value": "2",
+          "within": {
+            "role": "cell",
+            "text": "2"
+          }
+        },
+        {
+          "op": "expectChecked",
+          "role": "cell",
+          "name": "Mark Dish Soap as bought",
+          "checked": true,
+          "within": {
+            "role": "checkbox",
+            "text": "Mark Dish Soap as bought"
+          }
+        },
+        {
+          "op": "expectHidden",
+          "role": "button",
+          "name": "Increase quantity for Dish Soap",
+          "within": {
+            "role": "button",
+            "text": "Increase quantity for Dish Soap"
+          }
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Decrease quantity for Dish Soap",
+          "within": {
+            "role": "button",
+            "text": "Decrease quantity for Dish Soap"
+          }
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Increase quantity for Dish Soap"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectText",
+          "text": "3 items remaining (5 units)",
+          "within": {
+            "role": "status",
+            "text": "3 items remaining (5 units)"
+          }
+        },
+        {
+          "op": "expectValue",
+          "role": "cell",
+          "name": "2",
+          "value": "2",
+          "within": {
+            "role": "cell",
+            "text": "2"
+          }
+        },
+        {
+          "op": "expectChecked",
+          "role": "cell",
+          "name": "Mark Dish Soap as bought",
+          "checked": true,
+          "within": {
+            "role": "checkbox",
+            "text": "Mark Dish Soap as bought"
+          }
+        },
+        {
+          "op": "expectHidden",
+          "role": "button",
+          "name": "Increase quantity for Dish Soap",
+          "within": {
+            "role": "button",
+            "text": "Increase quantity for Dish Soap"
+          }
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Decrease quantity for Dish Soap",
+          "within": {
+            "role": "button",
+            "text": "Decrease quantity for Dish Soap"
+          }
+        }
+      ],
+      "assertionCount": 5,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"3 items remaining (5 units)\",\"within\":{\"role\":\"status\",\"text\":\"3 items remaining (5 units)\"}},{\"op\":\"expectValue\",\"role\":\"cell\",\"name\":\"2\",\"value\":\"2\",\"within\":{\"role\":\"cell\",\"text\":\"2\"}},{\"op\":\"expectChecked\",\"role\":\"cell\",\"name\":\"Mark Dish Soap as bought\",\"checked\":true,\"within\":{\"role\":\"checkbox\",\"text\":\"Mark Dish Soap as bought\"}},{\"op\":\"expectHidden\",\"role\":\"button\",\"name\":\"Increase quantity for Dish Soap\",\"within\":{\"role\":\"button\",\"text\":\"Increase quantity for Dish Soap\"}},{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"Decrease quantity for Dish Soap\",\"within\":{\"role\":\"button\",\"text\":\"Decrease quantity for Dish Soap\"}}]"
+    },
+    {
+      "index": 5,
+      "id": "T06",
+      "title": "Filter by 'To buy' status",
+      "requirement": "R6",
+      "setup": "none",
+      "states": [
+        "S04",
+        "S01"
+      ],
+      "transition": "S04",
+      "goal": "Clicking 'To buy' filters list to show only unbought items and updates button aria-pressed state.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"button: To buy\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"button: All\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"button: Bought\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"button: Reset filters\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"cell: Whole Milk\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"cell: Sourdough Bread\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "To buy"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "To buy"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "All"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Bought"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Reset filters"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "Whole Milk"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "Sourdough Bread"
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "To buy"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "To buy"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "All"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Bought"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Reset filters"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "Whole Milk"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "Sourdough Bread"
+        }
+      ],
+      "assertionCount": 6,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"To buy\"},{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"All\"},{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"Bought\"},{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"Reset filters\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"Whole Milk\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"Sourdough Bread\"}]"
+    },
+    {
+      "index": 6,
+      "id": "T07",
+      "title": "Sort items by name alphabetically",
+      "requirement": "R7",
+      "setup": "none",
+      "states": [
+        "S21",
+        "S01"
+      ],
+      "transition": "S21",
+      "goal": "Selecting 'Name (A-Z)' reorders visible item rows immediately based on item name.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectOrder\",\"role\":\"row\",\"texts\":[\"Bananas\",\"Dish Soap\",\"Sourdough Bread\",\"Whole Milk\"]},{\"op\":\"expectVisible\",\"target\":\"button: Reset filters\"}]}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Sort by",
+          "value": "name"
+        },
+        {
+          "op": "expectOrder",
+          "role": "row",
+          "texts": [
+            "Bananas",
+            "Dish Soap",
+            "Sourdough Bread",
+            "Whole Milk"
+          ]
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Reset filters"
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Sort by",
+          "value": "name"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectOrder",
+          "role": "row",
+          "texts": [
+            "Bananas",
+            "Dish Soap",
+            "Sourdough Bread",
+            "Whole Milk"
+          ]
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Reset filters"
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectOrder\",\"role\":\"row\",\"texts\":[\"Bananas\",\"Dish Soap\",\"Sourdough Bread\",\"Whole Milk\"]},{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"Reset filters\"}]"
+    },
+    {
+      "index": 7,
+      "id": "T08",
+      "title": "Confirm deletion of single item",
+      "requirement": "R8",
+      "setup": "none",
+      "states": [
+        "S09",
+        "S01"
+      ],
+      "transition": "S09",
+      "goal": "Clicking 'Delete' opens confirmation dialog; clicking 'Confirm' removes item and updates counter.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectVisible\",\"target\":\"dialog: Confirm delete\",\"text\":\"Confirm delete\"},{\"op\":\"expectText\",\"text\":\"Remove \\\"Whole Milk\\\" from your shopping list?\"},{\"op\":\"expectVisible\",\"target\":\"button: Confirm\"},{\"op\":\"expectVisible\",\"target\":\"button: Cancel\"}]}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Delete",
+          "within": {
+            "role": "row",
+            "text": "Whole Milk"
+          }
+        },
+        {
+          "op": "expectVisible",
+          "role": "dialog",
+          "name": "Confirm delete",
+          "text": "Confirm delete"
+        },
+        {
+          "op": "expectText",
+          "text": "Remove \"Whole Milk\" from your shopping list?"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Confirm"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Cancel"
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Delete",
+          "within": {
+            "role": "row",
+            "text": "Whole Milk"
+          }
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectVisible",
+          "role": "dialog",
+          "name": "Confirm delete",
+          "text": "Confirm delete"
+        },
+        {
+          "op": "expectText",
+          "text": "Remove \"Whole Milk\" from your shopping list?"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Confirm"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Cancel"
+        }
+      ],
+      "assertionCount": 4,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"dialog\",\"name\":\"Confirm delete\",\"text\":\"Confirm delete\"},{\"op\":\"expectText\",\"text\":\"Remove \\\"Whole Milk\\\" from your shopping list?\"},{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"Confirm\"},{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"Cancel\"}]"
+    },
+    {
+      "index": 8,
+      "id": "T09",
+      "title": "Clear all bought items",
+      "requirement": "R9",
+      "setup": "none",
+      "states": [
+        "S06",
+        "S01"
+      ],
+      "transition": "S06",
+      "goal": "Clicking 'Clear bought' opens modal; confirming removes only bought items and persists.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"dialog: Confirm clear bought\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"button: Cancel\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"button: Confirm\"\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Remove all bought items?\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"checkbox: Mark Bananas as bought\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"checkbox: Mark Dish Soap as bought\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Clear bought"
+        },
+        {
+          "op": "expectVisible",
+          "role": "dialog",
+          "name": "Confirm clear bought"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Cancel"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Confirm"
+        },
+        {
+          "op": "expectText",
+          "text": "Remove all bought items?"
+        },
+        {
+          "op": "expectVisible",
+          "role": "checkbox",
+          "name": "Mark Bananas as bought"
+        },
+        {
+          "op": "expectVisible",
+          "role": "checkbox",
+          "name": "Mark Dish Soap as bought"
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Clear bought"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectVisible",
+          "role": "dialog",
+          "name": "Confirm clear bought"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Cancel"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Confirm"
+        },
+        {
+          "op": "expectText",
+          "text": "Remove all bought items?"
+        },
+        {
+          "op": "expectVisible",
+          "role": "checkbox",
+          "name": "Mark Bananas as bought"
+        },
+        {
+          "op": "expectVisible",
+          "role": "checkbox",
+          "name": "Mark Dish Soap as bought"
+        }
+      ],
+      "assertionCount": 6,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"dialog\",\"name\":\"Confirm clear bought\"},{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"Cancel\"},{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"Confirm\"},{\"op\":\"expectText\",\"text\":\"Remove all bought items?\"},{\"op\":\"expectVisible\",\"role\":\"checkbox\",\"name\":\"Mark Bananas as bought\"},{\"op\":\"expectVisible\",\"role\":\"checkbox\",\"name\":\"Mark Dish Soap as bought\"}]"
+    },
+    {
+      "index": 9,
+      "id": "T10",
+      "title": "Navigate to summary page for category counts",
+      "requirement": "R10",
+      "setup": "none",
+      "states": [
+        "S02"
+      ],
+      "goal": "Navigating to /summary displays table with per-category counts and remaining units.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"goto\",\"path\":\"/summary\"},{\"op\":\"expectVisible\",\"target\":\"region: Category breakdown\"},{\"op\":\"expectVisible\",\"target\":\"table: Category summary\"},{\"op\":\"expectText\",\"text\":\"Produce\"},{\"op\":\"expectText\",\"text\":\"Dairy\"},{\"op\":\"expectText\",\"text\":\"Bakery\"},{\"op\":\"expectText\",\"text\":\"Household\"},{\"op\":\"expectText\",\"text\":\"0\"},{\"op\":\"expectText\",\"text\":\"1\"},{\"op\":\"expectText\",\"text\":\"2\"},{\"op\":\"expectText\",\"text\":\"3 items remaining (4 units)\"}]}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/summary"
+        },
+        {
+          "op": "expectVisible",
+          "role": "region",
+          "name": "Category breakdown"
+        },
+        {
+          "op": "expectVisible",
+          "role": "table",
+          "name": "Category summary"
+        },
+        {
+          "op": "expectText",
+          "text": "Produce"
+        },
+        {
+          "op": "expectText",
+          "text": "Dairy"
+        },
+        {
+          "op": "expectText",
+          "text": "Bakery"
+        },
+        {
+          "op": "expectText",
+          "text": "Household"
+        },
+        {
+          "op": "expectText",
+          "text": "0"
+        },
+        {
+          "op": "expectText",
+          "text": "1"
+        },
+        {
+          "op": "expectText",
+          "text": "2"
+        },
+        {
+          "op": "expectText",
+          "text": "3 items remaining (4 units)"
+        }
+      ],
+      "assertionCount": 10,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"region\",\"name\":\"Category breakdown\"},{\"op\":\"expectVisible\",\"role\":\"table\",\"name\":\"Category summary\"},{\"op\":\"expectText\",\"text\":\"Produce\"},{\"op\":\"expectText\",\"text\":\"Dairy\"},{\"op\":\"expectText\",\"text\":\"Bakery\"},{\"op\":\"expectText\",\"text\":\"Household\"},{\"op\":\"expectText\",\"text\":\"0\"},{\"op\":\"expectText\",\"text\":\"1\"},{\"op\":\"expectText\",\"text\":\"2\"},{\"op\":\"expectText\",\"text\":\"3 items remaining (4 units)\"}]"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "tasklist": {
+    "app": "tasklist",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Verify seeded list and initial counter",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Visiting / displays four items (Milk, Bread, Bananas, Soap) and counter '3 items remaining (4 units)'."
+      },
+      {
+        "id": "T02",
+        "title": "Add new item and verify persistence",
+        "requirement": "R2",
+        "setup": "none",
+        "states": [
+          "S23",
+          "S01"
+        ],
+        "transition": "S23",
+        "goal": "Submitting a valid item adds it, clears name, resets quantity, updates counter, and persists."
+      },
+      {
+        "id": "T03",
+        "title": "Validate empty item name error",
+        "requirement": "R3",
+        "setup": "none",
+        "states": [
+          "S03",
+          "S01"
+        ],
+        "transition": "S03",
+        "goal": "Submitting an empty name displays alert 'Item name is required' and does not add an item."
+      },
+      {
+        "id": "T04",
+        "title": "Toggle bought state and update counter",
+        "requirement": "R4",
+        "setup": "none",
+        "states": [
+          "S24",
+          "S01"
+        ],
+        "transition": "S24",
+        "goal": "Checking 'Mark Bananas as bought' updates state, persists, and changes counter grammar to '2 items remaining'."
+      },
+      {
+        "id": "T05",
+        "title": "Increase item quantity to upper bound",
+        "requirement": "R5",
+        "setup": "none",
+        "states": [
+          "S13",
+          "S01"
+        ],
+        "transition": "S13",
+        "goal": "Increasing Dish Soap quantity updates counter immediately and disables increase button at 99."
+      },
+      {
+        "id": "T06",
+        "title": "Filter by 'To buy' status",
+        "requirement": "R6",
+        "setup": "none",
+        "states": [
+          "S04",
+          "S01"
+        ],
+        "transition": "S04",
+        "goal": "Clicking 'To buy' filters list to show only unbought items and updates button aria-pressed state."
+      },
+      {
+        "id": "T07",
+        "title": "Sort items by name alphabetically",
+        "requirement": "R7",
+        "setup": "none",
+        "states": [
+          "S21",
+          "S01"
+        ],
+        "transition": "S21",
+        "goal": "Selecting 'Name (A-Z)' reorders visible item rows immediately based on item name."
+      },
+      {
+        "id": "T08",
+        "title": "Confirm deletion of single item",
+        "requirement": "R8",
+        "setup": "none",
+        "states": [
+          "S09",
+          "S01"
+        ],
+        "transition": "S09",
+        "goal": "Clicking 'Delete' opens confirmation dialog; clicking 'Confirm' removes item and updates counter."
+      },
+      {
+        "id": "T09",
+        "title": "Clear all bought items",
+        "requirement": "R9",
+        "setup": "none",
+        "states": [
+          "S06",
+          "S01"
+        ],
+        "transition": "S06",
+        "goal": "Clicking 'Clear bought' opens modal; confirming removes only bought items and persists."
+      },
+      {
+        "id": "T10",
+        "title": "Navigate to summary page for category counts",
+        "requirement": "R10",
+        "setup": "none",
+        "states": [
+          "S02"
+        ],
+        "goal": "Navigating to /summary displays table with per-category counts and remaining units."
+      }
+    ]
+  }
+}

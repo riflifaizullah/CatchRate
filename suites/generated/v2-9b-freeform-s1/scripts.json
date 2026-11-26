@@ -1,0 +1,333 @@
+{
+  "tasklist": [
+    {
+      "index": 0,
+      "id": "T01",
+      "title": "Verify seeded list and initial counter",
+      "requirement": "R1",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Visiting / displays four items (Milk, Bread, Bananas, Soap) and counter '3 items remaining (4 units)'.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait page.goto('/');\nawait expect(page.getByRole('status')).toContainText('3 items remaining (4 units)');\nawait expect(page.getByRole('row', { name: 'Whole Milk' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'Sourdough Bread' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'Bananas' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'Dish Soap' })).toBeVisible();\n```",
+      "body": "await page.goto('/');\nawait expect(page.getByRole('status')).toContainText('3 items remaining (4 units)');\nawait expect(page.getByRole('row', { name: 'Whole Milk' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'Sourdough Bread' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'Bananas' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'Dish Soap' })).toBeVisible();",
+      "assertionCount": 5,
+      "assertionSignature": "[\"await expect(page.getByRole('status')).toContainText('3 items remaining (4 units)');\",\"await expect(page.getByRole('row', { name: 'Whole Milk' })).toBeVisible();\",\"await expect(page.getByRole('row', { name: 'Sourdough Bread' })).toBeVisible();\",\"await expect(page.getByRole('row', { name: 'Bananas' })).toBeVisible();\",\"await expect(page.getByRole('row', { name: 'Dish Soap' })).toBeVisible();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 1,
+      "id": "T02",
+      "title": "Add new item and verify persistence",
+      "requirement": "R2",
+      "setup": "none",
+      "states": [
+        "S23",
+        "S01"
+      ],
+      "transition": "S23",
+      "goal": "Submitting a valid item adds it, clears name, resets quantity, updates counter, and persists.",
+      "compiled": false,
+      "rejectReason": "gate_disallowed_member",
+      "rejectMessage": "Disallowed assertion matcher \"toHaveOptionSelected\"",
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"status\")).toContainText(\"4 items remaining (6 units)\");\nawait expect(page.getByRole(\"textbox\", { name: \"Item name\", exact: true })).toHaveValue(\"\");\nawait expect(page.getByRole(\"spinbutton\", { name: \"Quantity\", exact: true })).toHaveValue(\"1\");\nawait expect(page.getByRole(\"combobox\", { name: \"Category\", exact: true })).toHaveOptionSelected(\"Dairy\");\nawait expect(page.getByRole(\"button\", { name: \"Add item\", exact: true })).toBeEnabled();\nawait expect(page.getByRole(\"row\", { name: \"Mark Sample entry text as bought\" })).toBeVisible();\n```",
+      "body": null,
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Item name",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Category",
+          "value": "Dairy"
+        },
+        {
+          "op": "fill",
+          "role": "spinbutton",
+          "name": "Quantity",
+          "value": "2"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Add item"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"textbox\", { name: \"Item name\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"combobox\", { name: \"Category\", exact: true }).selectOption(\"Dairy\");\nawait page.getByRole(\"spinbutton\", { name: \"Quantity\", exact: true }).fill(\"2\");\nawait page.getByRole(\"button\", { name: \"Add item\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"status\")).toContainText(\"4 items remaining (6 units)\");\nawait expect(page.getByRole(\"textbox\", { name: \"Item name\", exact: true })).toHaveValue(\"\");\nawait expect(page.getByRole(\"spinbutton\", { name: \"Quantity\", exact: true })).toHaveValue(\"1\");\nawait expect(page.getByRole(\"combobox\", { name: \"Category\", exact: true })).toHaveOptionSelected(\"Dairy\");\nawait expect(page.getByRole(\"button\", { name: \"Add item\", exact: true })).toBeEnabled();\nawait expect(page.getByRole(\"row\", { name: \"Mark Sample entry text as bought\" })).toBeVisible();"
+    },
+    {
+      "index": 2,
+      "id": "T03",
+      "title": "Validate empty item name error",
+      "requirement": "R3",
+      "setup": "none",
+      "states": [
+        "S03",
+        "S01"
+      ],
+      "transition": "S03",
+      "goal": "Submitting an empty name displays alert 'Item name is required' and does not add an item.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"alert\")).toContainText(\"Item name is required\");\nawait expect(page.getByRole(\"textbox\", { name: \"Item name\" })).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Add item\", exact: true })).toBeEnabled();\nawait expect(page.getByRole(\"table\")).toHaveCount(1);\n```",
+      "body": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"Add item\", exact: true }).click();\nawait expect(page.getByRole(\"alert\")).toContainText(\"Item name is required\");\nawait expect(page.getByRole(\"textbox\", { name: \"Item name\" })).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Add item\", exact: true })).toBeEnabled();\nawait expect(page.getByRole(\"table\")).toHaveCount(1);",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Add item"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"Add item\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"alert\")).toContainText(\"Item name is required\");\nawait expect(page.getByRole(\"textbox\", { name: \"Item name\" })).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Add item\", exact: true })).toBeEnabled();\nawait expect(page.getByRole(\"table\")).toHaveCount(1);",
+      "assertionCount": 4,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"alert\\\")).toContainText(\\\"Item name is required\\\");\",\"await expect(page.getByRole(\\\"textbox\\\", { name: \\\"Item name\\\" })).toBeVisible();\",\"await expect(page.getByRole(\\\"button\\\", { name: \\\"Add item\\\", exact: true })).toBeEnabled();\",\"await expect(page.getByRole(\\\"table\\\")).toHaveCount(1);\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 3,
+      "id": "T04",
+      "title": "Toggle bought state and update counter",
+      "requirement": "R4",
+      "setup": "none",
+      "states": [
+        "S24",
+        "S01"
+      ],
+      "transition": "S24",
+      "goal": "Checking 'Mark Bananas as bought' updates state, persists, and changes counter grammar to '2 items remaining'.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole('status')).toHaveText('2 items remaining (4 units)');\nawait expect(page.getByRole('checkbox', { name: 'Mark Bananas as bought' })).toBeChecked();\nawait expect(page.getByRole('checkbox', { name: 'Mark Whole Milk as bought' })).not.toBeChecked();\nawait expect(page.getByRole('checkbox', { name: 'Mark Sourdough Bread as bought' })).not.toBeChecked();\n```",
+      "body": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"Add item\", exact: true }).click();\nawait page.getByRole(\"button\", { name: \"To buy\", exact: true }).click();\nawait expect(page.getByRole('status')).toHaveText('2 items remaining (4 units)');\nawait expect(page.getByRole('checkbox', { name: 'Mark Bananas as bought' })).toBeChecked();\nawait expect(page.getByRole('checkbox', { name: 'Mark Whole Milk as bought' })).not.toBeChecked();\nawait expect(page.getByRole('checkbox', { name: 'Mark Sourdough Bread as bought' })).not.toBeChecked();",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Add item"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "To buy"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"Add item\", exact: true }).click();\nawait page.getByRole(\"button\", { name: \"To buy\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole('status')).toHaveText('2 items remaining (4 units)');\nawait expect(page.getByRole('checkbox', { name: 'Mark Bananas as bought' })).toBeChecked();\nawait expect(page.getByRole('checkbox', { name: 'Mark Whole Milk as bought' })).not.toBeChecked();\nawait expect(page.getByRole('checkbox', { name: 'Mark Sourdough Bread as bought' })).not.toBeChecked();",
+      "assertionCount": 4,
+      "assertionSignature": "[\"await expect(page.getByRole('status')).toHaveText('2 items remaining (4 units)');\",\"await expect(page.getByRole('checkbox', { name: 'Mark Bananas as bought' })).toBeChecked();\",\"await expect(page.getByRole('checkbox', { name: 'Mark Whole Milk as bought' })).not.toBeChecked();\",\"await expect(page.getByRole('checkbox', { name: 'Mark Sourdough Bread as bought' })).not.toBeChecked();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 4,
+      "id": "T05",
+      "title": "Increase item quantity to upper bound",
+      "requirement": "R5",
+      "setup": "none",
+      "states": [
+        "S13",
+        "S01"
+      ],
+      "transition": "S13",
+      "goal": "Increasing Dish Soap quantity updates counter immediately and disables increase button at 99.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole('status')).toContainText('3 items remaining (5 units)');\nawait expect(page.getByRole('button', { name: 'Increase quantity for Dish Soap' })).toBeDisabled();\nawait expect(page.getByRole('button', { name: 'Decrease quantity for Dish Soap' })).toBeEnabled();\nawait expect(page.getByRole('cell', { name: 'Dish Soap' })).toContainText('2');\n```",
+      "body": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"Increase quantity for Dish Soap\", exact: true }).click();\nawait expect(page.getByRole('status')).toContainText('3 items remaining (5 units)');\nawait expect(page.getByRole('button', { name: 'Increase quantity for Dish Soap' })).toBeDisabled();\nawait expect(page.getByRole('button', { name: 'Decrease quantity for Dish Soap' })).toBeEnabled();\nawait expect(page.getByRole('cell', { name: 'Dish Soap' })).toContainText('2');",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Increase quantity for Dish Soap"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"Increase quantity for Dish Soap\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole('status')).toContainText('3 items remaining (5 units)');\nawait expect(page.getByRole('button', { name: 'Increase quantity for Dish Soap' })).toBeDisabled();\nawait expect(page.getByRole('button', { name: 'Decrease quantity for Dish Soap' })).toBeEnabled();\nawait expect(page.getByRole('cell', { name: 'Dish Soap' })).toContainText('2');",
+      "assertionCount": 4,
+      "assertionSignature": "[\"await expect(page.getByRole('status')).toContainText('3 items remaining (5 units)');\",\"await expect(page.getByRole('button', { name: 'Increase quantity for Dish Soap' })).toBeDisabled();\",\"await expect(page.getByRole('button', { name: 'Decrease quantity for Dish Soap' })).toBeEnabled();\",\"await expect(page.getByRole('cell', { name: 'Dish Soap' })).toContainText('2');\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 5,
+      "id": "T06",
+      "title": "Filter by 'To buy' status",
+      "requirement": "R6",
+      "setup": "none",
+      "states": [
+        "S04",
+        "S01"
+      ],
+      "transition": "S04",
+      "goal": "Clicking 'To buy' filters list to show only unbought items and updates button aria-pressed state.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole('button', { name: 'To buy', exact: true })).toBeChecked();\nawait expect(page.getByRole('button', { name: 'All', exact: true })).toBeDisabled();\nawait expect(page.getByRole('button', { name: 'Bought', exact: true })).toBeDisabled();\nawait expect(page.getByRole('row', { name: 'Bananas' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'Dish Soap' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'Whole Milk' })).toBeHidden();\nawait expect(page.getByRole('row', { name: 'Sourdough Bread' })).toBeHidden();\n```",
+      "body": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"To buy\", exact: true }).click();\nawait expect(page.getByRole('button', { name: 'To buy', exact: true })).toBeChecked();\nawait expect(page.getByRole('button', { name: 'All', exact: true })).toBeDisabled();\nawait expect(page.getByRole('button', { name: 'Bought', exact: true })).toBeDisabled();\nawait expect(page.getByRole('row', { name: 'Bananas' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'Dish Soap' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'Whole Milk' })).toBeHidden();\nawait expect(page.getByRole('row', { name: 'Sourdough Bread' })).toBeHidden();",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "To buy"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"To buy\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole('button', { name: 'To buy', exact: true })).toBeChecked();\nawait expect(page.getByRole('button', { name: 'All', exact: true })).toBeDisabled();\nawait expect(page.getByRole('button', { name: 'Bought', exact: true })).toBeDisabled();\nawait expect(page.getByRole('row', { name: 'Bananas' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'Dish Soap' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'Whole Milk' })).toBeHidden();\nawait expect(page.getByRole('row', { name: 'Sourdough Bread' })).toBeHidden();",
+      "assertionCount": 7,
+      "assertionSignature": "[\"await expect(page.getByRole('button', { name: 'To buy', exact: true })).toBeChecked();\",\"await expect(page.getByRole('button', { name: 'All', exact: true })).toBeDisabled();\",\"await expect(page.getByRole('button', { name: 'Bought', exact: true })).toBeDisabled();\",\"await expect(page.getByRole('row', { name: 'Bananas' })).toBeVisible();\",\"await expect(page.getByRole('row', { name: 'Dish Soap' })).toBeVisible();\",\"await expect(page.getByRole('row', { name: 'Whole Milk' })).toBeHidden();\",\"await expect(page.getByRole('row', { name: 'Sourdough Bread' })).toBeHidden();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 6,
+      "id": "T07",
+      "title": "Sort items by name alphabetically",
+      "requirement": "R7",
+      "setup": "none",
+      "states": [
+        "S21",
+        "S01"
+      ],
+      "transition": "S21",
+      "goal": "Selecting 'Name (A-Z)' reorders visible item rows immediately based on item name.",
+      "compiled": false,
+      "rejectReason": "gate_disallowed_member",
+      "rejectMessage": "Disallowed assertion matcher \"toBeBefore\"",
+      "rawOutput": "```ts\nawait expect(page.getByRole('cell', { name: 'Bananas' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: 'Dish Soap' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: 'Sourdough Bread' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: 'Whole Milk' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: 'Bananas' })).toBeBefore(page.getByRole('cell', { name: 'Dish Soap' }));\nawait expect(page.getByRole('cell', { name: 'Dish Soap' })).toBeBefore(page.getByRole('cell', { name: 'Sourdough Bread' }));\nawait expect(page.getByRole('cell', { name: 'Sourdough Bread' })).toBeBefore(page.getByRole('cell', { name: 'Whole Milk' }));\n```",
+      "body": null,
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Sort by",
+          "value": "name"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"combobox\", { name: \"Sort by\", exact: true }).selectOption(\"name\");",
+      "modelBody": "await expect(page.getByRole('cell', { name: 'Bananas' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: 'Dish Soap' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: 'Sourdough Bread' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: 'Whole Milk' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: 'Bananas' })).toBeBefore(page.getByRole('cell', { name: 'Dish Soap' }));\nawait expect(page.getByRole('cell', { name: 'Dish Soap' })).toBeBefore(page.getByRole('cell', { name: 'Sourdough Bread' }));\nawait expect(page.getByRole('cell', { name: 'Sourdough Bread' })).toBeBefore(page.getByRole('cell', { name: 'Whole Milk' }));"
+    },
+    {
+      "index": 7,
+      "id": "T08",
+      "title": "Confirm deletion of single item",
+      "requirement": "R8",
+      "setup": "none",
+      "states": [
+        "S09",
+        "S01"
+      ],
+      "transition": "S09",
+      "goal": "Clicking 'Delete' opens confirmation dialog; clicking 'Confirm' removes item and updates counter.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole('dialog')).toBeVisible();\nawait expect(page.getByRole('dialog').getByText('Remove \"Whole Milk\" from your shopping list?')).toBeVisible();\nawait expect(page.getByRole('button', { name: 'Confirm' })).toBeEnabled();\nawait page.getByRole('button', { name: 'Confirm' }).click();\nawait expect(page.getByRole('dialog')).toBeHidden();\nawait expect(page.getByText('Whole Milk')).toBeHidden();\nawait expect(page.getByRole('status')).toContainText('2 items remaining');\n```",
+      "body": "await page.goto(\"/\");\nawait page.getByRole(\"row\").filter({ hasText: \"Whole Milk\" }).first().getByRole(\"button\", { name: \"Delete\", exact: true }).click();\nawait expect(page.getByRole('dialog')).toBeVisible();\nawait expect(page.getByRole('dialog').getByText('Remove \"Whole Milk\" from your shopping list?')).toBeVisible();\nawait expect(page.getByRole('button', { name: 'Confirm' })).toBeEnabled();\nawait page.getByRole('button', { name: 'Confirm' }).click();\nawait expect(page.getByRole('dialog')).toBeHidden();\nawait expect(page.getByText('Whole Milk')).toBeHidden();\nawait expect(page.getByRole('status')).toContainText('2 items remaining');",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Delete",
+          "within": {
+            "role": "row",
+            "text": "Whole Milk"
+          }
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"row\").filter({ hasText: \"Whole Milk\" }).first().getByRole(\"button\", { name: \"Delete\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole('dialog')).toBeVisible();\nawait expect(page.getByRole('dialog').getByText('Remove \"Whole Milk\" from your shopping list?')).toBeVisible();\nawait expect(page.getByRole('button', { name: 'Confirm' })).toBeEnabled();\nawait page.getByRole('button', { name: 'Confirm' }).click();\nawait expect(page.getByRole('dialog')).toBeHidden();\nawait expect(page.getByText('Whole Milk')).toBeHidden();\nawait expect(page.getByRole('status')).toContainText('2 items remaining');",
+      "assertionCount": 6,
+      "assertionSignature": "[\"await expect(page.getByRole('dialog')).toBeVisible();\",\"await expect(page.getByRole('dialog').getByText('Remove \\\"Whole Milk\\\" from your shopping list?')).toBeVisible();\",\"await expect(page.getByRole('button', { name: 'Confirm' })).toBeEnabled();\",\"await expect(page.getByRole('dialog')).toBeHidden();\",\"await expect(page.getByText('Whole Milk')).toBeHidden();\",\"await expect(page.getByRole('status')).toContainText('2 items remaining');\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 8,
+      "id": "T09",
+      "title": "Clear all bought items",
+      "requirement": "R9",
+      "setup": "none",
+      "states": [
+        "S06",
+        "S01"
+      ],
+      "transition": "S06",
+      "goal": "Clicking 'Clear bought' opens modal; confirming removes only bought items and persists.",
+      "compiled": false,
+      "rejectReason": "gate_disallowed_member",
+      "rejectMessage": "Disallowed assertion matcher \"click\"",
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"dialog\")).toBeVisible();\nawait expect(page.getByRole(\"heading\", { level: 2 })).toHaveText(\"Confirm clear bought\");\nawait expect(page.getByRole(\"paragraph\")).toContainText(\"Remove all bought items?\");\nawait expect(page.getByRole(\"button\", { name: \"Cancel\" })).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Confirm\" })).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Confirm\" })).click();\nawait expect(page.getByRole(\"dialog\")).toBeHidden();\nawait expect(page.getByRole(\"checkbox\", { name: \"Mark Whole Milk as bought\" })).toBeUnchecked();\nawait expect(page.getByRole(\"checkbox\", { name: \"Mark Sourdough Bread as bought\" })).toBeUnchecked();\nawait expect(page.getByRole(\"checkbox\", { name: \"Mark Bananas as bought\" })).toBeUnchecked();\nawait expect(page.getByRole(\"checkbox\", { name: \"Mark Dish Soap as bought\" })).toBeUnchecked();\nawait expect(page.getByRole(\"status\")).toHaveText(\"4 items remaining (4 units)\");\n```",
+      "body": null,
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Clear bought"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"Clear bought\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"dialog\")).toBeVisible();\nawait expect(page.getByRole(\"heading\", { level: 2 })).toHaveText(\"Confirm clear bought\");\nawait expect(page.getByRole(\"paragraph\")).toContainText(\"Remove all bought items?\");\nawait expect(page.getByRole(\"button\", { name: \"Cancel\" })).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Confirm\" })).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Confirm\" })).click();\nawait expect(page.getByRole(\"dialog\")).toBeHidden();\nawait expect(page.getByRole(\"checkbox\", { name: \"Mark Whole Milk as bought\" })).toBeUnchecked();\nawait expect(page.getByRole(\"checkbox\", { name: \"Mark Sourdough Bread as bought\" })).toBeUnchecked();\nawait expect(page.getByRole(\"checkbox\", { name: \"Mark Bananas as bought\" })).toBeUnchecked();\nawait expect(page.getByRole(\"checkbox\", { name: \"Mark Dish Soap as bought\" })).toBeUnchecked();\nawait expect(page.getByRole(\"status\")).toHaveText(\"4 items remaining (4 units)\");"
+    },
+    {
+      "index": 9,
+      "id": "T10",
+      "title": "Navigate to summary page for category counts",
+      "requirement": "R10",
+      "setup": "none",
+      "states": [
+        "S02"
+      ],
+      "goal": "Navigating to /summary displays table with per-category counts and remaining units.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait page.goto('/summary');\nawait expect(page.getByRole('status')).toContainText('items remaining');\nawait expect(page.getByRole('cell', { name: 'Produce' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: 'Dairy' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: 'Bakery' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: 'Household' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: '0' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: '1' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: '2' })).toBeVisible();\n```",
+      "body": "await page.goto('/summary');\nawait expect(page.getByRole('status')).toContainText('items remaining');\nawait expect(page.getByRole('cell', { name: 'Produce' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: 'Dairy' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: 'Bakery' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: 'Household' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: '0' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: '1' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: '2' })).toBeVisible();",
+      "assertionCount": 8,
+      "assertionSignature": "[\"await expect(page.getByRole('status')).toContainText('items remaining');\",\"await expect(page.getByRole('cell', { name: 'Produce' })).toBeVisible();\",\"await expect(page.getByRole('cell', { name: 'Dairy' })).toBeVisible();\",\"await expect(page.getByRole('cell', { name: 'Bakery' })).toBeVisible();\",\"await expect(page.getByRole('cell', { name: 'Household' })).toBeVisible();\",\"await expect(page.getByRole('cell', { name: '0' })).toBeVisible();\",\"await expect(page.getByRole('cell', { name: '1' })).toBeVisible();\",\"await expect(page.getByRole('cell', { name: '2' })).toBeVisible();\"]",
+      "startsWithGoto": true
+    }
+  ]
+}
