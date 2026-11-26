@@ -12,7 +12,13 @@ import {
   type MatrixTarget,
   type WitnessReport,
 } from './matrix.ts';
-import { assertCompleteRows, computeMetrics, type SuiteManifest, type WitnessSummaryItem } from './metrics.ts';
+import {
+  assertCompleteRows,
+  computeMetrics,
+  loadAppGroups,
+  type SuiteManifest,
+  type WitnessSummaryItem,
+} from './metrics.ts';
 import { loadMutantsFromDir } from './mutate.ts';
 import type { RawRow } from './reporter.ts';
 
@@ -231,6 +237,8 @@ async function main(): Promise<void> {
     const outDirFlag = getStringFlag(flags, 'out-dir');
     const guardFlag = getStringFlag(flags, 'guard');
     const guardEnabled = guardFlag === 'off' ? false : true;
+    const agentVersionFlag = getStringFlag(flags, 'agent-version');
+    const agentVersion: 1 | 2 = agentVersionFlag === '1' ? 1 : 2;
 
     const res = await generateSuite({
       rootDir: ROOT_DIR,
@@ -240,14 +248,16 @@ async function main(): Promise<void> {
       apps,
       offline,
       guardEnabled,
+      agentVersion,
       ...(outDirFlag ? { outRootDir: path.resolve(outDirFlag) } : {}),
     });
     process.stdout.write(
       `Generated ${res.suiteId} -> ${res.suiteDir} (calls=${res.manifest.llm?.calls ?? 0}, wallMs=${res.manifest.llm?.wallMs ?? 0})\n`,
     );
     for (const [app, st] of Object.entries(res.manifest.perApp ?? {})) {
+      const transPart = st.casesWithTransition !== undefined ? ` casesWithTransition=${st.casesWithTransition}` : '';
       process.stdout.write(
-        `  ${app}: requested=${st.requested} generated=${st.generated} rejected=${JSON.stringify(st.rejected)} ungrounded=${st.ungroundedTargets} planFailures=${st.planFailures ?? 0}\n`,
+        `  ${app}: requested=${st.requested} generated=${st.generated} rejected=${JSON.stringify(st.rejected)} ungrounded=${st.ungroundedTargets}${transPart} planFailures=${st.planFailures ?? 0}\n`,
       );
     }
     return;
@@ -282,12 +292,13 @@ async function main(): Promise<void> {
       throw new Error('freeze requires --mutants-sha <sha256>');
     }
     const outFlag = getStringFlag(flags, 'out');
+    const resolvedOut = outFlag ? path.resolve(outFlag) : path.join(ROOT_DIR, 'frozen.json');
     const manifest = writeFreezeFile({
       rootDir: ROOT_DIR,
       mutantsSha,
-      ...(outFlag ? { outPath: path.resolve(outFlag) } : {}),
+      ...(outFlag ? { outPath: resolvedOut } : {}),
     });
-    process.stdout.write(`Wrote frozen.json:\n${JSON.stringify(manifest, null, 2)}\n`);
+    process.stdout.write(`Wrote ${resolvedOut}:\n${JSON.stringify(manifest, null, 2)}\n`);
     return;
   }
 
@@ -376,6 +387,8 @@ async function main(): Promise<void> {
     const mutants = mutantsDir && fs.existsSync(mutantsDir) ? loadMutantsFromDir(mutantsDir).map((x) => x.mutant) : [];
     assertCompleteRows(rows, manifests, mutants);
     const llmEnv = getEnvFromManifests(manifests);
+    const groupsFlag = getStringFlag(flags, 'groups');
+    const groups = loadAppGroups(groupsFlag ? path.resolve(groupsFlag) : path.join(ROOT_DIR, 'results', 'groups.json'));
     const metrics = computeMetrics({
       runId,
       commit: getGitCommit(),
@@ -388,6 +401,7 @@ async function main(): Promise<void> {
       rows,
       manifests,
       mutants,
+      ...(groups ? { groups } : {}),
       witnessResults: loadWitnessResults(path.join(ROOT_DIR, 'results', 'witness.json')),
     });
     const metricsPath = path.join(resultDir, 'metrics.json');
@@ -425,6 +439,8 @@ async function main(): Promise<void> {
     const witnessResults = witnessPath ? loadWitnessResults(path.resolve(witnessPath)) : undefined;
     assertCompleteRows(rows, manifests, mutants);
     const llmEnv = getEnvFromManifests(manifests);
+    const groupsFlag = getStringFlag(flags, 'groups');
+    const groups = loadAppGroups(groupsFlag ? path.resolve(groupsFlag) : path.join(ROOT_DIR, 'results', 'groups.json'));
 
     const report = computeMetrics({
       runId,
@@ -438,6 +454,7 @@ async function main(): Promise<void> {
       rows,
       manifests,
       mutants,
+      ...(groups ? { groups } : {}),
       witnessResults,
     });
     const serialized = `${JSON.stringify(report, null, 2)}\n`;

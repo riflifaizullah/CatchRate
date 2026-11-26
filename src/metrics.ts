@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import type { Mutant } from './mutate.ts';
 import type { RawRow } from './reporter.ts';
 
@@ -6,17 +7,38 @@ export interface Ratio {
   of: number;
 }
 
+export interface AppGroupsConfig {
+  dev: string[];
+  heldOut: string[];
+  fresh?: string[];
+}
+
+export function loadAppGroups(groupsPath: string): AppGroupsConfig | undefined {
+  if (!fs.existsSync(groupsPath)) return undefined;
+  const parsed = JSON.parse(fs.readFileSync(groupsPath, 'utf8')) as Partial<AppGroupsConfig>;
+  if (!Array.isArray(parsed.dev) || !Array.isArray(parsed.heldOut)) {
+    throw new Error(`Invalid groups config at ${groupsPath}: expected { dev: string[], heldOut: string[], fresh?: string[] }`);
+  }
+  return {
+    dev: parsed.dev.map(String),
+    heldOut: parsed.heldOut.map(String),
+    ...(Array.isArray(parsed.fresh) ? { fresh: parsed.fresh.map(String) } : {}),
+  };
+}
+
 export interface SuitePerAppManifest {
   requested?: number;
   generated?: number;
   rejected?: Record<string, number>;
   ungroundedTargets?: number;
   planFailures?: number;
+  casesWithTransition?: number;
 }
 
 export interface SuiteManifest {
   id: string;
   arm: 'baseline' | 'aria-control' | 'dsl' | 'freeform';
+  agentVersion?: 1 | 2;
   author: string;
   model: string | null;
   modelDigest: string | null;
@@ -85,6 +107,7 @@ export interface SuiteMetrics {
   perApp: Record<string, PerAppMetrics>;
   dev: { caught: Ratio };
   heldOut: { caught: Ratio };
+  fresh?: { caught: Ratio };
   total: { caught: Ratio };
   repairStats: {
     attempted: number;
@@ -98,6 +121,12 @@ export interface SuiteMetrics {
     outputTokens: number;
     wallMs: number;
   };
+}
+
+export interface UnionWithControlEntry {
+  suite: string;
+  perApp: Record<string, { caught: Ratio }>;
+  total: { caught: Ratio };
 }
 
 export interface MetricsReport {
@@ -126,6 +155,7 @@ export interface MetricsReport {
     suiteOnly: string[];
     baselineOnly: string[];
   }>;
+  unionWithControl?: UnionWithControlEntry[];
   byClass: Array<{
     suite: string;
     class: string;
@@ -142,6 +172,7 @@ export interface MetricsInput {
   rows: RawRow[];
   manifests: SuiteManifest[];
   mutants: Mutant[];
+  groups?: AppGroupsConfig;
   witnessResults?: WitnessSummaryItem[];
   injection?: Record<string, unknown>;
 }
@@ -207,8 +238,15 @@ export function computeMetrics(input: MetricsInput): MetricsReport {
   const witnessedCount = witnessList.filter((w) => w.valid).length;
   const dslCeilingCount = witnessList.filter((w) => w.valid && w.kind === 'dsl').length;
 
-  const devMutants = sortedMutants.filter((m) => m.app === 'tasklist');
-  const heldOutMutants = sortedMutants.filter((m) => m.app !== 'tasklist');
+  const devMutants = input.groups
+    ? sortedMutants.filter((m) => input.groups!.dev.includes(m.app))
+    : sortedMutants.filter((m) => m.app === 'tasklist');
+  const heldOutMutants = input.groups
+    ? sortedMutants.filter((m) => input.groups!.heldOut.includes(m.app))
+    : sortedMutants.filter((m) => m.app !== 'tasklist');
+  const freshMutants = input.groups?.fresh
+    ? sortedMutants.filter((m) => input.groups!.fresh!.includes(m.app))
+    : null;
 
   // Index rows by suite -> app -> phase -> variant -> test -> rows
   const rowIndex = new Map<string, RawRow[]>();
@@ -336,6 +374,7 @@ export function computeMetrics(input: MetricsInput): MetricsReport {
 
     const devCaught = devMutants.filter((m) => allCaught.has(m.id)).length;
     const heldOutCaught = heldOutMutants.filter((m) => allCaught.has(m.id)).length;
+    const freshCaught = freshMutants ? freshMutants.filter((m) => allCaught.has(m.id)).length : 0;
 
     suites.push({
       id: manifest.id,
@@ -348,6 +387,7 @@ export function computeMetrics(input: MetricsInput): MetricsReport {
       perApp,
       dev: { caught: { n: devCaught, of: devMutants.length } },
       heldOut: { caught: { n: heldOutCaught, of: heldOutMutants.length } },
+      ...(freshMutants ? { fresh: { caught: { n: freshCaught, of: freshMutants.length } } } : {}),
       total: { caught: { n: allCaught.size, of: sortedMutants.length } },
       repairStats: manifest.repairStats ?? {
         attempted: 0,
@@ -403,6 +443,30 @@ export function computeMetrics(input: MetricsInput): MetricsReport {
         })
     : [];
 
+  // Union with aria-control (budgeted) for every AI suite
+  const controlSuite = suites.find((s) => s.id === 'aria-control');
+  const controlCaught = controlSuite ? (suiteCaughtSets.get(controlSuite.id) ?? new Set<string>()) : null;
+  const unionWithControl: UnionWithControlEntry[] = controlSuite && controlCaught
+    ? suites
+        .filter((s) => s.arm === 'dsl' || s.arm === 'freeform')
+        .map((s) => {
+          const suiteCaught = suiteCaughtSets.get(s.id) ?? new Set<string>();
+          const unionPerApp: Record<string, { caught: Ratio }> = {};
+          const apps = [...new Set([...Object.keys(s.perApp), ...Object.keys(controlSuite.perApp)])].sort();
+          for (const app of apps) {
+            const appMutants = mutantsByApp.get(app) ?? [];
+            const appUnionCount = appMutants.filter((m) => controlCaught.has(m.id) || suiteCaught.has(m.id)).length;
+            unionPerApp[app] = { caught: { n: appUnionCount, of: appMutants.length } };
+          }
+          const totalUnionCount = sortedMutants.filter((m) => controlCaught.has(m.id) || suiteCaught.has(m.id)).length;
+          return {
+            suite: s.id,
+            perApp: unionPerApp,
+            total: { caught: { n: totalUnionCount, of: sortedMutants.length } },
+          };
+        })
+    : [];
+
   // By class
   const classes = Object.keys(byClassCounts).sort();
   const byClass: Array<{ suite: string; class: string; caught: Ratio }> = [];
@@ -445,6 +509,7 @@ export function computeMetrics(input: MetricsInput): MetricsReport {
     suites,
     cells,
     versusBaseline,
+    ...(unionWithControl.length > 0 ? { unionWithControl } : {}),
     byClass,
     injection: input.injection ?? {},
   };

@@ -50,10 +50,13 @@ export function evaluateCiCheck(opts: {
   const maxKeptDrop = opts.tolerance?.maxKeptDrop ?? DEFAULT_TOLERANCE.maxKeptDrop;
   const errors: string[] = [];
 
-  // 1. Witnesses must be 24 of 24
+  // 1. All mutants must be witnessed
   const witnessed = opts.current.mutants.witnessed;
-  if (witnessed.n !== 24 || witnessed.of !== 24) {
-    errors.push(`Witness check failed: got ${witnessed.n} of ${witnessed.of} valid witnesses, expected 24 of 24.`);
+  const totalMutants = opts.current.mutants.total;
+  if (totalMutants <= 0 || witnessed.n !== totalMutants || witnessed.of !== totalMutants) {
+    errors.push(
+      `Witness check failed: got ${witnessed.n} of ${witnessed.of} valid witnesses, expected ${totalMutants} of ${totalMutants}.`,
+    );
   }
 
   // 2. Baseline and control suites must be present and 100% clean-kept with zero holdout false alarms

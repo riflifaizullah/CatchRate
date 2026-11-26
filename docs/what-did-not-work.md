@@ -52,3 +52,34 @@ The first CI run on GitHub (ubuntu-latest) failed three unit tests that pass on 
 - **Fix.** Playwright now runs through an async spawn (`spawnAsync` in `src/matrix.ts`); behaviour is otherwise unchanged. `test/review3.test.ts` checks that the event loop keeps running during a Playwright run (it ticked 0 times before the fix).
 - **Also.** `npm run typecheck` checked the model-written suites, and some 4b and 2b free-form suites contain type errors. Those are the model's output and Playwright runs them without type checks, so `tsconfig.json` now covers our code (`src`, `tools`, `apps`, `test`, the baseline and the shared fixture) and not `suites/generated`.
 - **Rerun.** This fix touched frozen code after mutant results were seen, so `frozen.json` was rewritten and the full grid was rerun from the committed suites (no generation, no prompt change). The stored run is now `results/phase3-grid-r2`; the first run, `phase3-grid`, is in git history at commit `4d2253a`.
+
+## v2 agent development (app A, clean runs only)
+
+All v2 prompt iterations were run strictly on `tasklist` against the clean app (filter + holdout, empty mutants folder), with `qwen3.5:9b`, seed 1, and `MAX_REPAIR_ATTEMPTS = 3`.
+
+### v2 Prompt Iteration 1 (initial v2 prompts, optional `transition` key)
+- **Prompts**: initial `prompts/plan-v2.md`, `prompts/script-dsl-v2.md`, `prompts/script-dsl-assert-v2.md`, `prompts/script-freeform-v2.md`, `prompts/script-freeform-assert-v2.md`, and `prompts/repair-*-v2.md`.
+- **Numbers (`tasklist`, clean app)**:
+  - `v2-9b-dsl-s1`: `generated=9/10`, `kept=2/10`, `broken=7`, `flaky=0`, `ungroundedTargets=0`, `casesWithTransition=0`, `holdoutFalseAlarms=0/10`.
+  - `v2-9b-dsl-s1-repair`: `generated=10/10`, `kept=6/10`, `broken=4`, `flaky=0`, `ungroundedTargets=0`, `casesWithTransition=0`, `holdoutFalseAlarms=0/30`, `repairStats={attempted:8, accepted:4, assertionsChanged:2, unreliable:4}`.
+  - `v2-9b-freeform-s1`: `generated=8/10`, `kept=3/10`, `broken=5`, `flaky=0`, `ungroundedTargets=2`, `casesWithTransition=0`, `holdoutFalseAlarms=0/15`.
+  - `v2-9b-freeform-s1-repair`: `generated=8/10`, `kept=5/10`, `broken=3`, `flaky=0`, `ungroundedTargets=2`, `casesWithTransition=0`, `holdoutFalseAlarms=0/25`, `repairStats={attempted:7, accepted:2, assertionsChanged:1, unreliable:5}`.
+- **What went wrong**: Because `transition` was `.optional()` in the plan JSON schema, Ollama's GBNF grammar made the key optional and `qwen3.5:9b` (`think: false`) omitted `"transition"` on all 10 cases (`casesWithTransition=0`), bypassing transition prefixes entirely. In DSL assertions, the model also passed `text` on `expectVisible` for `aria-label` buttons, used `expectChecked` on `button` targets, and miscounted filtered vs total rows in `expectCount`.
+- **Change for Iteration 2**: Changed the plan schema's `transition` field to a required nullable union (`<transitionId> | null`) so the model must explicitly pick a transition ID or `null` on each case (still no forced count), updated `plan-v2.md` accordingly, and added generic ARIA/DSL rules for `expectVisible`/`expectHidden` `text`, `expectChecked` roles, and `expectCount` filtering.
+
+### v2 Prompt Iteration 2 (nullable `transition` field + generic DSL assertion rules)
+- **Numbers (`tasklist`, clean app)**:
+  - `v2-9b-dsl-s1`: `generated=10/10`, `kept=4/10` (up from `2/10`), `broken=6`, `flaky=0`, `ungroundedTargets=0`, `casesWithTransition=8`, `holdoutFalseAlarms=0/20`.
+  - `v2-9b-dsl-s1-repair`: `generated=10/10`, `kept=5/10` (down from `6/10`), `broken=5`, `flaky=0`, `ungroundedTargets=0`, `casesWithTransition=8`, `holdoutFalseAlarms=0/25`, `repairStats={attempted:6, accepted:1, assertionsChanged:1, unreliable:5}`.
+  - `v2-9b-freeform-s1`: `generated=9/10`, `kept=3/10` (unchanged), `broken=6`, `flaky=0`, `ungroundedTargets=0`, `casesWithTransition=8`, `holdoutFalseAlarms=0/15`.
+  - `v2-9b-freeform-s1-repair`: `generated=9/10`, `kept=5/10` (unchanged), `broken=4`, `flaky=0`, `ungroundedTargets=0`, `casesWithTransition=8`, `holdoutFalseAlarms=0/25`, `repairStats={attempted:7, accepted:2, assertionsChanged:2, unreliable:5}`.
+- **What went wrong**: `casesWithTransition` jumped from 0 to 8 and ungrounded targets dropped to 0 on both arms, doubling un-repaired DSL kept tests (`2/10 -> 4/10`). However, two planned cases attached unrelated transition IDs to goals requiring different actions (making prefix-preserving repair impossible for those cases), DSL assertions repeatedly put table `aria-label` accessible names into `within.text` (which checks DOM inner text, matching 0 elements) and attached unrelated `cell` targets to `expectText`, and free-form assertions invented non-existent attributes (`aria-rowindex`, `aria-activedescendant`) and asserted `.not.toContainText(...)` on `<select>` comboboxes.
+- **Change for Iteration 3**: Added generic guidance to `plan-v2.md` (only tie a case to a transition whose exact action and diff match the goal; never reuse a transition for a different goal), `script-dsl*-v2.md` / `repair-dsl*-v2.md` (never put `aria-label` or table/region accessible names in `within.text`; omit `target` on `expectText`/`expectNoText`; `role:"row"` includes header rows), and `script-freeform-assert-v2.md` / `repair-freeform-assert-v2.md` (only assert attributes/states present in the snapshot; do not assert `.not.toContainText` on `<select>`).
+
+### v2 Prompt Iteration 3 (generic `within.text` / transition-matching / snapshot-only assertions — FINAL)
+- **Numbers (`tasklist`, clean app)**:
+  - `v2-9b-dsl-s1`: `generated=10/10`, `kept=2/10` (was `4/10` in iter 2; `2/10` in v1), `broken=8`, `flaky=0`, `ungroundedTargets=0`, `casesWithTransition=8`, `holdoutFalseAlarms=0/10`.
+  - `v2-9b-dsl-s1-repair`: `generated=10/10`, `kept=7/10` (up from `5/10` in iter 2 and `5/10` in v1), `broken=3`, `flaky=0`, `ungroundedTargets=0`, `casesWithTransition=8`, `holdoutFalseAlarms=0/35`, `repairStats={attempted:8, accepted:5, assertionsChanged:5, unreliable:3}`.
+  - `v2-9b-freeform-s1`: `generated=7/10`, `kept=3/10` (unchanged), `broken=4`, `flaky=0`, `ungroundedTargets=0`, `casesWithTransition=8`, `holdoutFalseAlarms=0/15`.
+  - `v2-9b-freeform-s1-repair`: `generated=9/10`, `kept=5/10` (unchanged; matches v1 `5/10`), `broken=4`, `flaky=0`, `ungroundedTargets=0`, `casesWithTransition=8`, `holdoutFalseAlarms=0/25`, `repairStats={attempted:7, accepted:2, assertionsChanged:0, unreliable:5}`.
+- **Summary**: Reached the 3-iteration prompt budget and stopped. On the clean dev app, `v2-9b-dsl-s1-repair` reached `7/10` kept tests (vs `5/10` in v1) with `0` ungrounded targets, `0/35` holdout false alarms, and `8/10` cases driven by deterministic explorer transitions; offline replay of all 4 suites matched `suites/generated/` byte-for-byte.
