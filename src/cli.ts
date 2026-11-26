@@ -53,14 +53,14 @@ function getStringFlag(flags: Map<string, string | boolean>, key: string): strin
   return typeof v === 'string' ? v : undefined;
 }
 
-function getFrozenForMetrics(): {
+function getFrozenForMetrics(freezePath?: string): {
   baselineSha: string;
   mutantsSha: string;
   promptsSha: string;
   srcSha: string;
   appsSha: string;
 } {
-  const freeze = readFreezeFile(ROOT_DIR);
+  const freeze = readFreezeFile(ROOT_DIR, freezePath);
   if (freeze) {
     return {
       baselineSha: freeze.baselineSha,
@@ -351,6 +351,8 @@ async function main(): Promise<void> {
     const resultDir = path.join(ROOT_DIR, 'results', runId);
     const rawLogPath = path.join(resultDir, 'raw.jsonl');
     const specOverride = getStringFlag(flags, 'spec');
+    const freezeFlag = getStringFlag(flags, 'freeze');
+    const freezePath = freezeFlag ? path.resolve(freezeFlag) : undefined;
 
     const manifests = suites.map((s) => loadSuiteManifest(s, specOverride !== undefined));
     const armBySuite = new Map(manifests.map((m) => [m.id, m.arm]));
@@ -374,6 +376,7 @@ async function main(): Promise<void> {
       rawLogPath,
       mutantsDir,
       targets,
+      ...(freezePath ? { freezePath } : {}),
     });
 
     const rows: RawRow[] = fs.existsSync(rawLogPath)
@@ -397,7 +400,7 @@ async function main(): Promise<void> {
         ollama: llmEnv.ollama,
         gpu: llmEnv.gpu,
       },
-      frozen: getFrozenForMetrics(),
+      frozen: getFrozenForMetrics(freezePath),
       rows,
       manifests,
       mutants,
@@ -424,6 +427,8 @@ async function main(): Promise<void> {
     }
     const mutantsDir = getStringFlag(flags, 'dir');
     const witnessPath = getStringFlag(flags, 'witness');
+    const freezeFlag = getStringFlag(flags, 'freeze');
+    const freezePath = freezeFlag ? path.resolve(freezeFlag) : undefined;
     const outPath = getStringFlag(flags, 'out');
     const runId = getStringFlag(flags, 'run-id') ?? path.basename(path.dirname(path.resolve(rawPath)));
 
@@ -450,7 +455,7 @@ async function main(): Promise<void> {
         ollama: llmEnv.ollama,
         gpu: llmEnv.gpu,
       },
-      frozen: getFrozenForMetrics(),
+      frozen: getFrozenForMetrics(freezePath),
       rows,
       manifests,
       mutants,

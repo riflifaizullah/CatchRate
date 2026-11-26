@@ -83,3 +83,10 @@ All v2 prompt iterations were run strictly on `tasklist` against the clean app (
   - `v2-9b-freeform-s1`: `generated=7/10`, `kept=3/10` (unchanged), `broken=4`, `flaky=0`, `ungroundedTargets=0`, `casesWithTransition=8`, `holdoutFalseAlarms=0/15`.
   - `v2-9b-freeform-s1-repair`: `generated=9/10`, `kept=5/10` (unchanged; matches v1 `5/10`), `broken=4`, `flaky=0`, `ungroundedTargets=0`, `casesWithTransition=8`, `holdoutFalseAlarms=0/25`, `repairStats={attempted:7, accepted:2, assertionsChanged:0, unreliable:5}`.
 - **Summary**: Reached the 3-iteration prompt budget and stopped. On the clean dev app, `v2-9b-dsl-s1-repair` reached `7/10` kept tests (vs `5/10` in v1) with `0` ungrounded targets, `0/35` holdout false alarms, and `8/10` cases driven by deterministic explorer transitions; offline replay of all 4 suites matched `suites/generated/` byte-for-byte.
+
+## v2 freeze written before the matrix could use it (27 Nov 2026)
+
+`frozen-v2.json` was written (6fe52b1), then it turned out `node src/cli.ts matrix` always verified `frozen.json`, the v1 record, so
+it refused to run v2 suites on held-out mutants. Opus added `--freeze <file>` to the `matrix` and `metrics` commands (default unchanged,
+test in `test/review4.test.ts`) and refroze. No matrix run had happened and the D mutants were still sealed, so no result was seen
+before the change.
