@@ -1,0 +1,464 @@
+{
+  "app": "helpdesk",
+  "maxDepth": 3,
+  "maxStates": 25,
+  "snapshotTrimRule": "LF-normalized body.ariaSnapshot() trimmed from the end at line boundaries to fit within maxBytes UTF-8 bytes, appending a truncation marker line when exceeded.",
+  "states": [
+    {
+      "id": "S01",
+      "setup": "none",
+      "startPath": "/login",
+      "depth": 0,
+      "actions": [],
+      "urlPath": "/login",
+      "ariaSnapshot": "- banner: DeskLite\n- main:\n  - heading \"Sign in to DeskLite\" [level=1]\n  - text: Email\n  - textbox \"Email\"\n  - text: Password\n  - textbox \"Password\"\n  - button \"Sign in\"",
+      "snapshotBytes": 169,
+      "snapshotHash": "894ad1c0170da6705dad7b948875cf2112fc62bedfe3dfe7f4a9ca8d0da329bf",
+      "summary": "url=/login | headings=[Sign in to DeskLite] | controls=[textbox:Email, textbox:Password, button:Sign in]"
+    },
+    {
+      "id": "S02",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 0,
+      "actions": [],
+      "urlPath": "/tickets",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - heading \"Tickets\" [level=1]\n  - text: \"Open: 4 In Progress: 2 Resolved: 2\"\n  - region \"Filter tickets\":\n    - text: Status\n    - combobox \"Status\":\n      - option \"All\" [selected]\n      - option \"Open\"\n      - option \"In Progress\"\n      - option \"Resolved\"\n    - text: Priority\n    - combobox \"Priority\":\n      - option \"All\" [selected]\n      - option \"Urgent\"\n      - option \"High\"\n      - option \"Medium\"\n      - option \"Low\"\n    - text: Search\n    - textbox \"Search\"\n    - text: Sort\n    - combobox \"Sort\":\n      - option \"Newest first\" [selected]\n      - option \"Priority (highest first)\"\n      - option \"Title (A-Z)\"\n    - button \"Apply filters\"\n    - link \"Clear filters\":\n      - /url: /tickets\n  - paragraph: Showing 1-5 of 8 tickets\n  - link \"New ticket\":\n    - /url: /tickets/new\n  - table \"Tickets\":\n    - rowgroup:\n      - row \"ID Title Status Priority Assignee Updated Actions\":\n        - columnheader \"ID\"\n        - columnheader \"Title\"\n        - columnheader \"Status\"\n        - columnheader \"Priority\"\n        - columnheader \"Assignee\"\n        - columnheader \"Updated\"\n        - columnheader \"Actions\"\n    - rowgroup:\n      - row \"TK-101 Printer jam on floor 2 Open High Amina 2026-11-25 Edit Delete\":\n        - cell \"TK-101\"\n        - cell \"Printer jam on floor 2\":\n          - link \"Printer jam on floor 2\":\n            - /url: /tickets/TK-101\n        - cell \"Open\"\n        - cell \"High\"\n        - cell \"Amina\"\n        - cell \"2026-11-25\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-101/edit\n          - button \"Delete\"\n      - row \"TK-102 VPN drops every hour Open Urgent Budi 2026-11-24 Edit Delete\":\n        - cell \"TK-102\"\n        - cell \"VPN drops every hour\":\n          - link \"VPN drops every hour\":\n            - /url: /tickets/TK-102\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-24\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-102/edit\n          - button \"Delete\"\n      - row \"TK-103 New monitor request In Progress Low Amina 2026-11-23 Edit Delete\":\n        - cell \"TK-103\"\n        - cell \"New monitor request\":\n          - link \"New monitor request\":\n            - /url: /tickets/TK-103\n        - cell \"In Progress\"\n        - cell \"Low\"\n        - cell \"Amina\"\n        - cell \"2026-11-23\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-103/edit\n          - button \"Delete\"\n      - row \"TK-104 Email signature broken Resolved Low Chong 2026-11-22 Edit Delete\":\n        - cell \"TK-104\"\n        - cell \"Email signature broken\":\n          - link \"Email signature broken\":\n            - /url: /tickets/TK-104\n        - cell \"Resolved\"\n        - cell \"Low\"\n        - cell \"Chong\"\n        - cell \"2026-11-22\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-104/edit\n          - button \"Delete\"\n      - row \"TK-105 Payroll login locked Open Urgent Budi 2026-11-21 Edit Delete\":\n        - cell \"TK-105\"\n        - cell \"Payroll login locked\":\n          - link \"Payroll login locked\":\n            - /url: /tickets/TK-105\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-21\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-105/edit\n          - button \"Delete\"\n  - button \"Previous\" [disabled]\n  - text: Page 1 of 2\n  - button \"Next\"",
+      "snapshotBytes": 3626,
+      "snapshotHash": "7019ad89946ead60695444f4d7721576ca60a2f99c3de6c6025a17a09eebc4f2",
+      "summary": "url=/tickets | headings=[Tickets] | controls=[link:Tickets, link:New ticket, button:Sign out, combobox:Status, combobox:Priority, textbox:Search, combobox:Sort, button:Apply filters]"
+    },
+    {
+      "id": "S03",
+      "setup": "none",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickButton",
+          "name": "Sign in"
+        }
+      ],
+      "urlPath": "/login",
+      "ariaSnapshot": "- banner: DeskLite\n- main:\n  - heading \"Sign in to DeskLite\" [level=1]\n  - alert: Invalid email or password\n  - text: Email\n  - textbox \"Email\"\n  - text: Password\n  - textbox \"Password\"\n  - button \"Sign in\"",
+      "snapshotBytes": 206,
+      "snapshotHash": "a09ffc517f78c80ed6da28e8ad8a8cde1cccf108de19d1bcadca6d11d1f387b5",
+      "summary": "url=/login | headings=[Sign in to DeskLite] | controls=[textbox:Email, textbox:Password, button:Sign in]"
+    },
+    {
+      "id": "S04",
+      "setup": "none",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "fillAndSubmit",
+          "fields": [
+            {
+              "kind": "input",
+              "name": "Email",
+              "value": "Sample entry text"
+            },
+            {
+              "kind": "input",
+              "name": "Password",
+              "value": "sample-pass-1"
+            }
+          ],
+          "submitName": "Sign in"
+        }
+      ],
+      "urlPath": "/login",
+      "ariaSnapshot": "- banner: DeskLite\n- main:\n  - heading \"Sign in to DeskLite\" [level=1]\n  - alert: Invalid email or password\n  - text: Email\n  - textbox \"Email\": Sample entry text\n  - text: Password\n  - textbox \"Password\"\n  - button \"Sign in\"",
+      "snapshotBytes": 225,
+      "snapshotHash": "5c34a7afd79e62e9bd54f7e8276d033e387d99da686d7778df9c69e6bdf14760",
+      "summary": "url=/login | headings=[Sign in to DeskLite] | controls=[textbox:Email, textbox:Password, button:Sign in]"
+    },
+    {
+      "id": "S05",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickLink",
+          "name": "New ticket",
+          "href": "/tickets/new",
+          "nth": 0
+        }
+      ],
+      "urlPath": "/tickets/new",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - heading \"New ticket\" [level=1]\n  - text: Title\n  - textbox \"Title\"\n  - text: Description\n  - textbox \"Description\"\n  - text: Priority\n  - combobox \"Priority\":\n    - option \"Urgent\"\n    - option \"High\"\n    - option \"Medium\" [selected]\n    - option \"Low\"\n  - text: Assignee\n  - textbox \"Assignee\"\n  - button \"Create ticket\"\n  - link \"Cancel\":\n    - /url: /tickets",
+      "snapshotBytes": 546,
+      "snapshotHash": "d34358df3cfdf7b63db49c2a6a45c08f01d22125c19018dd0f88a8804f8d247c",
+      "summary": "url=/tickets/new | headings=[New ticket] | controls=[link:Tickets, link:New ticket, button:Sign out, textbox:Title, textbox:Description, combobox:Priority, textbox:Assignee, button:Create ticket]"
+    },
+    {
+      "id": "S06",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickLink",
+          "name": "Printer jam on floor 2",
+          "href": "/tickets/TK-101",
+          "nth": 0
+        }
+      ],
+      "urlPath": "/tickets/TK-101",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - 'heading \"TK-101: Printer jam on floor 2\" [level=1]'\n  - term: Status\n  - definition: Open\n  - term: Priority\n  - definition: High\n  - term: Assignee\n  - definition: Amina\n  - term: Updated\n  - definition: 2026-11-25\n  - term: Description\n  - definition: Laser printer near reception jams on duplex jobs.\n  - link \"Edit ticket\":\n    - /url: /tickets/TK-101/edit\n  - button \"Delete ticket\"\n  - link \"Back to tickets\":\n    - /url: /tickets",
+      "snapshotBytes": 622,
+      "snapshotHash": "78d7b1ea1584d9161a90db5f53fce5dfdb451333300d5b51ac5e829356669f7d",
+      "summary": "url=/tickets/TK-101 | controls=[link:Tickets, link:New ticket, button:Sign out, link:Edit ticket, button:Delete ticket, link:Back to tickets]"
+    },
+    {
+      "id": "S07",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickLink",
+          "name": "Edit",
+          "href": "/tickets/TK-101/edit",
+          "nth": 0
+        }
+      ],
+      "urlPath": "/tickets/TK-101/edit",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - heading \"Edit TK-101\" [level=1]\n  - text: Title\n  - textbox \"Title\": Printer jam on floor 2\n  - text: Description\n  - textbox \"Description\": Laser printer near reception jams on duplex jobs.\n  - text: Status\n  - combobox \"Status\":\n    - option \"Open\" [selected]\n    - option \"In Progress\"\n    - option \"Resolved\"\n  - text: Priority\n  - combobox \"Priority\":\n    - option \"Urgent\"\n    - option \"High\" [selected]\n    - option \"Medium\"\n    - option \"Low\"\n  - text: Assignee\n  - textbox \"Assignee\": Amina\n  - text: Resolution note\n  - textbox \"Resolution note\"\n  - button \"Save changes\"\n  - link \"Cancel\":\n    - /url: /tickets/TK-101",
+      "snapshotBytes": 813,
+      "snapshotHash": "efe9c78509666872863612ac52bcefa4312393e0f87551d34d8f029d42003a13",
+      "summary": "url=/tickets/TK-101/edit | headings=[Edit TK-101] | controls=[link:Tickets, link:New ticket, button:Sign out, textbox:Title, textbox:Description, combobox:Status, combobox:Priority, textbox:Assignee]"
+    },
+    {
+      "id": "S08",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickLink",
+          "name": "VPN drops every hour",
+          "href": "/tickets/TK-102",
+          "nth": 0
+        }
+      ],
+      "urlPath": "/tickets/TK-102",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - 'heading \"TK-102: VPN drops every hour\" [level=1]'\n  - term: Status\n  - definition: Open\n  - term: Priority\n  - definition: Urgent\n  - term: Assignee\n  - definition: Budi\n  - term: Updated\n  - definition: 2026-11-24\n  - term: Description\n  - definition: Remote agents disconnect from corporate VPN every 60 minutes.\n  - link \"Edit ticket\":\n    - /url: /tickets/TK-102/edit\n  - button \"Delete ticket\"\n  - link \"Back to tickets\":\n    - /url: /tickets",
+      "snapshotBytes": 633,
+      "snapshotHash": "145a1b6787ea0d3b76424cb28aa46119b87012a7368b1b8d0bbaa5987ab179fe",
+      "summary": "url=/tickets/TK-102 | controls=[link:Tickets, link:New ticket, button:Sign out, link:Edit ticket, button:Delete ticket, link:Back to tickets]"
+    },
+    {
+      "id": "S09",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickLink",
+          "name": "Edit",
+          "href": "/tickets/TK-102/edit",
+          "nth": 1
+        }
+      ],
+      "urlPath": "/tickets/TK-102/edit",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - heading \"Edit TK-102\" [level=1]\n  - text: Title\n  - textbox \"Title\": VPN drops every hour\n  - text: Description\n  - textbox \"Description\": Remote agents disconnect from corporate VPN every 60 minutes.\n  - text: Status\n  - combobox \"Status\":\n    - option \"Open\" [selected]\n    - option \"In Progress\"\n    - option \"Resolved\"\n  - text: Priority\n  - combobox \"Priority\":\n    - option \"Urgent\" [selected]\n    - option \"High\"\n    - option \"Medium\"\n    - option \"Low\"\n  - text: Assignee\n  - textbox \"Assignee\": Budi\n  - text: Resolution note\n  - textbox \"Resolution note\"\n  - button \"Save changes\"\n  - link \"Cancel\":\n    - /url: /tickets/TK-102",
+      "snapshotBytes": 822,
+      "snapshotHash": "64be9b0153bd864c08f2e29ade52f8c34b63e16664b30f6f7d9bd8b28cee6140",
+      "summary": "url=/tickets/TK-102/edit | headings=[Edit TK-102] | controls=[link:Tickets, link:New ticket, button:Sign out, textbox:Title, textbox:Description, combobox:Status, combobox:Priority, textbox:Assignee]"
+    },
+    {
+      "id": "S10",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickLink",
+          "name": "New monitor request",
+          "href": "/tickets/TK-103",
+          "nth": 0
+        }
+      ],
+      "urlPath": "/tickets/TK-103",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - 'heading \"TK-103: New monitor request\" [level=1]'\n  - term: Status\n  - definition: In Progress\n  - term: Priority\n  - definition: Low\n  - term: Assignee\n  - definition: Amina\n  - term: Updated\n  - definition: 2026-11-23\n  - term: Description\n  - definition: Second 24-inch display requested for finance desk.\n  - link \"Edit ticket\":\n    - /url: /tickets/TK-103/edit\n  - button \"Delete ticket\"\n  - link \"Back to tickets\":\n    - /url: /tickets",
+      "snapshotBytes": 626,
+      "snapshotHash": "d8b5543929d1d4353c7ad98cd1d6b2ea2b6ec6555c86fd7e8cdb9cc7457231b6",
+      "summary": "url=/tickets/TK-103 | controls=[link:Tickets, link:New ticket, button:Sign out, link:Edit ticket, button:Delete ticket, link:Back to tickets]"
+    },
+    {
+      "id": "S11",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickLink",
+          "name": "Edit",
+          "href": "/tickets/TK-103/edit",
+          "nth": 2
+        }
+      ],
+      "urlPath": "/tickets/TK-103/edit",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - heading \"Edit TK-103\" [level=1]\n  - text: Title\n  - textbox \"Title\": New monitor request\n  - text: Description\n  - textbox \"Description\": Second 24-inch display requested for finance desk.\n  - text: Status\n  - combobox \"Status\":\n    - option \"Open\"\n    - option \"In Progress\" [selected]\n    - option \"Resolved\"\n  - text: Priority\n  - combobox \"Priority\":\n    - option \"Urgent\"\n    - option \"High\"\n    - option \"Medium\"\n    - option \"Low\" [selected]\n  - text: Assignee\n  - textbox \"Assignee\": Amina\n  - text: Resolution note\n  - textbox \"Resolution note\"\n  - button \"Save changes\"\n  - link \"Cancel\":\n    - /url: /tickets/TK-103",
+      "snapshotBytes": 811,
+      "snapshotHash": "00e0e3d8708e7816a1e5960cd95eaa685a7bea0f68860a2fd7743d55f0544be2",
+      "summary": "url=/tickets/TK-103/edit | headings=[Edit TK-103] | controls=[link:Tickets, link:New ticket, button:Sign out, textbox:Title, textbox:Description, combobox:Status, combobox:Priority, textbox:Assignee]"
+    },
+    {
+      "id": "S12",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickLink",
+          "name": "Email signature broken",
+          "href": "/tickets/TK-104",
+          "nth": 0
+        }
+      ],
+      "urlPath": "/tickets/TK-104",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - 'heading \"TK-104: Email signature broken\" [level=1]'\n  - term: Status\n  - definition: Resolved\n  - term: Priority\n  - definition: Low\n  - term: Assignee\n  - definition: Chong\n  - term: Updated\n  - definition: 2026-11-22\n  - term: Description\n  - definition: Company logo image does not align in webmail.\n  - term: Resolution note\n  - definition: Updated HTML signature template.\n  - link \"Edit ticket\":\n    - /url: /tickets/TK-104/edit\n  - button \"Delete ticket\"\n  - link \"Back to tickets\":\n    - /url: /tickets",
+      "snapshotBytes": 696,
+      "snapshotHash": "f7f6052dc14f41e3d053555c6143eb94f8e6540a2899ebabdfa8cb0cac0f85aa",
+      "summary": "url=/tickets/TK-104 | controls=[link:Tickets, link:New ticket, button:Sign out, link:Edit ticket, button:Delete ticket, link:Back to tickets]"
+    },
+    {
+      "id": "S13",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickLink",
+          "name": "Edit",
+          "href": "/tickets/TK-104/edit",
+          "nth": 3
+        }
+      ],
+      "urlPath": "/tickets/TK-104/edit",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - heading \"Edit TK-104\" [level=1]\n  - text: Title\n  - textbox \"Title\": Email signature broken\n  - text: Description\n  - textbox \"Description\": Company logo image does not align in webmail.\n  - text: Status\n  - combobox \"Status\":\n    - option \"Open\"\n    - option \"In Progress\"\n    - option \"Resolved\" [selected]\n  - text: Priority\n  - combobox \"Priority\":\n    - option \"Urgent\"\n    - option \"High\"\n    - option \"Medium\"\n    - option \"Low\" [selected]\n  - text: Assignee\n  - textbox \"Assignee\": Chong\n  - text: Resolution note\n  - textbox \"Resolution note\": Updated HTML signature template.\n  - button \"Save changes\"\n  - link \"Cancel\":\n    - /url: /tickets/TK-104",
+      "snapshotBytes": 843,
+      "snapshotHash": "1ec6a64a262c54e7b871a04e65cef9832a54a20f15704d1bcee3304a76c4c85e",
+      "summary": "url=/tickets/TK-104/edit | headings=[Edit TK-104] | controls=[link:Tickets, link:New ticket, button:Sign out, textbox:Title, textbox:Description, combobox:Status, combobox:Priority, textbox:Assignee]"
+    },
+    {
+      "id": "S14",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickLink",
+          "name": "Payroll login locked",
+          "href": "/tickets/TK-105",
+          "nth": 0
+        }
+      ],
+      "urlPath": "/tickets/TK-105",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - 'heading \"TK-105: Payroll login locked\" [level=1]'\n  - term: Status\n  - definition: Open\n  - term: Priority\n  - definition: Urgent\n  - term: Assignee\n  - definition: Budi\n  - term: Updated\n  - definition: 2026-11-21\n  - term: Description\n  - definition: HR manager locked out after password rotation.\n  - link \"Edit ticket\":\n    - /url: /tickets/TK-105/edit\n  - button \"Delete ticket\"\n  - link \"Back to tickets\":\n    - /url: /tickets",
+      "snapshotBytes": 618,
+      "snapshotHash": "f8279204273bf751a65bfc4603ed07c469d7510f4d4eab1422554372143e9677",
+      "summary": "url=/tickets/TK-105 | controls=[link:Tickets, link:New ticket, button:Sign out, link:Edit ticket, button:Delete ticket, link:Back to tickets]"
+    },
+    {
+      "id": "S15",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickLink",
+          "name": "Edit",
+          "href": "/tickets/TK-105/edit",
+          "nth": 4
+        }
+      ],
+      "urlPath": "/tickets/TK-105/edit",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - heading \"Edit TK-105\" [level=1]\n  - text: Title\n  - textbox \"Title\": Payroll login locked\n  - text: Description\n  - textbox \"Description\": HR manager locked out after password rotation.\n  - text: Status\n  - combobox \"Status\":\n    - option \"Open\" [selected]\n    - option \"In Progress\"\n    - option \"Resolved\"\n  - text: Priority\n  - combobox \"Priority\":\n    - option \"Urgent\" [selected]\n    - option \"High\"\n    - option \"Medium\"\n    - option \"Low\"\n  - text: Assignee\n  - textbox \"Assignee\": Budi\n  - text: Resolution note\n  - textbox \"Resolution note\"\n  - button \"Save changes\"\n  - link \"Cancel\":\n    - /url: /tickets/TK-105",
+      "snapshotBytes": 807,
+      "snapshotHash": "319f038e6453f6901e76e1e1277cd56405e19799a8030adc73ff14a5a706a044",
+      "summary": "url=/tickets/TK-105/edit | headings=[Edit TK-105] | controls=[link:Tickets, link:New ticket, button:Sign out, textbox:Title, textbox:Description, combobox:Status, combobox:Priority, textbox:Assignee]"
+    },
+    {
+      "id": "S16",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickButton",
+          "name": "Apply filters"
+        }
+      ],
+      "urlPath": "/tickets?status=All&priority=All&search=&sort=newest",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - heading \"Tickets\" [level=1]\n  - text: \"Open: 4 In Progress: 2 Resolved: 2\"\n  - region \"Filter tickets\":\n    - text: Status\n    - combobox \"Status\":\n      - option \"All\" [selected]\n      - option \"Open\"\n      - option \"In Progress\"\n      - option \"Resolved\"\n    - text: Priority\n    - combobox \"Priority\":\n      - option \"All\" [selected]\n      - option \"Urgent\"\n      - option \"High\"\n      - option \"Medium\"\n      - option \"Low\"\n    - text: Search\n    - textbox \"Search\"\n    - text: Sort\n    - combobox \"Sort\":\n      - option \"Newest first\" [selected]\n      - option \"Priority (highest first)\"\n      - option \"Title (A-Z)\"\n    - button \"Apply filters\"\n    - link \"Clear filters\":\n      - /url: /tickets\n  - paragraph: Showing 1-5 of 8 tickets\n  - link \"New ticket\":\n    - /url: /tickets/new\n  - table \"Tickets\":\n    - rowgroup:\n      - row \"ID Title Status Priority Assignee Updated Actions\":\n        - columnheader \"ID\"\n        - columnheader \"Title\"\n        - columnheader \"Status\"\n        - columnheader \"Priority\"\n        - columnheader \"Assignee\"\n        - columnheader \"Updated\"\n        - columnheader \"Actions\"\n    - rowgroup:\n      - row \"TK-101 Printer jam on floor 2 Open High Amina 2026-11-25 Edit Delete\":\n        - cell \"TK-101\"\n        - cell \"Printer jam on floor 2\":\n          - link \"Printer jam on floor 2\":\n            - /url: /tickets/TK-101\n        - cell \"Open\"\n        - cell \"High\"\n        - cell \"Amina\"\n        - cell \"2026-11-25\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-101/edit\n          - button \"Delete\"\n      - row \"TK-102 VPN drops every hour Open Urgent Budi 2026-11-24 Edit Delete\":\n        - cell \"TK-102\"\n        - cell \"VPN drops every hour\":\n          - link \"VPN drops every hour\":\n            - /url: /tickets/TK-102\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-24\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-102/edit\n          - button \"Delete\"\n      - row \"TK-103 New monitor request In Progress Low Amina 2026-11-23 Edit Delete\":\n        - cell \"TK-103\"\n        - cell \"New monitor request\":\n          - link \"New monitor request\":\n            - /url: /tickets/TK-103\n        - cell \"In Progress\"\n        - cell \"Low\"\n        - cell \"Amina\"\n        - cell \"2026-11-23\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-103/edit\n          - button \"Delete\"\n      - row \"TK-104 Email signature broken Resolved Low Chong 2026-11-22 Edit Delete\":\n        - cell \"TK-104\"\n        - cell \"Email signature broken\":\n          - link \"Email signature broken\":\n            - /url: /tickets/TK-104\n        - cell \"Resolved\"\n        - cell \"Low\"\n        - cell \"Chong\"\n        - cell \"2026-11-22\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-104/edit\n          - button \"Delete\"\n      - row \"TK-105 Payroll login locked Open Urgent Budi 2026-11-21 Edit Delete\":\n        - cell \"TK-105\"\n        - cell \"Payroll login locked\":\n          - link \"Payroll login locked\":\n            - /url: /tickets/TK-105\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-21\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-105/edit\n          - button \"Delete\"\n  - button \"Previous\" [disabled]\n  - text: Page 1 of 2\n  - button \"Next\"",
+      "snapshotBytes": 3626,
+      "snapshotHash": "9724852ac8e7678a61c02c189cb8345e97efbe62bce10a83a96cfe8d4ad5ddd1",
+      "summary": "url=/tickets?status=All&priority=All&search=&sort=newest | headings=[Tickets] | controls=[link:Tickets, link:New ticket, button:Sign out, combobox:Status, combobox:Priority, textbox:Search, combobox:Sort, button:Apply filters]"
+    },
+    {
+      "id": "S17",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickButton",
+          "name": "Delete"
+        }
+      ],
+      "urlPath": "/tickets",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - heading \"Tickets\" [level=1]\n  - text: \"Open: 4 In Progress: 2 Resolved: 2\"\n  - region \"Filter tickets\":\n    - text: Status\n    - combobox \"Status\":\n      - option \"All\" [selected]\n      - option \"Open\"\n      - option \"In Progress\"\n      - option \"Resolved\"\n    - text: Priority\n    - combobox \"Priority\":\n      - option \"All\" [selected]\n      - option \"Urgent\"\n      - option \"High\"\n      - option \"Medium\"\n      - option \"Low\"\n    - text: Search\n    - textbox \"Search\"\n    - text: Sort\n    - combobox \"Sort\":\n      - option \"Newest first\" [selected]\n      - option \"Priority (highest first)\"\n      - option \"Title (A-Z)\"\n    - button \"Apply filters\"\n    - link \"Clear filters\":\n      - /url: /tickets\n  - paragraph: Showing 1-5 of 8 tickets\n  - link \"New ticket\":\n    - /url: /tickets/new\n  - table \"Tickets\":\n    - rowgroup:\n      - row \"ID Title Status Priority Assignee Updated Actions\":\n        - columnheader \"ID\"\n        - columnheader \"Title\"\n        - columnheader \"Status\"\n        - columnheader \"Priority\"\n        - columnheader \"Assignee\"\n        - columnheader \"Updated\"\n        - columnheader \"Actions\"\n    - rowgroup:\n      - row \"TK-101 Printer jam on floor 2 Open High Amina 2026-11-25 Edit Delete\":\n        - cell \"TK-101\"\n        - cell \"Printer jam on floor 2\":\n          - link \"Printer jam on floor 2\":\n            - /url: /tickets/TK-101\n        - cell \"Open\"\n        - cell \"High\"\n        - cell \"Amina\"\n        - cell \"2026-11-25\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-101/edit\n          - button \"Delete\"\n      - row \"TK-102 VPN drops every hour Open Urgent Budi 2026-11-24 Edit Delete\":\n        - cell \"TK-102\"\n        - cell \"VPN drops every hour\":\n          - link \"VPN drops every hour\":\n            - /url: /tickets/TK-102\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-24\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-102/edit\n          - button \"Delete\"\n      - row \"TK-103 New monitor request In Progress Low Amina 2026-11-23 Edit Delete\":\n        - cell \"TK-103\"\n        - cell \"New monitor request\":\n          - link \"New monitor request\":\n            - /url: /tickets/TK-103\n        - cell \"In Progress\"\n        - cell \"Low\"\n        - cell \"Amina\"\n        - cell \"2026-11-23\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-103/edit\n          - button \"Delete\"\n      - row \"TK-104 Email signature broken Resolved Low Chong 2026-11-22 Edit Delete\":\n        - cell \"TK-104\"\n        - cell \"Email signature broken\":\n          - link \"Email signature broken\":\n            - /url: /tickets/TK-104\n        - cell \"Resolved\"\n        - cell \"Low\"\n        - cell \"Chong\"\n        - cell \"2026-11-22\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-104/edit\n          - button \"Delete\"\n      - row \"TK-105 Payroll login locked Open Urgent Budi 2026-11-21 Edit Delete\":\n        - cell \"TK-105\"\n        - cell \"Payroll login locked\":\n          - link \"Payroll login locked\":\n            - /url: /tickets/TK-105\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-21\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-105/edit\n          - button \"Delete\"\n  - button \"Previous\" [disabled]\n  - text: Page 1 of 2\n  - button \"Next\"\n- dialog \"Confirm delete\":\n  - heading \"Confirm delete\" [level=2]\n  - paragraph: \"Delete ticket TK-101: Printer jam on floor 2?\"\n  - button \"Cancel\"\n  - button \"Confirm\"",
+      "snapshotBytes": 3796,
+      "snapshotHash": "12721cae9527ab97534bc30ef0fb17427c406651bcbfcce9332004dc99ddde85",
+      "summary": "url=/tickets | headings=[Tickets, Confirm delete] | controls=[link:Tickets, link:New ticket, button:Sign out, combobox:Status, combobox:Priority, textbox:Search, combobox:Sort, button:Apply filters]"
+    },
+    {
+      "id": "S18",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickButton",
+          "name": "Next"
+        }
+      ],
+      "urlPath": "/tickets?status=All&priority=All&search=&sort=newest&page=2",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - heading \"Tickets\" [level=1]\n  - text: \"Open: 4 In Progress: 2 Resolved: 2\"\n  - region \"Filter tickets\":\n    - text: Status\n    - combobox \"Status\":\n      - option \"All\" [selected]\n      - option \"Open\"\n      - option \"In Progress\"\n      - option \"Resolved\"\n    - text: Priority\n    - combobox \"Priority\":\n      - option \"All\" [selected]\n      - option \"Urgent\"\n      - option \"High\"\n      - option \"Medium\"\n      - option \"Low\"\n    - text: Search\n    - textbox \"Search\"\n    - text: Sort\n    - combobox \"Sort\":\n      - option \"Newest first\" [selected]\n      - option \"Priority (highest first)\"\n      - option \"Title (A-Z)\"\n    - button \"Apply filters\"\n    - link \"Clear filters\":\n      - /url: /tickets\n  - paragraph: Showing 6-8 of 8 tickets\n  - link \"New ticket\":\n    - /url: /tickets/new\n  - table \"Tickets\":\n    - rowgroup:\n      - row \"ID Title Status Priority Assignee Updated Actions\":\n        - columnheader \"ID\"\n        - columnheader \"Title\"\n        - columnheader \"Status\"\n        - columnheader \"Priority\"\n        - columnheader \"Assignee\"\n        - columnheader \"Updated\"\n        - columnheader \"Actions\"\n    - rowgroup:\n      - row \"TK-106 Wifi slow in meeting room B In Progress Medium Amina 2026-11-20 Edit Delete\":\n        - cell \"TK-106\"\n        - cell \"Wifi slow in meeting room B\":\n          - link \"Wifi slow in meeting room B\":\n            - /url: /tickets/TK-106\n        - cell \"In Progress\"\n        - cell \"Medium\"\n        - cell \"Amina\"\n        - cell \"2026-11-20\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-106/edit\n          - button \"Delete\"\n      - row \"TK-107 Keyboard replacement Resolved Low Chong 2026-11-19 Edit Delete\":\n        - cell \"TK-107\"\n        - cell \"Keyboard replacement\":\n          - link \"Keyboard replacement\":\n            - /url: /tickets/TK-107\n        - cell \"Resolved\"\n        - cell \"Low\"\n        - cell \"Chong\"\n        - cell \"2026-11-19\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-107/edit\n          - button \"Delete\"\n      - row \"TK-108 Invoice PDF export timeout Open High Budi 2026-11-18 Edit Delete\":\n        - cell \"TK-108\"\n        - cell \"Invoice PDF export timeout\":\n          - link \"Invoice PDF export timeout\":\n            - /url: /tickets/TK-108\n        - cell \"Open\"\n        - cell \"High\"\n        - cell \"Budi\"\n        - cell \"2026-11-18\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-108/edit\n          - button \"Delete\"\n  - button \"Previous\"\n  - text: Page 2 of 2\n  - button \"Next\" [disabled]",
+      "snapshotBytes": 2774,
+      "snapshotHash": "6f742e304492bc17fba05a1910902a3e95252b7a38fe06455cf7d9f6d653186d",
+      "summary": "url=/tickets?status=All&priority=All&search=&sort=newest&page=2 | headings=[Tickets] | controls=[link:Tickets, link:New ticket, button:Sign out, combobox:Status, combobox:Priority, textbox:Search, combobox:Sort, button:Apply filters]"
+    },
+    {
+      "id": "S19",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Status",
+          "value": "Open"
+        }
+      ],
+      "urlPath": "/tickets",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - heading \"Tickets\" [level=1]\n  - text: \"Open: 4 In Progress: 2 Resolved: 2\"\n  - region \"Filter tickets\":\n    - text: Status\n    - combobox \"Status\":\n      - option \"All\"\n      - option \"Open\" [selected]\n      - option \"In Progress\"\n      - option \"Resolved\"\n    - text: Priority\n    - combobox \"Priority\":\n      - option \"All\" [selected]\n      - option \"Urgent\"\n      - option \"High\"\n      - option \"Medium\"\n      - option \"Low\"\n    - text: Search\n    - textbox \"Search\"\n    - text: Sort\n    - combobox \"Sort\":\n      - option \"Newest first\" [selected]\n      - option \"Priority (highest first)\"\n      - option \"Title (A-Z)\"\n    - button \"Apply filters\"\n    - link \"Clear filters\":\n      - /url: /tickets\n  - paragraph: Showing 1-5 of 8 tickets\n  - link \"New ticket\":\n    - /url: /tickets/new\n  - table \"Tickets\":\n    - rowgroup:\n      - row \"ID Title Status Priority Assignee Updated Actions\":\n        - columnheader \"ID\"\n        - columnheader \"Title\"\n        - columnheader \"Status\"\n        - columnheader \"Priority\"\n        - columnheader \"Assignee\"\n        - columnheader \"Updated\"\n        - columnheader \"Actions\"\n    - rowgroup:\n      - row \"TK-101 Printer jam on floor 2 Open High Amina 2026-11-25 Edit Delete\":\n        - cell \"TK-101\"\n        - cell \"Printer jam on floor 2\":\n          - link \"Printer jam on floor 2\":\n            - /url: /tickets/TK-101\n        - cell \"Open\"\n        - cell \"High\"\n        - cell \"Amina\"\n        - cell \"2026-11-25\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-101/edit\n          - button \"Delete\"\n      - row \"TK-102 VPN drops every hour Open Urgent Budi 2026-11-24 Edit Delete\":\n        - cell \"TK-102\"\n        - cell \"VPN drops every hour\":\n          - link \"VPN drops every hour\":\n            - /url: /tickets/TK-102\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-24\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-102/edit\n          - button \"Delete\"\n      - row \"TK-103 New monitor request In Progress Low Amina 2026-11-23 Edit Delete\":\n        - cell \"TK-103\"\n        - cell \"New monitor request\":\n          - link \"New monitor request\":\n            - /url: /tickets/TK-103\n        - cell \"In Progress\"\n        - cell \"Low\"\n        - cell \"Amina\"\n        - cell \"2026-11-23\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-103/edit\n          - button \"Delete\"\n      - row \"TK-104 Email signature broken Resolved Low Chong 2026-11-22 Edit Delete\":\n        - cell \"TK-104\"\n        - cell \"Email signature broken\":\n          - link \"Email signature broken\":\n            - /url: /tickets/TK-104\n        - cell \"Resolved\"\n        - cell \"Low\"\n        - cell \"Chong\"\n        - cell \"2026-11-22\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-104/edit\n          - button \"Delete\"\n      - row \"TK-105 Payroll login locked Open Urgent Budi 2026-11-21 Edit Delete\":\n        - cell \"TK-105\"\n        - cell \"Payroll login locked\":\n          - link \"Payroll login locked\":\n            - /url: /tickets/TK-105\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-21\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-105/edit\n          - button \"Delete\"\n  - button \"Previous\" [disabled]\n  - text: Page 1 of 2\n  - button \"Next\"",
+      "snapshotBytes": 3626,
+      "snapshotHash": "eb85fa5282789f928de3a16c308e0aa741e52ab1ec5655b4719d325a93d13dc5",
+      "summary": "url=/tickets | headings=[Tickets] | controls=[link:Tickets, link:New ticket, button:Sign out, combobox:Status, combobox:Priority, textbox:Search, combobox:Sort, button:Apply filters]"
+    },
+    {
+      "id": "S20",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Status",
+          "value": "In Progress"
+        }
+      ],
+      "urlPath": "/tickets",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - heading \"Tickets\" [level=1]\n  - text: \"Open: 4 In Progress: 2 Resolved: 2\"\n  - region \"Filter tickets\":\n    - text: Status\n    - combobox \"Status\":\n      - option \"All\"\n      - option \"Open\"\n      - option \"In Progress\" [selected]\n      - option \"Resolved\"\n    - text: Priority\n    - combobox \"Priority\":\n      - option \"All\" [selected]\n      - option \"Urgent\"\n      - option \"High\"\n      - option \"Medium\"\n      - option \"Low\"\n    - text: Search\n    - textbox \"Search\"\n    - text: Sort\n    - combobox \"Sort\":\n      - option \"Newest first\" [selected]\n      - option \"Priority (highest first)\"\n      - option \"Title (A-Z)\"\n    - button \"Apply filters\"\n    - link \"Clear filters\":\n      - /url: /tickets\n  - paragraph: Showing 1-5 of 8 tickets\n  - link \"New ticket\":\n    - /url: /tickets/new\n  - table \"Tickets\":\n    - rowgroup:\n      - row \"ID Title Status Priority Assignee Updated Actions\":\n        - columnheader \"ID\"\n        - columnheader \"Title\"\n        - columnheader \"Status\"\n        - columnheader \"Priority\"\n        - columnheader \"Assignee\"\n        - columnheader \"Updated\"\n        - columnheader \"Actions\"\n    - rowgroup:\n      - row \"TK-101 Printer jam on floor 2 Open High Amina 2026-11-25 Edit Delete\":\n        - cell \"TK-101\"\n        - cell \"Printer jam on floor 2\":\n          - link \"Printer jam on floor 2\":\n            - /url: /tickets/TK-101\n        - cell \"Open\"\n        - cell \"High\"\n        - cell \"Amina\"\n        - cell \"2026-11-25\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-101/edit\n          - button \"Delete\"\n      - row \"TK-102 VPN drops every hour Open Urgent Budi 2026-11-24 Edit Delete\":\n        - cell \"TK-102\"\n        - cell \"VPN drops every hour\":\n          - link \"VPN drops every hour\":\n            - /url: /tickets/TK-102\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-24\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-102/edit\n          - button \"Delete\"\n      - row \"TK-103 New monitor request In Progress Low Amina 2026-11-23 Edit Delete\":\n        - cell \"TK-103\"\n        - cell \"New monitor request\":\n          - link \"New monitor request\":\n            - /url: /tickets/TK-103\n        - cell \"In Progress\"\n        - cell \"Low\"\n        - cell \"Amina\"\n        - cell \"2026-11-23\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-103/edit\n          - button \"Delete\"\n      - row \"TK-104 Email signature broken Resolved Low Chong 2026-11-22 Edit Delete\":\n        - cell \"TK-104\"\n        - cell \"Email signature broken\":\n          - link \"Email signature broken\":\n            - /url: /tickets/TK-104\n        - cell \"Resolved\"\n        - cell \"Low\"\n        - cell \"Chong\"\n        - cell \"2026-11-22\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-104/edit\n          - button \"Delete\"\n      - row \"TK-105 Payroll login locked Open Urgent Budi 2026-11-21 Edit Delete\":\n        - cell \"TK-105\"\n        - cell \"Payroll login locked\":\n          - link \"Payroll login locked\":\n            - /url: /tickets/TK-105\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-21\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-105/edit\n          - button \"Delete\"\n  - button \"Previous\" [disabled]\n  - text: Page 1 of 2\n  - button \"Next\"",
+      "snapshotBytes": 3626,
+      "snapshotHash": "9868c54fd91e472da2f2f340daa50f4160132e9d41900439eadb303183e2ffd2",
+      "summary": "url=/tickets | headings=[Tickets] | controls=[link:Tickets, link:New ticket, button:Sign out, combobox:Status, combobox:Priority, textbox:Search, combobox:Sort, button:Apply filters]"
+    },
+    {
+      "id": "S21",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Status",
+          "value": "Resolved"
+        }
+      ],
+      "urlPath": "/tickets",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - heading \"Tickets\" [level=1]\n  - text: \"Open: 4 In Progress: 2 Resolved: 2\"\n  - region \"Filter tickets\":\n    - text: Status\n    - combobox \"Status\":\n      - option \"All\"\n      - option \"Open\"\n      - option \"In Progress\"\n      - option \"Resolved\" [selected]\n    - text: Priority\n    - combobox \"Priority\":\n      - option \"All\" [selected]\n      - option \"Urgent\"\n      - option \"High\"\n      - option \"Medium\"\n      - option \"Low\"\n    - text: Search\n    - textbox \"Search\"\n    - text: Sort\n    - combobox \"Sort\":\n      - option \"Newest first\" [selected]\n      - option \"Priority (highest first)\"\n      - option \"Title (A-Z)\"\n    - button \"Apply filters\"\n    - link \"Clear filters\":\n      - /url: /tickets\n  - paragraph: Showing 1-5 of 8 tickets\n  - link \"New ticket\":\n    - /url: /tickets/new\n  - table \"Tickets\":\n    - rowgroup:\n      - row \"ID Title Status Priority Assignee Updated Actions\":\n        - columnheader \"ID\"\n        - columnheader \"Title\"\n        - columnheader \"Status\"\n        - columnheader \"Priority\"\n        - columnheader \"Assignee\"\n        - columnheader \"Updated\"\n        - columnheader \"Actions\"\n    - rowgroup:\n      - row \"TK-101 Printer jam on floor 2 Open High Amina 2026-11-25 Edit Delete\":\n        - cell \"TK-101\"\n        - cell \"Printer jam on floor 2\":\n          - link \"Printer jam on floor 2\":\n            - /url: /tickets/TK-101\n        - cell \"Open\"\n        - cell \"High\"\n        - cell \"Amina\"\n        - cell \"2026-11-25\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-101/edit\n          - button \"Delete\"\n      - row \"TK-102 VPN drops every hour Open Urgent Budi 2026-11-24 Edit Delete\":\n        - cell \"TK-102\"\n        - cell \"VPN drops every hour\":\n          - link \"VPN drops every hour\":\n            - /url: /tickets/TK-102\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-24\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-102/edit\n          - button \"Delete\"\n      - row \"TK-103 New monitor request In Progress Low Amina 2026-11-23 Edit Delete\":\n        - cell \"TK-103\"\n        - cell \"New monitor request\":\n          - link \"New monitor request\":\n            - /url: /tickets/TK-103\n        - cell \"In Progress\"\n        - cell \"Low\"\n        - cell \"Amina\"\n        - cell \"2026-11-23\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-103/edit\n          - button \"Delete\"\n      - row \"TK-104 Email signature broken Resolved Low Chong 2026-11-22 Edit Delete\":\n        - cell \"TK-104\"\n        - cell \"Email signature broken\":\n          - link \"Email signature broken\":\n            - /url: /tickets/TK-104\n        - cell \"Resolved\"\n        - cell \"Low\"\n        - cell \"Chong\"\n        - cell \"2026-11-22\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-104/edit\n          - button \"Delete\"\n      - row \"TK-105 Payroll login locked Open Urgent Budi 2026-11-21 Edit Delete\":\n        - cell \"TK-105\"\n        - cell \"Payroll login locked\":\n          - link \"Payroll login locked\":\n            - /url: /tickets/TK-105\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-21\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-105/edit\n          - button \"Delete\"\n  - button \"Previous\" [disabled]\n  - text: Page 1 of 2\n  - button \"Next\"",
+      "snapshotBytes": 3626,
+      "snapshotHash": "d56c2c4e6ad361539d17d20dc3afc2cdbeeb1544bb28c5c83ef0a5e89a71baab",
+      "summary": "url=/tickets | headings=[Tickets] | controls=[link:Tickets, link:New ticket, button:Sign out, combobox:Status, combobox:Priority, textbox:Search, combobox:Sort, button:Apply filters]"
+    },
+    {
+      "id": "S22",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Priority",
+          "value": "Urgent"
+        }
+      ],
+      "urlPath": "/tickets",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - heading \"Tickets\" [level=1]\n  - text: \"Open: 4 In Progress: 2 Resolved: 2\"\n  - region \"Filter tickets\":\n    - text: Status\n    - combobox \"Status\":\n      - option \"All\" [selected]\n      - option \"Open\"\n      - option \"In Progress\"\n      - option \"Resolved\"\n    - text: Priority\n    - combobox \"Priority\":\n      - option \"All\"\n      - option \"Urgent\" [selected]\n      - option \"High\"\n      - option \"Medium\"\n      - option \"Low\"\n    - text: Search\n    - textbox \"Search\"\n    - text: Sort\n    - combobox \"Sort\":\n      - option \"Newest first\" [selected]\n      - option \"Priority (highest first)\"\n      - option \"Title (A-Z)\"\n    - button \"Apply filters\"\n    - link \"Clear filters\":\n      - /url: /tickets\n  - paragraph: Showing 1-5 of 8 tickets\n  - link \"New ticket\":\n    - /url: /tickets/new\n  - table \"Tickets\":\n    - rowgroup:\n      - row \"ID Title Status Priority Assignee Updated Actions\":\n        - columnheader \"ID\"\n        - columnheader \"Title\"\n        - columnheader \"Status\"\n        - columnheader \"Priority\"\n        - columnheader \"Assignee\"\n        - columnheader \"Updated\"\n        - columnheader \"Actions\"\n    - rowgroup:\n      - row \"TK-101 Printer jam on floor 2 Open High Amina 2026-11-25 Edit Delete\":\n        - cell \"TK-101\"\n        - cell \"Printer jam on floor 2\":\n          - link \"Printer jam on floor 2\":\n            - /url: /tickets/TK-101\n        - cell \"Open\"\n        - cell \"High\"\n        - cell \"Amina\"\n        - cell \"2026-11-25\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-101/edit\n          - button \"Delete\"\n      - row \"TK-102 VPN drops every hour Open Urgent Budi 2026-11-24 Edit Delete\":\n        - cell \"TK-102\"\n        - cell \"VPN drops every hour\":\n          - link \"VPN drops every hour\":\n            - /url: /tickets/TK-102\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-24\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-102/edit\n          - button \"Delete\"\n      - row \"TK-103 New monitor request In Progress Low Amina 2026-11-23 Edit Delete\":\n        - cell \"TK-103\"\n        - cell \"New monitor request\":\n          - link \"New monitor request\":\n            - /url: /tickets/TK-103\n        - cell \"In Progress\"\n        - cell \"Low\"\n        - cell \"Amina\"\n        - cell \"2026-11-23\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-103/edit\n          - button \"Delete\"\n      - row \"TK-104 Email signature broken Resolved Low Chong 2026-11-22 Edit Delete\":\n        - cell \"TK-104\"\n        - cell \"Email signature broken\":\n          - link \"Email signature broken\":\n            - /url: /tickets/TK-104\n        - cell \"Resolved\"\n        - cell \"Low\"\n        - cell \"Chong\"\n        - cell \"2026-11-22\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-104/edit\n          - button \"Delete\"\n      - row \"TK-105 Payroll login locked Open Urgent Budi 2026-11-21 Edit Delete\":\n        - cell \"TK-105\"\n        - cell \"Payroll login locked\":\n          - link \"Payroll login locked\":\n            - /url: /tickets/TK-105\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-21\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-105/edit\n          - button \"Delete\"\n  - button \"Previous\" [disabled]\n  - text: Page 1 of 2\n  - button \"Next\"",
+      "snapshotBytes": 3626,
+      "snapshotHash": "ff4dc829676f882c66d03807d27c23b92b17cd378ad88295865c773d683b646f",
+      "summary": "url=/tickets | headings=[Tickets] | controls=[link:Tickets, link:New ticket, button:Sign out, combobox:Status, combobox:Priority, textbox:Search, combobox:Sort, button:Apply filters]"
+    },
+    {
+      "id": "S23",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Priority",
+          "value": "High"
+        }
+      ],
+      "urlPath": "/tickets",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - heading \"Tickets\" [level=1]\n  - text: \"Open: 4 In Progress: 2 Resolved: 2\"\n  - region \"Filter tickets\":\n    - text: Status\n    - combobox \"Status\":\n      - option \"All\" [selected]\n      - option \"Open\"\n      - option \"In Progress\"\n      - option \"Resolved\"\n    - text: Priority\n    - combobox \"Priority\":\n      - option \"All\"\n      - option \"Urgent\"\n      - option \"High\" [selected]\n      - option \"Medium\"\n      - option \"Low\"\n    - text: Search\n    - textbox \"Search\"\n    - text: Sort\n    - combobox \"Sort\":\n      - option \"Newest first\" [selected]\n      - option \"Priority (highest first)\"\n      - option \"Title (A-Z)\"\n    - button \"Apply filters\"\n    - link \"Clear filters\":\n      - /url: /tickets\n  - paragraph: Showing 1-5 of 8 tickets\n  - link \"New ticket\":\n    - /url: /tickets/new\n  - table \"Tickets\":\n    - rowgroup:\n      - row \"ID Title Status Priority Assignee Updated Actions\":\n        - columnheader \"ID\"\n        - columnheader \"Title\"\n        - columnheader \"Status\"\n        - columnheader \"Priority\"\n        - columnheader \"Assignee\"\n        - columnheader \"Updated\"\n        - columnheader \"Actions\"\n    - rowgroup:\n      - row \"TK-101 Printer jam on floor 2 Open High Amina 2026-11-25 Edit Delete\":\n        - cell \"TK-101\"\n        - cell \"Printer jam on floor 2\":\n          - link \"Printer jam on floor 2\":\n            - /url: /tickets/TK-101\n        - cell \"Open\"\n        - cell \"High\"\n        - cell \"Amina\"\n        - cell \"2026-11-25\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-101/edit\n          - button \"Delete\"\n      - row \"TK-102 VPN drops every hour Open Urgent Budi 2026-11-24 Edit Delete\":\n        - cell \"TK-102\"\n        - cell \"VPN drops every hour\":\n          - link \"VPN drops every hour\":\n            - /url: /tickets/TK-102\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-24\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-102/edit\n          - button \"Delete\"\n      - row \"TK-103 New monitor request In Progress Low Amina 2026-11-23 Edit Delete\":\n        - cell \"TK-103\"\n        - cell \"New monitor request\":\n          - link \"New monitor request\":\n            - /url: /tickets/TK-103\n        - cell \"In Progress\"\n        - cell \"Low\"\n        - cell \"Amina\"\n        - cell \"2026-11-23\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-103/edit\n          - button \"Delete\"\n      - row \"TK-104 Email signature broken Resolved Low Chong 2026-11-22 Edit Delete\":\n        - cell \"TK-104\"\n        - cell \"Email signature broken\":\n          - link \"Email signature broken\":\n            - /url: /tickets/TK-104\n        - cell \"Resolved\"\n        - cell \"Low\"\n        - cell \"Chong\"\n        - cell \"2026-11-22\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-104/edit\n          - button \"Delete\"\n      - row \"TK-105 Payroll login locked Open Urgent Budi 2026-11-21 Edit Delete\":\n        - cell \"TK-105\"\n        - cell \"Payroll login locked\":\n          - link \"Payroll login locked\":\n            - /url: /tickets/TK-105\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-21\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-105/edit\n          - button \"Delete\"\n  - button \"Previous\" [disabled]\n  - text: Page 1 of 2\n  - button \"Next\"",
+      "snapshotBytes": 3626,
+      "snapshotHash": "3e9dc00c1e6558f141af94139e01e7b9da415e22afe95a536ac4868c1e95d0bb",
+      "summary": "url=/tickets | headings=[Tickets] | controls=[link:Tickets, link:New ticket, button:Sign out, combobox:Status, combobox:Priority, textbox:Search, combobox:Sort, button:Apply filters]"
+    },
+    {
+      "id": "S24",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Priority",
+          "value": "Medium"
+        }
+      ],
+      "urlPath": "/tickets",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - heading \"Tickets\" [level=1]\n  - text: \"Open: 4 In Progress: 2 Resolved: 2\"\n  - region \"Filter tickets\":\n    - text: Status\n    - combobox \"Status\":\n      - option \"All\" [selected]\n      - option \"Open\"\n      - option \"In Progress\"\n      - option \"Resolved\"\n    - text: Priority\n    - combobox \"Priority\":\n      - option \"All\"\n      - option \"Urgent\"\n      - option \"High\"\n      - option \"Medium\" [selected]\n      - option \"Low\"\n    - text: Search\n    - textbox \"Search\"\n    - text: Sort\n    - combobox \"Sort\":\n      - option \"Newest first\" [selected]\n      - option \"Priority (highest first)\"\n      - option \"Title (A-Z)\"\n    - button \"Apply filters\"\n    - link \"Clear filters\":\n      - /url: /tickets\n  - paragraph: Showing 1-5 of 8 tickets\n  - link \"New ticket\":\n    - /url: /tickets/new\n  - table \"Tickets\":\n    - rowgroup:\n      - row \"ID Title Status Priority Assignee Updated Actions\":\n        - columnheader \"ID\"\n        - columnheader \"Title\"\n        - columnheader \"Status\"\n        - columnheader \"Priority\"\n        - columnheader \"Assignee\"\n        - columnheader \"Updated\"\n        - columnheader \"Actions\"\n    - rowgroup:\n      - row \"TK-101 Printer jam on floor 2 Open High Amina 2026-11-25 Edit Delete\":\n        - cell \"TK-101\"\n        - cell \"Printer jam on floor 2\":\n          - link \"Printer jam on floor 2\":\n            - /url: /tickets/TK-101\n        - cell \"Open\"\n        - cell \"High\"\n        - cell \"Amina\"\n        - cell \"2026-11-25\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-101/edit\n          - button \"Delete\"\n      - row \"TK-102 VPN drops every hour Open Urgent Budi 2026-11-24 Edit Delete\":\n        - cell \"TK-102\"\n        - cell \"VPN drops every hour\":\n          - link \"VPN drops every hour\":\n            - /url: /tickets/TK-102\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-24\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-102/edit\n          - button \"Delete\"\n      - row \"TK-103 New monitor request In Progress Low Amina 2026-11-23 Edit Delete\":\n        - cell \"TK-103\"\n        - cell \"New monitor request\":\n          - link \"New monitor request\":\n            - /url: /tickets/TK-103\n        - cell \"In Progress\"\n        - cell \"Low\"\n        - cell \"Amina\"\n        - cell \"2026-11-23\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-103/edit\n          - button \"Delete\"\n      - row \"TK-104 Email signature broken Resolved Low Chong 2026-11-22 Edit Delete\":\n        - cell \"TK-104\"\n        - cell \"Email signature broken\":\n          - link \"Email signature broken\":\n            - /url: /tickets/TK-104\n        - cell \"Resolved\"\n        - cell \"Low\"\n        - cell \"Chong\"\n        - cell \"2026-11-22\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-104/edit\n          - button \"Delete\"\n      - row \"TK-105 Payroll login locked Open Urgent Budi 2026-11-21 Edit Delete\":\n        - cell \"TK-105\"\n        - cell \"Payroll login locked\":\n          - link \"Payroll login locked\":\n            - /url: /tickets/TK-105\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-21\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-105/edit\n          - button \"Delete\"\n  - button \"Previous\" [disabled]\n  - text: Page 1 of 2\n  - button \"Next\"",
+      "snapshotBytes": 3626,
+      "snapshotHash": "3c4e5a28511236d0875b10dbf582fdd3e6116f6b434d2d2ca92b0fd2748c161c",
+      "summary": "url=/tickets | headings=[Tickets] | controls=[link:Tickets, link:New ticket, button:Sign out, combobox:Status, combobox:Priority, textbox:Search, combobox:Sort, button:Apply filters]"
+    },
+    {
+      "id": "S25",
+      "setup": "login",
+      "startPath": "/login",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Priority",
+          "value": "Low"
+        }
+      ],
+      "urlPath": "/tickets",
+      "ariaSnapshot": "- banner:\n  - text: DeskLite\n  - navigation \"Main\":\n    - link \"Tickets\":\n      - /url: /tickets\n    - link \"New ticket\":\n      - /url: /tickets/new\n    - button \"Sign out\"\n- main:\n  - heading \"Tickets\" [level=1]\n  - text: \"Open: 4 In Progress: 2 Resolved: 2\"\n  - region \"Filter tickets\":\n    - text: Status\n    - combobox \"Status\":\n      - option \"All\" [selected]\n      - option \"Open\"\n      - option \"In Progress\"\n      - option \"Resolved\"\n    - text: Priority\n    - combobox \"Priority\":\n      - option \"All\"\n      - option \"Urgent\"\n      - option \"High\"\n      - option \"Medium\"\n      - option \"Low\" [selected]\n    - text: Search\n    - textbox \"Search\"\n    - text: Sort\n    - combobox \"Sort\":\n      - option \"Newest first\" [selected]\n      - option \"Priority (highest first)\"\n      - option \"Title (A-Z)\"\n    - button \"Apply filters\"\n    - link \"Clear filters\":\n      - /url: /tickets\n  - paragraph: Showing 1-5 of 8 tickets\n  - link \"New ticket\":\n    - /url: /tickets/new\n  - table \"Tickets\":\n    - rowgroup:\n      - row \"ID Title Status Priority Assignee Updated Actions\":\n        - columnheader \"ID\"\n        - columnheader \"Title\"\n        - columnheader \"Status\"\n        - columnheader \"Priority\"\n        - columnheader \"Assignee\"\n        - columnheader \"Updated\"\n        - columnheader \"Actions\"\n    - rowgroup:\n      - row \"TK-101 Printer jam on floor 2 Open High Amina 2026-11-25 Edit Delete\":\n        - cell \"TK-101\"\n        - cell \"Printer jam on floor 2\":\n          - link \"Printer jam on floor 2\":\n            - /url: /tickets/TK-101\n        - cell \"Open\"\n        - cell \"High\"\n        - cell \"Amina\"\n        - cell \"2026-11-25\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-101/edit\n          - button \"Delete\"\n      - row \"TK-102 VPN drops every hour Open Urgent Budi 2026-11-24 Edit Delete\":\n        - cell \"TK-102\"\n        - cell \"VPN drops every hour\":\n          - link \"VPN drops every hour\":\n            - /url: /tickets/TK-102\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-24\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-102/edit\n          - button \"Delete\"\n      - row \"TK-103 New monitor request In Progress Low Amina 2026-11-23 Edit Delete\":\n        - cell \"TK-103\"\n        - cell \"New monitor request\":\n          - link \"New monitor request\":\n            - /url: /tickets/TK-103\n        - cell \"In Progress\"\n        - cell \"Low\"\n        - cell \"Amina\"\n        - cell \"2026-11-23\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-103/edit\n          - button \"Delete\"\n      - row \"TK-104 Email signature broken Resolved Low Chong 2026-11-22 Edit Delete\":\n        - cell \"TK-104\"\n        - cell \"Email signature broken\":\n          - link \"Email signature broken\":\n            - /url: /tickets/TK-104\n        - cell \"Resolved\"\n        - cell \"Low\"\n        - cell \"Chong\"\n        - cell \"2026-11-22\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-104/edit\n          - button \"Delete\"\n      - row \"TK-105 Payroll login locked Open Urgent Budi 2026-11-21 Edit Delete\":\n        - cell \"TK-105\"\n        - cell \"Payroll login locked\":\n          - link \"Payroll login locked\":\n            - /url: /tickets/TK-105\n        - cell \"Open\"\n        - cell \"Urgent\"\n        - cell \"Budi\"\n        - cell \"2026-11-21\"\n        - cell \"Edit Delete\":\n          - link \"Edit\":\n            - /url: /tickets/TK-105/edit\n          - button \"Delete\"\n  - button \"Previous\" [disabled]\n  - text: Page 1 of 2\n  - button \"Next\"",
+      "snapshotBytes": 3626,
+      "snapshotHash": "1b88bdd65d8bc490223b911f38f8376dc28d7c372a3572b17616893cf59dc866",
+      "summary": "url=/tickets | headings=[Tickets] | controls=[link:Tickets, link:New ticket, button:Sign out, combobox:Status, combobox:Priority, textbox:Search, combobox:Sort, button:Apply filters]"
+    }
+  ]
+}

@@ -1,0 +1,715 @@
+{"suite":"baseline","app":"tasklist","test":"R1/R12 seeded items, initial counter, accessibility, and html lang","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":284}
+{"suite":"baseline","app":"tasklist","test":"R2 add item trims whitespace, resets inputs, updates counter, and persists across reload","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":391}
+{"suite":"baseline","app":"tasklist","test":"R3 add item validation boundaries and case-insensitive duplicate rejection","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":548}
+{"suite":"baseline","app":"tasklist","test":"R5 quantity controls enforce bounds 1..99 and persist across reload","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":386}
+{"suite":"baseline","app":"tasklist","test":"R6/R11 combined filters, empty state, and reset filters","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":333}
+{"suite":"baseline","app":"tasklist","test":"R7 sorting by name, quantity with tie-break, and added order","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":201}
+{"suite":"baseline","app":"tasklist","test":"R4 toggle bought updates singular/plural counter, All items bought, and persists","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":558}
+{"suite":"baseline","app":"tasklist","test":"R10/R12 summary page reflects live localStorage and escapes HTML special characters","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":314}
+{"suite":"baseline","app":"tasklist","test":"R8/R12 delete single item confirm dialog cancels cleanly and deletes permanently","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":329}
+{"suite":"baseline","app":"tasklist","test":"R9 clear bought dialog removes only bought items and disables button when none bought","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":348}
+{"suite":"baseline","app":"tasklist","test":"R1/R12 seeded items, initial counter, accessibility, and html lang","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":228}
+{"suite":"baseline","app":"tasklist","test":"R5 quantity controls enforce bounds 1..99 and persist across reload","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":356}
+{"suite":"baseline","app":"tasklist","test":"R2 add item trims whitespace, resets inputs, updates counter, and persists across reload","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":320}
+{"suite":"baseline","app":"tasklist","test":"R6/R11 combined filters, empty state, and reset filters","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":289}
+{"suite":"baseline","app":"tasklist","test":"R3 add item validation boundaries and case-insensitive duplicate rejection","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":526}
+{"suite":"baseline","app":"tasklist","test":"R7 sorting by name, quantity with tie-break, and added order","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":197}
+{"suite":"baseline","app":"tasklist","test":"R8/R12 delete single item confirm dialog cancels cleanly and deletes permanently","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":341}
+{"suite":"baseline","app":"tasklist","test":"R10/R12 summary page reflects live localStorage and escapes HTML special characters","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":335}
+{"suite":"baseline","app":"tasklist","test":"R4 toggle bought updates singular/plural counter, All items bought, and persists","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":522}
+{"suite":"baseline","app":"tasklist","test":"R9 clear bought dialog removes only bought items and disables button when none bought","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":362}
+{"suite":"baseline","app":"tasklist","test":"R1/R12 seeded items, initial counter, accessibility, and html lang","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":226}
+{"suite":"baseline","app":"tasklist","test":"R5 quantity controls enforce bounds 1..99 and persist across reload","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":375}
+{"suite":"baseline","app":"tasklist","test":"R2 add item trims whitespace, resets inputs, updates counter, and persists across reload","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":325}
+{"suite":"baseline","app":"tasklist","test":"R6/R11 combined filters, empty state, and reset filters","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":301}
+{"suite":"baseline","app":"tasklist","test":"R7 sorting by name, quantity with tie-break, and added order","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":184}
+{"suite":"baseline","app":"tasklist","test":"R4 toggle bought updates singular/plural counter, All items bought, and persists","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":558}
+{"suite":"baseline","app":"tasklist","test":"R8/R12 delete single item confirm dialog cancels cleanly and deletes permanently","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":345}
+{"suite":"baseline","app":"tasklist","test":"R3 add item validation boundaries and case-insensitive duplicate rejection","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":466}
+{"suite":"baseline","app":"tasklist","test":"R9 clear bought dialog removes only bought items and disables button when none bought","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":318}
+{"suite":"baseline","app":"tasklist","test":"R10/R12 summary page reflects live localStorage and escapes HTML special characters","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":336}
+{"suite":"baseline","app":"tasklist","test":"R1/R12 seeded items, initial counter, accessibility, and html lang","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":214}
+{"suite":"baseline","app":"tasklist","test":"R5 quantity controls enforce bounds 1..99 and persist across reload","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":350}
+{"suite":"baseline","app":"tasklist","test":"R2 add item trims whitespace, resets inputs, updates counter, and persists across reload","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":313}
+{"suite":"baseline","app":"tasklist","test":"R6/R11 combined filters, empty state, and reset filters","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":280}
+{"suite":"baseline","app":"tasklist","test":"R3 add item validation boundaries and case-insensitive duplicate rejection","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":509}
+{"suite":"baseline","app":"tasklist","test":"R7 sorting by name, quantity with tie-break, and added order","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":194}
+{"suite":"baseline","app":"tasklist","test":"R8/R12 delete single item confirm dialog cancels cleanly and deletes permanently","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":317}
+{"suite":"baseline","app":"tasklist","test":"R9 clear bought dialog removes only bought items and disables button when none bought","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":307}
+{"suite":"baseline","app":"tasklist","test":"R10/R12 summary page reflects live localStorage and escapes HTML special characters","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":289}
+{"suite":"baseline","app":"tasklist","test":"R4 toggle bought updates singular/plural counter, All items bought, and persists","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":560}
+{"suite":"baseline","app":"tasklist","test":"R1/R12 seeded items, initial counter, accessibility, and html lang","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":205}
+{"suite":"baseline","app":"tasklist","test":"R5 quantity controls enforce bounds 1..99 and persist across reload","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":354}
+{"suite":"baseline","app":"tasklist","test":"R6/R11 combined filters, empty state, and reset filters","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":295}
+{"suite":"baseline","app":"tasklist","test":"R4 toggle bought updates singular/plural counter, All items bought, and persists","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":537}
+{"suite":"baseline","app":"tasklist","test":"R3 add item validation boundaries and case-insensitive duplicate rejection","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":526}
+{"suite":"baseline","app":"tasklist","test":"R7 sorting by name, quantity with tie-break, and added order","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":193}
+{"suite":"baseline","app":"tasklist","test":"R2 add item trims whitespace, resets inputs, updates counter, and persists across reload","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":337}
+{"suite":"baseline","app":"tasklist","test":"R8/R12 delete single item confirm dialog cancels cleanly and deletes permanently","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":349}
+{"suite":"baseline","app":"tasklist","test":"R9 clear bought dialog removes only bought items and disables button when none bought","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":363}
+{"suite":"baseline","app":"tasklist","test":"R10/R12 summary page reflects live localStorage and escapes HTML special characters","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":364}
+{"suite":"baseline","app":"tasklist","test":"R1/R12 seeded items, initial counter, accessibility, and html lang","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":306}
+{"suite":"baseline","app":"tasklist","test":"R2 add item trims whitespace, resets inputs, updates counter, and persists across reload","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":382}
+{"suite":"baseline","app":"tasklist","test":"R4 toggle bought updates singular/plural counter, All items bought, and persists","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":594}
+{"suite":"baseline","app":"tasklist","test":"R5 quantity controls enforce bounds 1..99 and persist across reload","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":395}
+{"suite":"baseline","app":"tasklist","test":"R6/R11 combined filters, empty state, and reset filters","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":300}
+{"suite":"baseline","app":"tasklist","test":"R7 sorting by name, quantity with tie-break, and added order","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":204}
+{"suite":"baseline","app":"tasklist","test":"R3 add item validation boundaries and case-insensitive duplicate rejection","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":517}
+{"suite":"baseline","app":"tasklist","test":"R8/R12 delete single item confirm dialog cancels cleanly and deletes permanently","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":337}
+{"suite":"baseline","app":"tasklist","test":"R9 clear bought dialog removes only bought items and disables button when none bought","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":346}
+{"suite":"baseline","app":"tasklist","test":"R10/R12 summary page reflects live localStorage and escapes HTML special characters","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":327}
+{"suite":"baseline","app":"tasklist","test":"R1/R12 seeded items, initial counter, accessibility, and html lang","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":242}
+{"suite":"baseline","app":"tasklist","test":"R5 quantity controls enforce bounds 1..99 and persist across reload","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":337}
+{"suite":"baseline","app":"tasklist","test":"R6/R11 combined filters, empty state, and reset filters","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":298}
+{"suite":"baseline","app":"tasklist","test":"R3 add item validation boundaries and case-insensitive duplicate rejection","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":528}
+{"suite":"baseline","app":"tasklist","test":"R4 toggle bought updates singular/plural counter, All items bought, and persists","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":573}
+{"suite":"baseline","app":"tasklist","test":"R7 sorting by name, quantity with tie-break, and added order","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":195}
+{"suite":"baseline","app":"tasklist","test":"R2 add item trims whitespace, resets inputs, updates counter, and persists across reload","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":346}
+{"suite":"baseline","app":"tasklist","test":"R8/R12 delete single item confirm dialog cancels cleanly and deletes permanently","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":359}
+{"suite":"baseline","app":"tasklist","test":"R9 clear bought dialog removes only bought items and disables button when none bought","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":360}
+{"suite":"baseline","app":"tasklist","test":"R10/R12 summary page reflects live localStorage and escapes HTML special characters","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":348}
+{"suite":"baseline","app":"tasklist","test":"R1/R12 seeded items, initial counter, accessibility, and html lang","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":257}
+{"suite":"baseline","app":"tasklist","test":"R4 toggle bought updates singular/plural counter, All items bought, and persists","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":544}
+{"suite":"baseline","app":"tasklist","test":"R5 quantity controls enforce bounds 1..99 and persist across reload","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":365}
+{"suite":"baseline","app":"tasklist","test":"R7 sorting by name, quantity with tie-break, and added order","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":182}
+{"suite":"baseline","app":"tasklist","test":"R6/R11 combined filters, empty state, and reset filters","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":314}
+{"suite":"baseline","app":"tasklist","test":"R3 add item validation boundaries and case-insensitive duplicate rejection","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":529}
+{"suite":"baseline","app":"tasklist","test":"R2 add item trims whitespace, resets inputs, updates counter, and persists across reload","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":370}
+{"suite":"baseline","app":"tasklist","test":"R8/R12 delete single item confirm dialog cancels cleanly and deletes permanently","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":379}
+{"suite":"baseline","app":"tasklist","test":"R9 clear bought dialog removes only bought items and disables button when none bought","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":377}
+{"suite":"baseline","app":"tasklist","test":"R10/R12 summary page reflects live localStorage and escapes HTML special characters","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":379}
+{"suite":"baseline","app":"tasklist","test":"R1/R12 seeded items, initial counter, accessibility, and html lang","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":291}
+{"suite":"baseline","app":"tasklist","test":"R3 add item validation boundaries and case-insensitive duplicate rejection","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":519}
+{"suite":"baseline","app":"tasklist","test":"R4 toggle bought updates singular/plural counter, All items bought, and persists","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":587}
+{"suite":"baseline","app":"tasklist","test":"R5 quantity controls enforce bounds 1..99 and persist across reload","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":335}
+{"suite":"baseline","app":"tasklist","test":"R2 add item trims whitespace, resets inputs, updates counter, and persists across reload","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":297}
+{"suite":"baseline","app":"tasklist","test":"R6/R11 combined filters, empty state, and reset filters","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":278}
+{"suite":"baseline","app":"tasklist","test":"R7 sorting by name, quantity with tie-break, and added order","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":193}
+{"suite":"baseline","app":"tasklist","test":"R8/R12 delete single item confirm dialog cancels cleanly and deletes permanently","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":358}
+{"suite":"baseline","app":"tasklist","test":"R9 clear bought dialog removes only bought items and disables button when none bought","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":357}
+{"suite":"baseline","app":"tasklist","test":"R10/R12 summary page reflects live localStorage and escapes HTML special characters","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":340}
+{"suite":"baseline","app":"tasklist","test":"R1/R12 seeded items, initial counter, accessibility, and html lang","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":285}
+{"suite":"baseline","app":"tasklist","test":"R2 add item trims whitespace, resets inputs, updates counter, and persists across reload","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":343}
+{"suite":"baseline","app":"tasklist","test":"R5 quantity controls enforce bounds 1..99 and persist across reload","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":346}
+{"suite":"baseline","app":"tasklist","test":"R6/R11 combined filters, empty state, and reset filters","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":306}
+{"suite":"baseline","app":"tasklist","test":"R7 sorting by name, quantity with tie-break, and added order","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":179}
+{"suite":"baseline","app":"tasklist","test":"R3 add item validation boundaries and case-insensitive duplicate rejection","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":510}
+{"suite":"baseline","app":"tasklist","test":"R8/R12 delete single item confirm dialog cancels cleanly and deletes permanently","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":333}
+{"suite":"baseline","app":"tasklist","test":"R9 clear bought dialog removes only bought items and disables button when none bought","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":342}
+{"suite":"baseline","app":"tasklist","test":"R10/R12 summary page reflects live localStorage and escapes HTML special characters","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":362}
+{"suite":"baseline","app":"tasklist","test":"R4 toggle bought updates singular/plural counter, All items bought, and persists","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":596}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":285}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":288}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"action","ms":3267}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3376}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3470}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3097}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"action","ms":227}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":153}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3193}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"action","ms":3227}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3149}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":235}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3169}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"action","ms":3172}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3142}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3520}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3176}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"action","ms":204}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":217}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"action","ms":3164}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":212}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3190}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"action","ms":3151}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3245}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3405}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"action","ms":207}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3195}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3236}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"action","ms":3219}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":199}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":241}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3158}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3318}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3480}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"action","ms":3193}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"action","ms":201}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3135}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":167}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3205}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"action","ms":3203}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3171}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":240}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3165}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"action","ms":3168}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3106}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3466}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"action","ms":193}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3177}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"action","ms":3166}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3172}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":257}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":317}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":359}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":196}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":179}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":311}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":224}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":298}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":225}
+{"suite":"9b-dsl-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":266}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":314}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":375}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":334}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3394}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3153}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3484}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3151}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":288}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"action","ms":280}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":205}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":221}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":254}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":302}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3296}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3454}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3131}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3153}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":251}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"action","ms":200}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":189}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":218}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":281}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":285}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3320}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3495}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3117}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3143}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":267}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"action","ms":186}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":181}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":249}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":267}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":302}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3301}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3470}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3139}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3135}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":244}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"action","ms":268}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":231}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":246}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":286}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":335}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3361}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3489}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3177}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":237}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3152}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"action","ms":184}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":167}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":371}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":336}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":434}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":179}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":358}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":217}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":143}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":330}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":374}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":342}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":275}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":341}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":203}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":371}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":337}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":255}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":355}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":209}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":340}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":339}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":255}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":171}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":300}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":340}
+{"suite":"9b-dsl-s1-repair","app":"tasklist","test":"T08 [R7]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":283}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":366}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":404}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3355}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3245}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3185}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3297}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":255}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":246}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":201}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3229}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3259}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3198}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3280}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":234}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3221}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3180}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":222}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":181}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3158}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3255}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3166}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3235}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":175}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3234}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3172}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":238}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":201}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3131}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3250}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3248}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3171}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":226}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3245}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3179}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":232}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":201}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3144}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3246}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3184}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3255}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":347}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3287}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3197}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3231}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3382}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":421}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":452}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":426}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":258}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":320}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":302}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":225}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":277}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":230}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":237}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":280}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":245}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":246}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":260}
+{"suite":"9b-freeform-s1","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":213}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":376}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":358}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":389}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":284}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":228}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3163}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3299}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3177}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":1,"status":"fail","failKind":"assert","ms":3220}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":207}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":214}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":254}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":154}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":243}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3141}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3237}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3188}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":2,"status":"fail","failKind":"assert","ms":3138}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":204}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":205}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":262}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":164}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":272}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3203}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3140}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3191}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":3,"status":"fail","failKind":"assert","ms":3145}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":223}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":209}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":246}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":181}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":299}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3189}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3119}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3230}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":4,"status":"fail","failKind":"assert","ms":3149}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":258}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":280}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":242}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":163}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":269}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T02 [R2]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3251}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T06 [R5]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3139}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T09 [R8]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3195}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T10 [R10]","variant":"clean","phase":"filter","rep":5,"status":"fail","failKind":"assert","ms":3135}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":305}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":282}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":357}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":201}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":276}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":252}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":280}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":183}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":298}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":313}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":255}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":280}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":188}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":304}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":307}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":258}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":259}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":192}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":270}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":306}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T01 [R1]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":269}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T03 [R3]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":295}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T07 [R6]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":187}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T04 [R3]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":266}
+{"suite":"9b-freeform-s1-repair","app":"tasklist","test":"T05 [R4]","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":251}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":338}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":374}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":352}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":245}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":255}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":260}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":267}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":260}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":272}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":380}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":257}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":299}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":220}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":220}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":264}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":259}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":278}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":219}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":225}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":274}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":254}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":278}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":208}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":231}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":263}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":258}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":364}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":225}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":226}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":283}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":340}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":371}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":375}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":250}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":242}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":247}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":280}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":267}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":270}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":261}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":273}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":291}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":250}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":248}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":261}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":280}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":378}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":247}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":248}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":270}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":310}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":346}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":375}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":243}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":250}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":259}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":276}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":248}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":286}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":365}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":227}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":198}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":225}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":278}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":332}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":221}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":247}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":240}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":259}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":283}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":225}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":210}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":204}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":199}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":231}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":233}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":308}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":233}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":233}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":260}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":215}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":213}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":221}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":221}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":228}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":247}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":347}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":242}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":235}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":278}
+{"suite":"aria-control","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":215}
+{"suite":"aria-control","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":220}
+{"suite":"aria-control","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":219}
+{"suite":"aria-control","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":226}
+{"suite":"aria-control","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":245}
+{"suite":"aria-control","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":246}
+{"suite":"aria-control","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":316}
+{"suite":"aria-control","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":229}
+{"suite":"aria-control","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":226}
+{"suite":"aria-control","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":266}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":318}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":361}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":358}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":247}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":234}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":255}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":281}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":249}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":246}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":265}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":251}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":252}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":248}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":212}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":205}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":218}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":209}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":220}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":207}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":202}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":213}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":212}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":279}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":281}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"filter","rep":1,"status":"pass","failKind":null,"ms":285}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":299}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":331}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":216}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":225}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":237}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":238}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":303}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":235}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":239}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":235}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":272}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":255}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":244}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":373}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":235}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":224}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":227}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":243}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":228}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":225}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":235}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":239}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":301}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":268}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"filter","rep":2,"status":"pass","failKind":null,"ms":263}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":224}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":196}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":260}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":285}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":373}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":236}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":246}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":246}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":237}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":269}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":254}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":255}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":351}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":231}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":240}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":235}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":249}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":251}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":236}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":253}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":262}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":233}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":292}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":277}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"filter","rep":3,"status":"pass","failKind":null,"ms":296}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":238}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":207}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":206}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":203}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":228}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":242}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":343}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":244}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":242}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":250}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":256}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":251}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":223}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":220}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":350}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":229}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":216}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":224}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":226}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":215}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":234}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":230}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":313}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":309}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"filter","rep":4,"status":"pass","failKind":null,"ms":280}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":242}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":285}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":218}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":229}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":256}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":257}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":313}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":233}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":252}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":255}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":244}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":254}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":232}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":401}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":202}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":198}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":210}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":211}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":210}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":199}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":223}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":213}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":264}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":264}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"filter","rep":5,"status":"pass","failKind":null,"ms":273}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":377}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":420}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":413}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":250}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":249}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":250}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":302}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":272}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":269}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":270}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":248}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":238}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":233}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":214}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":211}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":211}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":220}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":222}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":206}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":198}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":222}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":225}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":305}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":299}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"holdout","rep":1,"status":"pass","failKind":null,"ms":288}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":241}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":191}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":249}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":320}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":326}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":220}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":229}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":244}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":246}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":283}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":272}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":254}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":247}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":224}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":219}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":214}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":207}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":211}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":219}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":234}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":228}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":216}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":261}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":274}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"holdout","rep":2,"status":"pass","failKind":null,"ms":315}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":216}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":217}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":215}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":229}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":214}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":219}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":326}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":248}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":211}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":226}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":250}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":245}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":227}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":348}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":214}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":225}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":218}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":229}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":222}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":227}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":230}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":242}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":306}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":306}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"holdout","rep":3,"status":"pass","failKind":null,"ms":253}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":213}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":201}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":210}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":208}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":253}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":243}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":333}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":245}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":238}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":233}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":246}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":238}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":209}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":202}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":335}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":203}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":202}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":190}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":206}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":202}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":211}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":212}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":275}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":270}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"holdout","rep":4,"status":"pass","failKind":null,"ms":268}
+{"suite":"aria-control-all","app":"tasklist","test":"S01","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":211}
+{"suite":"aria-control-all","app":"tasklist","test":"S05","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":199}
+{"suite":"aria-control-all","app":"tasklist","test":"S06","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":230}
+{"suite":"aria-control-all","app":"tasklist","test":"S02","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":277}
+{"suite":"aria-control-all","app":"tasklist","test":"S04","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":331}
+{"suite":"aria-control-all","app":"tasklist","test":"S07","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":220}
+{"suite":"aria-control-all","app":"tasklist","test":"S08","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":239}
+{"suite":"aria-control-all","app":"tasklist","test":"S09","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":236}
+{"suite":"aria-control-all","app":"tasklist","test":"S10","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":244}
+{"suite":"aria-control-all","app":"tasklist","test":"S11","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":281}
+{"suite":"aria-control-all","app":"tasklist","test":"S12","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":258}
+{"suite":"aria-control-all","app":"tasklist","test":"S13","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":245}
+{"suite":"aria-control-all","app":"tasklist","test":"S03","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":373}
+{"suite":"aria-control-all","app":"tasklist","test":"S14","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":224}
+{"suite":"aria-control-all","app":"tasklist","test":"S15","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":245}
+{"suite":"aria-control-all","app":"tasklist","test":"S16","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":222}
+{"suite":"aria-control-all","app":"tasklist","test":"S17","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":233}
+{"suite":"aria-control-all","app":"tasklist","test":"S18","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":224}
+{"suite":"aria-control-all","app":"tasklist","test":"S19","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":214}
+{"suite":"aria-control-all","app":"tasklist","test":"S20","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":222}
+{"suite":"aria-control-all","app":"tasklist","test":"S21","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":238}
+{"suite":"aria-control-all","app":"tasklist","test":"S22","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":213}
+{"suite":"aria-control-all","app":"tasklist","test":"S23","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":279}
+{"suite":"aria-control-all","app":"tasklist","test":"S24","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":285}
+{"suite":"aria-control-all","app":"tasklist","test":"S25","variant":"clean","phase":"holdout","rep":5,"status":"pass","failKind":null,"ms":266}

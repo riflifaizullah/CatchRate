@@ -11,6 +11,7 @@ export interface SuitePerAppManifest {
   generated?: number;
   rejected?: Record<string, number>;
   ungroundedTargets?: number;
+  planFailures?: number;
 }
 
 export interface SuiteManifest {
@@ -19,6 +20,8 @@ export interface SuiteManifest {
   author: string;
   model: string | null;
   modelDigest: string | null;
+  ollamaVersion?: string | null;
+  gpu?: string;
   repair: boolean;
   seed: number | null;
   perApp?: Record<string, SuitePerAppManifest>;

@@ -1,6 +1,9 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { generateSuite, repairSuite } from './agent.ts';
+import { exploreApp, writeAriaControlSuites } from './explore.ts';
+import { readFreezeFile, writeFreezeFile } from './freeze.ts';
 import {
   freezeBaseline,
   runMatrix,
@@ -44,9 +47,49 @@ function getStringFlag(flags: Map<string, string | boolean>, key: string): strin
   return typeof v === 'string' ? v : undefined;
 }
 
-function getBaselineSha(): string {
+function getFrozenForMetrics(): {
+  baselineSha: string;
+  mutantsSha: string;
+  promptsSha: string;
+  srcSha: string;
+  appsSha: string;
+} {
+  const freeze = readFreezeFile(ROOT_DIR);
+  if (freeze) {
+    return {
+      baselineSha: freeze.baselineSha,
+      mutantsSha: freeze.mutantsSha,
+      promptsSha: freeze.promptsSha,
+      srcSha: freeze.srcSha,
+      appsSha: freeze.appsSha,
+    };
+  }
   const frozenPath = path.join(ROOT_DIR, 'suites', 'baseline', 'FROZEN.json');
-  return fs.existsSync(frozenPath) ? sha256LF(fs.readFileSync(frozenPath, 'utf8')) : '';
+  return {
+    baselineSha: fs.existsSync(frozenPath) ? sha256LF(fs.readFileSync(frozenPath, 'utf8')) : '',
+    mutantsSha: '',
+    promptsSha: '',
+    srcSha: '',
+    appsSha: '',
+  };
+}
+
+function getEnvFromManifests(manifests: readonly SuiteManifest[]): { ollama: string; gpu: string } {
+  let ollama = '';
+  let gpu = '';
+  for (const m of manifests) {
+    if (!ollama && m.ollamaVersion) ollama = m.ollamaVersion;
+    if (!gpu && m.gpu) gpu = m.gpu;
+  }
+  if (!ollama || !gpu) {
+    const envPath = path.join(ROOT_DIR, 'cache', 'llm', 'env.json');
+    if (fs.existsSync(envPath)) {
+      const env = JSON.parse(fs.readFileSync(envPath, 'utf8')) as { ollamaVersion?: string; gpu?: string };
+      if (!ollama && env.ollamaVersion) ollama = env.ollamaVersion;
+      if (!gpu && env.gpu) gpu = env.gpu;
+    }
+  }
+  return { ollama, gpu };
 }
 
 function getGitCommit(): string {
@@ -137,6 +180,117 @@ function loadSuiteManifest(suite: string, allowMissing = false): SuiteManifest {
 async function main(): Promise<void> {
   const { cmd, flags } = parseArgs(process.argv.slice(2));
 
+  if (cmd === 'explore') {
+    const apps = (getStringFlag(flags, 'apps') ?? DEFAULT_APPS.join(','))
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const appsDir = path.resolve(getStringFlag(flags, 'apps-dir') ?? path.join(ROOT_DIR, 'apps'));
+    const outDir = path.resolve(getStringFlag(flags, 'out-dir') ?? path.join(ROOT_DIR, 'explored'));
+    for (const app of apps) {
+      const explored = await exploreApp({ appDir: path.join(appsDir, app) });
+      const appOutDir = path.join(outDir, app);
+      fs.mkdirSync(appOutDir, { recursive: true });
+      const statesPath = path.join(appOutDir, 'states.json');
+      fs.writeFileSync(statesPath, `${JSON.stringify(explored, null, 2)}\n`, 'utf8');
+      process.stdout.write(`Explored ${app}: ${explored.states.length} states -> ${statesPath}\n`);
+    }
+    return;
+  }
+
+  if (cmd === 'aria-control') {
+    const apps = (getStringFlag(flags, 'apps') ?? DEFAULT_APPS.join(','))
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const exploredDir = path.resolve(getStringFlag(flags, 'explored-dir') ?? path.join(ROOT_DIR, 'explored'));
+    const outDir = path.resolve(getStringFlag(flags, 'out-dir') ?? path.join(ROOT_DIR, 'suites', 'generated'));
+    const res = writeAriaControlSuites({
+      exploredDir,
+      outRootDir: outDir,
+      apps,
+      fixtureAbsPath: path.join(ROOT_DIR, 'suites', '_shared', 'fixture.ts'),
+    });
+    process.stdout.write(`Wrote ${res.budgetedDir} and ${res.allDir}\n`);
+    return;
+  }
+
+  if (cmd === 'generate') {
+    const model = getStringFlag(flags, 'model');
+    const seedStr = getStringFlag(flags, 'seed');
+    const arm = getStringFlag(flags, 'arm');
+    if (!model) throw new Error('generate requires --model <name>');
+    if (!seedStr || !Number.isInteger(Number(seedStr))) throw new Error('generate requires integer --seed <n>');
+    if (arm !== 'dsl' && arm !== 'freeform') throw new Error('generate requires --arm dsl|freeform');
+
+    const apps = (getStringFlag(flags, 'apps') ?? DEFAULT_APPS.join(','))
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const offline = flags.get('offline') === true;
+    const outDirFlag = getStringFlag(flags, 'out-dir');
+    const guardFlag = getStringFlag(flags, 'guard');
+    const guardEnabled = guardFlag === 'off' ? false : true;
+
+    const res = await generateSuite({
+      rootDir: ROOT_DIR,
+      model,
+      seed: Number(seedStr),
+      arm,
+      apps,
+      offline,
+      guardEnabled,
+      ...(outDirFlag ? { outRootDir: path.resolve(outDirFlag) } : {}),
+    });
+    process.stdout.write(
+      `Generated ${res.suiteId} -> ${res.suiteDir} (calls=${res.manifest.llm?.calls ?? 0}, wallMs=${res.manifest.llm?.wallMs ?? 0})\n`,
+    );
+    for (const [app, st] of Object.entries(res.manifest.perApp ?? {})) {
+      process.stdout.write(
+        `  ${app}: requested=${st.requested} generated=${st.generated} rejected=${JSON.stringify(st.rejected)} ungrounded=${st.ungroundedTargets} planFailures=${st.planFailures ?? 0}\n`,
+      );
+    }
+    return;
+  }
+
+  if (cmd === 'repair') {
+    const suite = getStringFlag(flags, 'suite');
+    if (!suite) throw new Error('repair requires --suite <suiteId>');
+    const offline = flags.get('offline') === true;
+    const appsFlag = getStringFlag(flags, 'apps');
+    const apps = appsFlag ? appsFlag.split(',').map((s) => s.trim()).filter(Boolean) : undefined;
+    const suitesDirFlag = getStringFlag(flags, 'suites-dir');
+    const outDirFlag = getStringFlag(flags, 'out-dir');
+
+    const res = await repairSuite({
+      rootDir: ROOT_DIR,
+      suiteId: suite,
+      apps,
+      offline,
+      ...(suitesDirFlag ? { suitesRootDir: path.resolve(suitesDirFlag) } : {}),
+      ...(outDirFlag ? { outRootDir: path.resolve(outDirFlag) } : {}),
+    });
+    process.stdout.write(
+      `Repaired ${suite} -> ${res.suiteId} (${res.suiteDir}) stats=${JSON.stringify(res.manifest.repairStats)} llm=${JSON.stringify(res.manifest.llm)}\n`,
+    );
+    return;
+  }
+
+  if (cmd === 'freeze') {
+    const mutantsSha = getStringFlag(flags, 'mutants-sha');
+    if (!mutantsSha) {
+      throw new Error('freeze requires --mutants-sha <sha256>');
+    }
+    const outFlag = getStringFlag(flags, 'out');
+    const manifest = writeFreezeFile({
+      rootDir: ROOT_DIR,
+      mutantsSha,
+      ...(outFlag ? { outPath: path.resolve(outFlag) } : {}),
+    });
+    process.stdout.write(`Wrote frozen.json:\n${JSON.stringify(manifest, null, 2)}\n`);
+    return;
+  }
+
   if (cmd === 'freeze-baseline') {
     const baselineDir = path.join(ROOT_DIR, 'suites', 'baseline');
     const appsFlag = getStringFlag(flags, 'apps');
@@ -187,12 +341,16 @@ async function main(): Promise<void> {
     const rawLogPath = path.join(resultDir, 'raw.jsonl');
     const specOverride = getStringFlag(flags, 'spec');
 
+    const manifests = suites.map((s) => loadSuiteManifest(s, specOverride !== undefined));
+    const armBySuite = new Map(manifests.map((m) => [m.id, m.arm]));
+
     const targets: MatrixTarget[] = [];
     for (const suite of suites) {
       for (const app of apps) {
         targets.push({
           suite,
           app,
+          arm: armBySuite.get(suite),
           specPath: specOverride ? path.resolve(specOverride) : resolveSuiteSpec(suite, app),
         });
       }
@@ -216,19 +374,24 @@ async function main(): Promise<void> {
           .map((l) => JSON.parse(l) as RawRow)
       : [];
     const mutants = mutantsDir && fs.existsSync(mutantsDir) ? loadMutantsFromDir(mutantsDir).map((x) => x.mutant) : [];
-    const manifests = suites.map((s) => loadSuiteManifest(s, specOverride !== undefined));
     assertCompleteRows(rows, manifests, mutants);
+    const llmEnv = getEnvFromManifests(manifests);
     const metrics = computeMetrics({
       runId,
       commit: getGitCommit(),
-      env: { playwright: getPlaywrightVersion() },
-      frozen: { baselineSha: getBaselineSha() },
+      env: {
+        playwright: getPlaywrightVersion(),
+        ollama: llmEnv.ollama,
+        gpu: llmEnv.gpu,
+      },
+      frozen: getFrozenForMetrics(),
       rows,
       manifests,
       mutants,
       witnessResults: loadWitnessResults(path.join(ROOT_DIR, 'results', 'witness.json')),
     });
     const metricsPath = path.join(resultDir, 'metrics.json');
+    fs.mkdirSync(resultDir, { recursive: true });
     fs.writeFileSync(metricsPath, `${JSON.stringify(metrics, null, 2)}\n`, 'utf8');
 
     for (const t of timings) {
@@ -261,12 +424,17 @@ async function main(): Promise<void> {
     const mutants = mutantsDir ? loadMutantsFromDir(mutantsDir).map((x) => x.mutant) : [];
     const witnessResults = witnessPath ? loadWitnessResults(path.resolve(witnessPath)) : undefined;
     assertCompleteRows(rows, manifests, mutants);
+    const llmEnv = getEnvFromManifests(manifests);
 
     const report = computeMetrics({
       runId,
       commit: getGitCommit(),
-      env: { playwright: getPlaywrightVersion() },
-      frozen: { baselineSha: getBaselineSha() },
+      env: {
+        playwright: getPlaywrightVersion(),
+        ollama: llmEnv.ollama,
+        gpu: llmEnv.gpu,
+      },
+      frozen: getFrozenForMetrics(),
       rows,
       manifests,
       mutants,
@@ -284,7 +452,7 @@ async function main(): Promise<void> {
   }
 
   process.stderr.write(
-    'Usage: node src/cli.ts <freeze-baseline|witness|matrix|metrics> [options]\n',
+    'Usage: node src/cli.ts <explore|generate|repair|aria-control|freeze|freeze-baseline|witness|matrix|metrics> [options]\n',
   );
   process.exitCode = 1;
 }

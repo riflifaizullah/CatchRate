@@ -1,0 +1,458 @@
+{
+  "app": "klinik",
+  "maxDepth": 3,
+  "maxStates": 25,
+  "snapshotTrimRule": "LF-normalized body.ariaSnapshot() trimmed from the end at line boundaries to fit within maxBytes UTF-8 bytes, appending a truncation marker line when exceeded.",
+  "states": [
+    {
+      "id": "S01",
+      "setup": "none",
+      "startPath": "/",
+      "depth": 0,
+      "actions": [],
+      "urlPath": "/",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Antrean & Janji Temu\n  - navigation \"Main\":\n    - link \"Daftar Janji Temu\":\n      - /url: /\n    - link \"Buat Janji Temu\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\" [pressed]\n    - button \"Bahasa Melayu\"\n    - button \"English\"\n- main:\n  - heading \"Daftar Janji Temu\" [level=1]\n  - status: 3 janji temu aktif\n  - region \"Filter Poli\":\n    - text: Filter Poli\n    - combobox \"Filter Poli\":\n      - option \"Semua Poli\" [selected]\n      - option \"Poli Umum\"\n      - option \"Poli Gigi\"\n      - option \"Poli Anak\"\n    - text: Filter Status\n    - combobox \"Filter Status\":\n      - option \"Semua Status\" [selected]\n      - option \"Terjadwal\"\n      - option \"Dibatalkan\"\n    - button \"Terapkan\"\n  - table \"Daftar Janji Temu\":\n    - rowgroup:\n      - row \"Kode Pasien Poli Tanggal Jam Keluhan Status Aksi\":\n        - columnheader \"Kode\"\n        - columnheader \"Pasien\"\n        - columnheader \"Poli\"\n        - columnheader \"Tanggal\"\n        - columnheader \"Jam\"\n        - columnheader \"Keluhan\"\n        - columnheader \"Status\"\n        - columnheader \"Aksi\"\n    - rowgroup:\n      - row \"KL-201 Siti Rahayu Poli Umum 2 Desember 2026 09:00 Demam dan batuk Terjadwal Batalkan\":\n        - cell \"KL-201\"\n        - cell \"Siti Rahayu\"\n        - cell \"Poli Umum\"\n        - cell \"2 Desember 2026\"\n        - cell \"09:00\"\n        - cell \"Demam dan batuk\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"\n      - row \"KL-202 Ahmad Faizal Poli Gigi 5 Desember 2026 10:00 Pemeriksaan gigi rutin Terjadwal Batalkan\":\n        - cell \"KL-202\"\n        - cell \"Ahmad Faizal\"\n        - cell \"Poli Gigi\"\n        - cell \"5 Desember 2026\"\n        - cell \"10:00\"\n        - cell \"Pemeriksaan gigi rutin\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"\n      - row \"KL-203 Mei Ling Tan Poli Anak 10 Desember 2026 14:00 Imunisasi anak Terjadwal Batalkan\":\n        - cell \"KL-203\"\n        - cell \"Mei Ling Tan\"\n        - cell \"Poli Anak\"\n        - cell \"10 Desember 2026\"\n        - cell \"14:00\"\n        - cell \"Imunisasi anak\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"",
+      "snapshotBytes": 2213,
+      "snapshotHash": "6b581405ea21ea99fe5d77563bd56c2d905c9829a95c7fc56b0b4c673dacb672",
+      "summary": "url=/ | headings=[Daftar Janji Temu] | controls=[link:Daftar Janji Temu, link:Buat Janji Temu, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, combobox:Filter Poli, combobox:Filter Status, button:Terapkan]"
+    },
+    {
+      "id": "S02",
+      "setup": "none",
+      "startPath": "/book",
+      "depth": 0,
+      "actions": [],
+      "urlPath": "/book",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Antrean & Janji Temu\n  - navigation \"Main\":\n    - link \"Daftar Janji Temu\":\n      - /url: /\n    - link \"Buat Janji Temu\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\" [pressed]\n    - button \"Bahasa Melayu\"\n    - button \"English\"\n- main:\n  - heading \"Buat Janji Temu\" [level=1]\n  - text: Nama Pasien\n  - textbox \"Nama Pasien\"\n  - text: Nomor Telepon\n  - textbox \"Nomor Telepon\"\n  - text: Poli\n  - combobox \"Poli\":\n    - option \"Poli Umum\" [selected]\n    - option \"Poli Gigi\"\n    - option \"Poli Anak\"\n  - text: Tanggal\n  - textbox \"Tanggal\":\n    - /placeholder: YYYY-MM-DD\n    - text: 2026-12-03\n  - text: Jam Kunjungan\n  - combobox \"Jam Kunjungan\":\n    - option \"09:00\" [selected]\n    - option \"10:00\"\n    - option \"11:00\"\n    - option \"14:00\"\n    - option \"15:00\"\n  - text: Keluhan\n  - textbox \"Keluhan\"\n  - button \"Simpan Janji Temu\"",
+      "snapshotBytes": 904,
+      "snapshotHash": "94a7ec7690049b90bdc5da2fe683374e1bc008f207864da2ed8b572fef6a38dc",
+      "summary": "url=/book | headings=[Buat Janji Temu] | controls=[link:Daftar Janji Temu, link:Buat Janji Temu, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, textbox:Nama Pasien, textbox:Nomor Telepon, combobox:Poli]"
+    },
+    {
+      "id": "S03",
+      "setup": "langEn",
+      "startPath": "/",
+      "depth": 0,
+      "actions": [],
+      "urlPath": "/",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Appointments\n  - navigation \"Main\":\n    - link \"Appointments\":\n      - /url: /\n    - link \"Book Appointment\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\"\n    - button \"Bahasa Melayu\"\n    - button \"English\" [pressed]\n- main:\n  - heading \"Appointments\" [level=1]\n  - status: 3 active appointments\n  - region \"Filter Department\":\n    - text: Filter Department\n    - combobox \"Filter Department\":\n      - option \"All Departments\" [selected]\n      - option \"General Practice\"\n      - option \"Dental\"\n      - option \"Pediatrics\"\n    - text: Filter Status\n    - combobox \"Filter Status\":\n      - option \"All Statuses\" [selected]\n      - option \"Scheduled\"\n      - option \"Cancelled\"\n    - button \"Apply\"\n  - table \"Appointments\":\n    - rowgroup:\n      - row \"ID Patient Department Date Time Reason Status Action\":\n        - columnheader \"ID\"\n        - columnheader \"Patient\"\n        - columnheader \"Department\"\n        - columnheader \"Date\"\n        - columnheader \"Time\"\n        - columnheader \"Reason\"\n        - columnheader \"Status\"\n        - columnheader \"Action\"\n    - rowgroup:\n      - row \"KL-201 Siti Rahayu General Practice December 2, 2026 09:00 Demam dan batuk Scheduled Cancel\":\n        - cell \"KL-201\"\n        - cell \"Siti Rahayu\"\n        - cell \"General Practice\"\n        - cell \"December 2, 2026\"\n        - cell \"09:00\"\n        - cell \"Demam dan batuk\"\n        - cell \"Scheduled\"\n        - cell \"Cancel\":\n          - button \"Cancel\"\n      - row \"KL-202 Ahmad Faizal Dental December 5, 2026 10:00 Pemeriksaan gigi rutin Scheduled Cancel\":\n        - cell \"KL-202\"\n        - cell \"Ahmad Faizal\"\n        - cell \"Dental\"\n        - cell \"December 5, 2026\"\n        - cell \"10:00\"\n        - cell \"Pemeriksaan gigi rutin\"\n        - cell \"Scheduled\"\n        - cell \"Cancel\":\n          - button \"Cancel\"\n      - row \"KL-203 Mei Ling Tan Pediatrics December 10, 2026 14:00 Imunisasi anak Scheduled Cancel\":\n        - cell \"KL-203\"\n        - cell \"Mei Ling Tan\"\n        - cell \"Pediatrics\"\n        - cell \"December 10, 2026\"\n        - cell \"14:00\"\n        - cell \"Imunisasi anak\"\n        - cell \"Scheduled\"\n        - cell \"Cancel\":\n          - button \"Cancel\"",
+      "snapshotBytes": 2224,
+      "snapshotHash": "c3b07030085d648f59fb4cff28d5dd91432886095f8ccdd8fd0dd6607435ca1f",
+      "summary": "url=/ | headings=[Appointments] | controls=[link:Appointments, link:Book Appointment, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, combobox:Filter Department, combobox:Filter Status, button:Apply]"
+    },
+    {
+      "id": "S04",
+      "setup": "langMs",
+      "startPath": "/",
+      "depth": 0,
+      "actions": [],
+      "urlPath": "/",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Tempahan Temu Janji\n  - navigation \"Main\":\n    - link \"Senarai Temu Janji\":\n      - /url: /\n    - link \"Tempah Temu Janji\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\"\n    - button \"Bahasa Melayu\" [pressed]\n    - button \"English\"\n- main:\n  - heading \"Senarai Temu Janji\" [level=1]\n  - status: 3 temu janji aktif\n  - region \"Tapis Jabatan\":\n    - text: Tapis Jabatan\n    - combobox \"Tapis Jabatan\":\n      - option \"Semua Jabatan\" [selected]\n      - option \"Perubatan Am\"\n      - option \"Pergigian\"\n      - option \"Pediatrik\"\n    - text: Tapis Status\n    - combobox \"Tapis Status\":\n      - option \"Semua Status\" [selected]\n      - option \"Dijadualkan\"\n      - option \"Batal\"\n    - button \"Tapis\"\n  - table \"Senarai Temu Janji\":\n    - rowgroup:\n      - row \"Kod Pesakit Jabatan Tarikh Masa Aduan Status Tindakan\":\n        - columnheader \"Kod\"\n        - columnheader \"Pesakit\"\n        - columnheader \"Jabatan\"\n        - columnheader \"Tarikh\"\n        - columnheader \"Masa\"\n        - columnheader \"Aduan\"\n        - columnheader \"Status\"\n        - columnheader \"Tindakan\"\n    - rowgroup:\n      - row \"KL-201 Siti Rahayu Perubatan Am 2 Disember 2026 09:00 Demam dan batuk Dijadualkan Batal\":\n        - cell \"KL-201\"\n        - cell \"Siti Rahayu\"\n        - cell \"Perubatan Am\"\n        - cell \"2 Disember 2026\"\n        - cell \"09:00\"\n        - cell \"Demam dan batuk\"\n        - cell \"Dijadualkan\"\n        - cell \"Batal\":\n          - button \"Batal\"\n      - row \"KL-202 Ahmad Faizal Pergigian 5 Disember 2026 10:00 Pemeriksaan gigi rutin Dijadualkan Batal\":\n        - cell \"KL-202\"\n        - cell \"Ahmad Faizal\"\n        - cell \"Pergigian\"\n        - cell \"5 Disember 2026\"\n        - cell \"10:00\"\n        - cell \"Pemeriksaan gigi rutin\"\n        - cell \"Dijadualkan\"\n        - cell \"Batal\":\n          - button \"Batal\"\n      - row \"KL-203 Mei Ling Tan Pediatrik 10 Disember 2026 14:00 Imunisasi anak Dijadualkan Batal\":\n        - cell \"KL-203\"\n        - cell \"Mei Ling Tan\"\n        - cell \"Pediatrik\"\n        - cell \"10 Disember 2026\"\n        - cell \"14:00\"\n        - cell \"Imunisasi anak\"\n        - cell \"Dijadualkan\"\n        - cell \"Batal\":\n          - button \"Batal\"",
+      "snapshotBytes": 2222,
+      "snapshotHash": "614db0d54968a99d78306f65b947d4b81a46824282019593503ab2577a649dca",
+      "summary": "url=/ | headings=[Senarai Temu Janji] | controls=[link:Senarai Temu Janji, link:Tempah Temu Janji, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, combobox:Tapis Jabatan, combobox:Tapis Status, button:Tapis]"
+    },
+    {
+      "id": "S05",
+      "setup": "none",
+      "startPath": "/",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickButton",
+          "name": "Terapkan"
+        }
+      ],
+      "urlPath": "/?dept=all&status=all",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Antrean & Janji Temu\n  - navigation \"Main\":\n    - link \"Daftar Janji Temu\":\n      - /url: /\n    - link \"Buat Janji Temu\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\" [pressed]\n    - button \"Bahasa Melayu\"\n    - button \"English\"\n- main:\n  - heading \"Daftar Janji Temu\" [level=1]\n  - status: 3 janji temu aktif\n  - region \"Filter Poli\":\n    - text: Filter Poli\n    - combobox \"Filter Poli\":\n      - option \"Semua Poli\" [selected]\n      - option \"Poli Umum\"\n      - option \"Poli Gigi\"\n      - option \"Poli Anak\"\n    - text: Filter Status\n    - combobox \"Filter Status\":\n      - option \"Semua Status\" [selected]\n      - option \"Terjadwal\"\n      - option \"Dibatalkan\"\n    - button \"Terapkan\"\n  - table \"Daftar Janji Temu\":\n    - rowgroup:\n      - row \"Kode Pasien Poli Tanggal Jam Keluhan Status Aksi\":\n        - columnheader \"Kode\"\n        - columnheader \"Pasien\"\n        - columnheader \"Poli\"\n        - columnheader \"Tanggal\"\n        - columnheader \"Jam\"\n        - columnheader \"Keluhan\"\n        - columnheader \"Status\"\n        - columnheader \"Aksi\"\n    - rowgroup:\n      - row \"KL-201 Siti Rahayu Poli Umum 2 Desember 2026 09:00 Demam dan batuk Terjadwal Batalkan\":\n        - cell \"KL-201\"\n        - cell \"Siti Rahayu\"\n        - cell \"Poli Umum\"\n        - cell \"2 Desember 2026\"\n        - cell \"09:00\"\n        - cell \"Demam dan batuk\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"\n      - row \"KL-202 Ahmad Faizal Poli Gigi 5 Desember 2026 10:00 Pemeriksaan gigi rutin Terjadwal Batalkan\":\n        - cell \"KL-202\"\n        - cell \"Ahmad Faizal\"\n        - cell \"Poli Gigi\"\n        - cell \"5 Desember 2026\"\n        - cell \"10:00\"\n        - cell \"Pemeriksaan gigi rutin\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"\n      - row \"KL-203 Mei Ling Tan Poli Anak 10 Desember 2026 14:00 Imunisasi anak Terjadwal Batalkan\":\n        - cell \"KL-203\"\n        - cell \"Mei Ling Tan\"\n        - cell \"Poli Anak\"\n        - cell \"10 Desember 2026\"\n        - cell \"14:00\"\n        - cell \"Imunisasi anak\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"",
+      "snapshotBytes": 2213,
+      "snapshotHash": "9d1b158932f11af2c6259d73ac57f92d9502d1888b0b0dc86b74a31e0e66f5ba",
+      "summary": "url=/?dept=all&status=all | headings=[Daftar Janji Temu] | controls=[link:Daftar Janji Temu, link:Buat Janji Temu, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, combobox:Filter Poli, combobox:Filter Status, button:Terapkan]"
+    },
+    {
+      "id": "S06",
+      "setup": "none",
+      "startPath": "/",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickButton",
+          "name": "Batalkan"
+        }
+      ],
+      "urlPath": "/",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Antrean & Janji Temu\n  - navigation \"Main\":\n    - link \"Daftar Janji Temu\":\n      - /url: /\n    - link \"Buat Janji Temu\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\" [pressed]\n    - button \"Bahasa Melayu\"\n    - button \"English\"\n- main:\n  - heading \"Daftar Janji Temu\" [level=1]\n  - status: 3 janji temu aktif\n  - region \"Filter Poli\":\n    - text: Filter Poli\n    - combobox \"Filter Poli\":\n      - option \"Semua Poli\" [selected]\n      - option \"Poli Umum\"\n      - option \"Poli Gigi\"\n      - option \"Poli Anak\"\n    - text: Filter Status\n    - combobox \"Filter Status\":\n      - option \"Semua Status\" [selected]\n      - option \"Terjadwal\"\n      - option \"Dibatalkan\"\n    - button \"Terapkan\"\n  - table \"Daftar Janji Temu\":\n    - rowgroup:\n      - row \"Kode Pasien Poli Tanggal Jam Keluhan Status Aksi\":\n        - columnheader \"Kode\"\n        - columnheader \"Pasien\"\n        - columnheader \"Poli\"\n        - columnheader \"Tanggal\"\n        - columnheader \"Jam\"\n        - columnheader \"Keluhan\"\n        - columnheader \"Status\"\n        - columnheader \"Aksi\"\n    - rowgroup:\n      - row \"KL-201 Siti Rahayu Poli Umum 2 Desember 2026 09:00 Demam dan batuk Terjadwal Batalkan\":\n        - cell \"KL-201\"\n        - cell \"Siti Rahayu\"\n        - cell \"Poli Umum\"\n        - cell \"2 Desember 2026\"\n        - cell \"09:00\"\n        - cell \"Demam dan batuk\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"\n      - row \"KL-202 Ahmad Faizal Poli Gigi 5 Desember 2026 10:00 Pemeriksaan gigi rutin Terjadwal Batalkan\":\n        - cell \"KL-202\"\n        - cell \"Ahmad Faizal\"\n        - cell \"Poli Gigi\"\n        - cell \"5 Desember 2026\"\n        - cell \"10:00\"\n        - cell \"Pemeriksaan gigi rutin\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"\n      - row \"KL-203 Mei Ling Tan Poli Anak 10 Desember 2026 14:00 Imunisasi anak Terjadwal Batalkan\":\n        - cell \"KL-203\"\n        - cell \"Mei Ling Tan\"\n        - cell \"Poli Anak\"\n        - cell \"10 Desember 2026\"\n        - cell \"14:00\"\n        - cell \"Imunisasi anak\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"\n- dialog \"Konfirmasi Pembatalan\":\n  - heading \"Konfirmasi Pembatalan\" [level=2]\n  - paragraph: Batalkan janji temu KL-201 atas nama Siti Rahayu?\n  - button \"Kembali\"\n  - button \"Ya, Batalkan\"",
+      "snapshotBytes": 2405,
+      "snapshotHash": "807c6bd91a88503f288e936911da74787ecba15be4069e76b8cbcb9d7827058d",
+      "summary": "url=/ | headings=[Daftar Janji Temu, Konfirmasi Pembatalan] | controls=[link:Daftar Janji Temu, link:Buat Janji Temu, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, combobox:Filter Poli, combobox:Filter Status, button:Terapkan]"
+    },
+    {
+      "id": "S07",
+      "setup": "none",
+      "startPath": "/",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Filter Poli",
+          "value": "general"
+        }
+      ],
+      "urlPath": "/",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Antrean & Janji Temu\n  - navigation \"Main\":\n    - link \"Daftar Janji Temu\":\n      - /url: /\n    - link \"Buat Janji Temu\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\" [pressed]\n    - button \"Bahasa Melayu\"\n    - button \"English\"\n- main:\n  - heading \"Daftar Janji Temu\" [level=1]\n  - status: 3 janji temu aktif\n  - region \"Filter Poli\":\n    - text: Filter Poli\n    - combobox \"Filter Poli\":\n      - option \"Semua Poli\"\n      - option \"Poli Umum\" [selected]\n      - option \"Poli Gigi\"\n      - option \"Poli Anak\"\n    - text: Filter Status\n    - combobox \"Filter Status\":\n      - option \"Semua Status\" [selected]\n      - option \"Terjadwal\"\n      - option \"Dibatalkan\"\n    - button \"Terapkan\"\n  - table \"Daftar Janji Temu\":\n    - rowgroup:\n      - row \"Kode Pasien Poli Tanggal Jam Keluhan Status Aksi\":\n        - columnheader \"Kode\"\n        - columnheader \"Pasien\"\n        - columnheader \"Poli\"\n        - columnheader \"Tanggal\"\n        - columnheader \"Jam\"\n        - columnheader \"Keluhan\"\n        - columnheader \"Status\"\n        - columnheader \"Aksi\"\n    - rowgroup:\n      - row \"KL-201 Siti Rahayu Poli Umum 2 Desember 2026 09:00 Demam dan batuk Terjadwal Batalkan\":\n        - cell \"KL-201\"\n        - cell \"Siti Rahayu\"\n        - cell \"Poli Umum\"\n        - cell \"2 Desember 2026\"\n        - cell \"09:00\"\n        - cell \"Demam dan batuk\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"\n      - row \"KL-202 Ahmad Faizal Poli Gigi 5 Desember 2026 10:00 Pemeriksaan gigi rutin Terjadwal Batalkan\":\n        - cell \"KL-202\"\n        - cell \"Ahmad Faizal\"\n        - cell \"Poli Gigi\"\n        - cell \"5 Desember 2026\"\n        - cell \"10:00\"\n        - cell \"Pemeriksaan gigi rutin\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"\n      - row \"KL-203 Mei Ling Tan Poli Anak 10 Desember 2026 14:00 Imunisasi anak Terjadwal Batalkan\":\n        - cell \"KL-203\"\n        - cell \"Mei Ling Tan\"\n        - cell \"Poli Anak\"\n        - cell \"10 Desember 2026\"\n        - cell \"14:00\"\n        - cell \"Imunisasi anak\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"",
+      "snapshotBytes": 2213,
+      "snapshotHash": "13e502e2855e9c390a8f1a6be01bf6d8ffc861450ad167110e3acfabdf946cc1",
+      "summary": "url=/ | headings=[Daftar Janji Temu] | controls=[link:Daftar Janji Temu, link:Buat Janji Temu, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, combobox:Filter Poli, combobox:Filter Status, button:Terapkan]"
+    },
+    {
+      "id": "S08",
+      "setup": "none",
+      "startPath": "/",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Filter Poli",
+          "value": "dental"
+        }
+      ],
+      "urlPath": "/",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Antrean & Janji Temu\n  - navigation \"Main\":\n    - link \"Daftar Janji Temu\":\n      - /url: /\n    - link \"Buat Janji Temu\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\" [pressed]\n    - button \"Bahasa Melayu\"\n    - button \"English\"\n- main:\n  - heading \"Daftar Janji Temu\" [level=1]\n  - status: 3 janji temu aktif\n  - region \"Filter Poli\":\n    - text: Filter Poli\n    - combobox \"Filter Poli\":\n      - option \"Semua Poli\"\n      - option \"Poli Umum\"\n      - option \"Poli Gigi\" [selected]\n      - option \"Poli Anak\"\n    - text: Filter Status\n    - combobox \"Filter Status\":\n      - option \"Semua Status\" [selected]\n      - option \"Terjadwal\"\n      - option \"Dibatalkan\"\n    - button \"Terapkan\"\n  - table \"Daftar Janji Temu\":\n    - rowgroup:\n      - row \"Kode Pasien Poli Tanggal Jam Keluhan Status Aksi\":\n        - columnheader \"Kode\"\n        - columnheader \"Pasien\"\n        - columnheader \"Poli\"\n        - columnheader \"Tanggal\"\n        - columnheader \"Jam\"\n        - columnheader \"Keluhan\"\n        - columnheader \"Status\"\n        - columnheader \"Aksi\"\n    - rowgroup:\n      - row \"KL-201 Siti Rahayu Poli Umum 2 Desember 2026 09:00 Demam dan batuk Terjadwal Batalkan\":\n        - cell \"KL-201\"\n        - cell \"Siti Rahayu\"\n        - cell \"Poli Umum\"\n        - cell \"2 Desember 2026\"\n        - cell \"09:00\"\n        - cell \"Demam dan batuk\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"\n      - row \"KL-202 Ahmad Faizal Poli Gigi 5 Desember 2026 10:00 Pemeriksaan gigi rutin Terjadwal Batalkan\":\n        - cell \"KL-202\"\n        - cell \"Ahmad Faizal\"\n        - cell \"Poli Gigi\"\n        - cell \"5 Desember 2026\"\n        - cell \"10:00\"\n        - cell \"Pemeriksaan gigi rutin\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"\n      - row \"KL-203 Mei Ling Tan Poli Anak 10 Desember 2026 14:00 Imunisasi anak Terjadwal Batalkan\":\n        - cell \"KL-203\"\n        - cell \"Mei Ling Tan\"\n        - cell \"Poli Anak\"\n        - cell \"10 Desember 2026\"\n        - cell \"14:00\"\n        - cell \"Imunisasi anak\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"",
+      "snapshotBytes": 2213,
+      "snapshotHash": "b8a30ec4897034928acba3e7ee6ab16664778ca325aa2ca795eab4d67d056ee5",
+      "summary": "url=/ | headings=[Daftar Janji Temu] | controls=[link:Daftar Janji Temu, link:Buat Janji Temu, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, combobox:Filter Poli, combobox:Filter Status, button:Terapkan]"
+    },
+    {
+      "id": "S09",
+      "setup": "none",
+      "startPath": "/",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Filter Poli",
+          "value": "pediatric"
+        }
+      ],
+      "urlPath": "/",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Antrean & Janji Temu\n  - navigation \"Main\":\n    - link \"Daftar Janji Temu\":\n      - /url: /\n    - link \"Buat Janji Temu\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\" [pressed]\n    - button \"Bahasa Melayu\"\n    - button \"English\"\n- main:\n  - heading \"Daftar Janji Temu\" [level=1]\n  - status: 3 janji temu aktif\n  - region \"Filter Poli\":\n    - text: Filter Poli\n    - combobox \"Filter Poli\":\n      - option \"Semua Poli\"\n      - option \"Poli Umum\"\n      - option \"Poli Gigi\"\n      - option \"Poli Anak\" [selected]\n    - text: Filter Status\n    - combobox \"Filter Status\":\n      - option \"Semua Status\" [selected]\n      - option \"Terjadwal\"\n      - option \"Dibatalkan\"\n    - button \"Terapkan\"\n  - table \"Daftar Janji Temu\":\n    - rowgroup:\n      - row \"Kode Pasien Poli Tanggal Jam Keluhan Status Aksi\":\n        - columnheader \"Kode\"\n        - columnheader \"Pasien\"\n        - columnheader \"Poli\"\n        - columnheader \"Tanggal\"\n        - columnheader \"Jam\"\n        - columnheader \"Keluhan\"\n        - columnheader \"Status\"\n        - columnheader \"Aksi\"\n    - rowgroup:\n      - row \"KL-201 Siti Rahayu Poli Umum 2 Desember 2026 09:00 Demam dan batuk Terjadwal Batalkan\":\n        - cell \"KL-201\"\n        - cell \"Siti Rahayu\"\n        - cell \"Poli Umum\"\n        - cell \"2 Desember 2026\"\n        - cell \"09:00\"\n        - cell \"Demam dan batuk\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"\n      - row \"KL-202 Ahmad Faizal Poli Gigi 5 Desember 2026 10:00 Pemeriksaan gigi rutin Terjadwal Batalkan\":\n        - cell \"KL-202\"\n        - cell \"Ahmad Faizal\"\n        - cell \"Poli Gigi\"\n        - cell \"5 Desember 2026\"\n        - cell \"10:00\"\n        - cell \"Pemeriksaan gigi rutin\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"\n      - row \"KL-203 Mei Ling Tan Poli Anak 10 Desember 2026 14:00 Imunisasi anak Terjadwal Batalkan\":\n        - cell \"KL-203\"\n        - cell \"Mei Ling Tan\"\n        - cell \"Poli Anak\"\n        - cell \"10 Desember 2026\"\n        - cell \"14:00\"\n        - cell \"Imunisasi anak\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"",
+      "snapshotBytes": 2213,
+      "snapshotHash": "4e06e06a0c6ac8475c6dfd466b0433a4ba1684b97d8b13dea1dbd01affb1fa62",
+      "summary": "url=/ | headings=[Daftar Janji Temu] | controls=[link:Daftar Janji Temu, link:Buat Janji Temu, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, combobox:Filter Poli, combobox:Filter Status, button:Terapkan]"
+    },
+    {
+      "id": "S10",
+      "setup": "none",
+      "startPath": "/",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Filter Status",
+          "value": "scheduled"
+        }
+      ],
+      "urlPath": "/",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Antrean & Janji Temu\n  - navigation \"Main\":\n    - link \"Daftar Janji Temu\":\n      - /url: /\n    - link \"Buat Janji Temu\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\" [pressed]\n    - button \"Bahasa Melayu\"\n    - button \"English\"\n- main:\n  - heading \"Daftar Janji Temu\" [level=1]\n  - status: 3 janji temu aktif\n  - region \"Filter Poli\":\n    - text: Filter Poli\n    - combobox \"Filter Poli\":\n      - option \"Semua Poli\" [selected]\n      - option \"Poli Umum\"\n      - option \"Poli Gigi\"\n      - option \"Poli Anak\"\n    - text: Filter Status\n    - combobox \"Filter Status\":\n      - option \"Semua Status\"\n      - option \"Terjadwal\" [selected]\n      - option \"Dibatalkan\"\n    - button \"Terapkan\"\n  - table \"Daftar Janji Temu\":\n    - rowgroup:\n      - row \"Kode Pasien Poli Tanggal Jam Keluhan Status Aksi\":\n        - columnheader \"Kode\"\n        - columnheader \"Pasien\"\n        - columnheader \"Poli\"\n        - columnheader \"Tanggal\"\n        - columnheader \"Jam\"\n        - columnheader \"Keluhan\"\n        - columnheader \"Status\"\n        - columnheader \"Aksi\"\n    - rowgroup:\n      - row \"KL-201 Siti Rahayu Poli Umum 2 Desember 2026 09:00 Demam dan batuk Terjadwal Batalkan\":\n        - cell \"KL-201\"\n        - cell \"Siti Rahayu\"\n        - cell \"Poli Umum\"\n        - cell \"2 Desember 2026\"\n        - cell \"09:00\"\n        - cell \"Demam dan batuk\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"\n      - row \"KL-202 Ahmad Faizal Poli Gigi 5 Desember 2026 10:00 Pemeriksaan gigi rutin Terjadwal Batalkan\":\n        - cell \"KL-202\"\n        - cell \"Ahmad Faizal\"\n        - cell \"Poli Gigi\"\n        - cell \"5 Desember 2026\"\n        - cell \"10:00\"\n        - cell \"Pemeriksaan gigi rutin\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"\n      - row \"KL-203 Mei Ling Tan Poli Anak 10 Desember 2026 14:00 Imunisasi anak Terjadwal Batalkan\":\n        - cell \"KL-203\"\n        - cell \"Mei Ling Tan\"\n        - cell \"Poli Anak\"\n        - cell \"10 Desember 2026\"\n        - cell \"14:00\"\n        - cell \"Imunisasi anak\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"",
+      "snapshotBytes": 2213,
+      "snapshotHash": "bfef128fe925664a7a1a0fec2aa040729ea22bfd7be44f1dc4cc7cb6f8e4af0d",
+      "summary": "url=/ | headings=[Daftar Janji Temu] | controls=[link:Daftar Janji Temu, link:Buat Janji Temu, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, combobox:Filter Poli, combobox:Filter Status, button:Terapkan]"
+    },
+    {
+      "id": "S11",
+      "setup": "none",
+      "startPath": "/",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Filter Status",
+          "value": "cancelled"
+        }
+      ],
+      "urlPath": "/",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Antrean & Janji Temu\n  - navigation \"Main\":\n    - link \"Daftar Janji Temu\":\n      - /url: /\n    - link \"Buat Janji Temu\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\" [pressed]\n    - button \"Bahasa Melayu\"\n    - button \"English\"\n- main:\n  - heading \"Daftar Janji Temu\" [level=1]\n  - status: 3 janji temu aktif\n  - region \"Filter Poli\":\n    - text: Filter Poli\n    - combobox \"Filter Poli\":\n      - option \"Semua Poli\" [selected]\n      - option \"Poli Umum\"\n      - option \"Poli Gigi\"\n      - option \"Poli Anak\"\n    - text: Filter Status\n    - combobox \"Filter Status\":\n      - option \"Semua Status\"\n      - option \"Terjadwal\"\n      - option \"Dibatalkan\" [selected]\n    - button \"Terapkan\"\n  - table \"Daftar Janji Temu\":\n    - rowgroup:\n      - row \"Kode Pasien Poli Tanggal Jam Keluhan Status Aksi\":\n        - columnheader \"Kode\"\n        - columnheader \"Pasien\"\n        - columnheader \"Poli\"\n        - columnheader \"Tanggal\"\n        - columnheader \"Jam\"\n        - columnheader \"Keluhan\"\n        - columnheader \"Status\"\n        - columnheader \"Aksi\"\n    - rowgroup:\n      - row \"KL-201 Siti Rahayu Poli Umum 2 Desember 2026 09:00 Demam dan batuk Terjadwal Batalkan\":\n        - cell \"KL-201\"\n        - cell \"Siti Rahayu\"\n        - cell \"Poli Umum\"\n        - cell \"2 Desember 2026\"\n        - cell \"09:00\"\n        - cell \"Demam dan batuk\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"\n      - row \"KL-202 Ahmad Faizal Poli Gigi 5 Desember 2026 10:00 Pemeriksaan gigi rutin Terjadwal Batalkan\":\n        - cell \"KL-202\"\n        - cell \"Ahmad Faizal\"\n        - cell \"Poli Gigi\"\n        - cell \"5 Desember 2026\"\n        - cell \"10:00\"\n        - cell \"Pemeriksaan gigi rutin\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"\n      - row \"KL-203 Mei Ling Tan Poli Anak 10 Desember 2026 14:00 Imunisasi anak Terjadwal Batalkan\":\n        - cell \"KL-203\"\n        - cell \"Mei Ling Tan\"\n        - cell \"Poli Anak\"\n        - cell \"10 Desember 2026\"\n        - cell \"14:00\"\n        - cell \"Imunisasi anak\"\n        - cell \"Terjadwal\"\n        - cell \"Batalkan\":\n          - button \"Batalkan\"",
+      "snapshotBytes": 2213,
+      "snapshotHash": "321c5c6f6ff08a6db9770f4f97e9e1f4598520305d4383106b45e58fdfa98745",
+      "summary": "url=/ | headings=[Daftar Janji Temu] | controls=[link:Daftar Janji Temu, link:Buat Janji Temu, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, combobox:Filter Poli, combobox:Filter Status, button:Terapkan]"
+    },
+    {
+      "id": "S12",
+      "setup": "none",
+      "startPath": "/book",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickButton",
+          "name": "Bahasa Melayu"
+        }
+      ],
+      "urlPath": "/book",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Tempahan Temu Janji\n  - navigation \"Main\":\n    - link \"Senarai Temu Janji\":\n      - /url: /\n    - link \"Tempah Temu Janji\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\"\n    - button \"Bahasa Melayu\" [pressed]\n    - button \"English\"\n- main:\n  - heading \"Tempah Temu Janji\" [level=1]\n  - text: Nama Pesakit\n  - textbox \"Nama Pesakit\"\n  - text: Nombor Telefon\n  - textbox \"Nombor Telefon\"\n  - text: Jabatan\n  - combobox \"Jabatan\":\n    - option \"Perubatan Am\" [selected]\n    - option \"Pergigian\"\n    - option \"Pediatrik\"\n  - text: Tarikh\n  - textbox \"Tarikh\":\n    - /placeholder: YYYY-MM-DD\n    - text: 2026-12-03\n  - text: Masa Lawatan\n  - combobox \"Masa Lawatan\":\n    - option \"09:00\" [selected]\n    - option \"10:00\"\n    - option \"11:00\"\n    - option \"14:00\"\n    - option \"15:00\"\n  - text: Aduan\n  - textbox \"Aduan\"\n  - button \"Sahkan Tempahan\"",
+      "snapshotBytes": 911,
+      "snapshotHash": "d10ec0b36e5ad56922112f8b099e617d328a957a480624a524ab87f25e7291bd",
+      "summary": "url=/book | headings=[Tempah Temu Janji] | controls=[link:Senarai Temu Janji, link:Tempah Temu Janji, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, textbox:Nama Pesakit, textbox:Nombor Telefon, combobox:Jabatan]"
+    },
+    {
+      "id": "S13",
+      "setup": "none",
+      "startPath": "/book",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickButton",
+          "name": "English"
+        }
+      ],
+      "urlPath": "/book",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Appointments\n  - navigation \"Main\":\n    - link \"Appointments\":\n      - /url: /\n    - link \"Book Appointment\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\"\n    - button \"Bahasa Melayu\"\n    - button \"English\" [pressed]\n- main:\n  - heading \"Book Appointment\" [level=1]\n  - text: Patient Name\n  - textbox \"Patient Name\"\n  - text: Phone Number\n  - textbox \"Phone Number\"\n  - text: Department\n  - combobox \"Department\":\n    - option \"General Practice\" [selected]\n    - option \"Dental\"\n    - option \"Pediatrics\"\n  - text: Date\n  - textbox \"Date\":\n    - /placeholder: YYYY-MM-DD\n    - text: 2026-12-03\n  - text: Time Slot\n  - combobox \"Time Slot\":\n    - option \"09:00\" [selected]\n    - option \"10:00\"\n    - option \"11:00\"\n    - option \"14:00\"\n    - option \"15:00\"\n  - text: Reason for Visit\n  - textbox \"Reason for Visit\"\n  - button \"Confirm Booking\"",
+      "snapshotBytes": 912,
+      "snapshotHash": "95d49960c085e1e7bca3e1c8b55463f4acf91065ff70f5ee35c07c32d4b28e90",
+      "summary": "url=/book | headings=[Book Appointment] | controls=[link:Appointments, link:Book Appointment, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, textbox:Patient Name, textbox:Phone Number, combobox:Department]"
+    },
+    {
+      "id": "S14",
+      "setup": "none",
+      "startPath": "/book",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickButton",
+          "name": "Simpan Janji Temu"
+        }
+      ],
+      "urlPath": "/book",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Antrean & Janji Temu\n  - navigation \"Main\":\n    - link \"Daftar Janji Temu\":\n      - /url: /\n    - link \"Buat Janji Temu\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\" [pressed]\n    - button \"Bahasa Melayu\"\n    - button \"English\"\n- main:\n  - heading \"Buat Janji Temu\" [level=1]\n  - alert: Nama pasien wajib diisi\n  - text: Nama Pasien\n  - textbox \"Nama Pasien\"\n  - text: Nomor Telepon\n  - textbox \"Nomor Telepon\"\n  - text: Poli\n  - combobox \"Poli\":\n    - option \"Poli Umum\" [selected]\n    - option \"Poli Gigi\"\n    - option \"Poli Anak\"\n  - text: Tanggal\n  - textbox \"Tanggal\":\n    - /placeholder: YYYY-MM-DD\n    - text: 2026-12-03\n  - text: Jam Kunjungan\n  - combobox \"Jam Kunjungan\":\n    - option \"09:00\" [selected]\n    - option \"10:00\"\n    - option \"11:00\"\n    - option \"14:00\"\n    - option \"15:00\"\n  - text: Keluhan\n  - textbox \"Keluhan\"\n  - button \"Simpan Janji Temu\"",
+      "snapshotBytes": 939,
+      "snapshotHash": "4a6680bddf240b1dc238ee9867068008612b59a18e1ce224409b859dda08d7e1",
+      "summary": "url=/book | headings=[Buat Janji Temu] | controls=[link:Daftar Janji Temu, link:Buat Janji Temu, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, textbox:Nama Pasien, textbox:Nomor Telepon, combobox:Poli]"
+    },
+    {
+      "id": "S15",
+      "setup": "none",
+      "startPath": "/book",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Poli",
+          "value": "dental"
+        }
+      ],
+      "urlPath": "/book",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Antrean & Janji Temu\n  - navigation \"Main\":\n    - link \"Daftar Janji Temu\":\n      - /url: /\n    - link \"Buat Janji Temu\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\" [pressed]\n    - button \"Bahasa Melayu\"\n    - button \"English\"\n- main:\n  - heading \"Buat Janji Temu\" [level=1]\n  - text: Nama Pasien\n  - textbox \"Nama Pasien\"\n  - text: Nomor Telepon\n  - textbox \"Nomor Telepon\"\n  - text: Poli\n  - combobox \"Poli\":\n    - option \"Poli Umum\"\n    - option \"Poli Gigi\" [selected]\n    - option \"Poli Anak\"\n  - text: Tanggal\n  - textbox \"Tanggal\":\n    - /placeholder: YYYY-MM-DD\n    - text: 2026-12-03\n  - text: Jam Kunjungan\n  - combobox \"Jam Kunjungan\":\n    - option \"09:00\" [selected]\n    - option \"10:00\"\n    - option \"11:00\"\n    - option \"14:00\"\n    - option \"15:00\"\n  - text: Keluhan\n  - textbox \"Keluhan\"\n  - button \"Simpan Janji Temu\"",
+      "snapshotBytes": 904,
+      "snapshotHash": "401c89713356abf1ff55782414c5742dc5d7f20156a13aded4a16ddee578f13c",
+      "summary": "url=/book | headings=[Buat Janji Temu] | controls=[link:Daftar Janji Temu, link:Buat Janji Temu, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, textbox:Nama Pasien, textbox:Nomor Telepon, combobox:Poli]"
+    },
+    {
+      "id": "S16",
+      "setup": "none",
+      "startPath": "/book",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Poli",
+          "value": "pediatric"
+        }
+      ],
+      "urlPath": "/book",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Antrean & Janji Temu\n  - navigation \"Main\":\n    - link \"Daftar Janji Temu\":\n      - /url: /\n    - link \"Buat Janji Temu\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\" [pressed]\n    - button \"Bahasa Melayu\"\n    - button \"English\"\n- main:\n  - heading \"Buat Janji Temu\" [level=1]\n  - text: Nama Pasien\n  - textbox \"Nama Pasien\"\n  - text: Nomor Telepon\n  - textbox \"Nomor Telepon\"\n  - text: Poli\n  - combobox \"Poli\":\n    - option \"Poli Umum\"\n    - option \"Poli Gigi\"\n    - option \"Poli Anak\" [selected]\n  - text: Tanggal\n  - textbox \"Tanggal\":\n    - /placeholder: YYYY-MM-DD\n    - text: 2026-12-03\n  - text: Jam Kunjungan\n  - combobox \"Jam Kunjungan\":\n    - option \"09:00\" [selected]\n    - option \"10:00\"\n    - option \"11:00\"\n    - option \"14:00\"\n    - option \"15:00\"\n  - text: Keluhan\n  - textbox \"Keluhan\"\n  - button \"Simpan Janji Temu\"",
+      "snapshotBytes": 904,
+      "snapshotHash": "7ee08883569732ba0780f2d9b64910263ac2b963233254d1b832a1c264e8f438",
+      "summary": "url=/book | headings=[Buat Janji Temu] | controls=[link:Daftar Janji Temu, link:Buat Janji Temu, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, textbox:Nama Pasien, textbox:Nomor Telepon, combobox:Poli]"
+    },
+    {
+      "id": "S17",
+      "setup": "none",
+      "startPath": "/book",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Jam Kunjungan",
+          "value": "10:00"
+        }
+      ],
+      "urlPath": "/book",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Antrean & Janji Temu\n  - navigation \"Main\":\n    - link \"Daftar Janji Temu\":\n      - /url: /\n    - link \"Buat Janji Temu\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\" [pressed]\n    - button \"Bahasa Melayu\"\n    - button \"English\"\n- main:\n  - heading \"Buat Janji Temu\" [level=1]\n  - text: Nama Pasien\n  - textbox \"Nama Pasien\"\n  - text: Nomor Telepon\n  - textbox \"Nomor Telepon\"\n  - text: Poli\n  - combobox \"Poli\":\n    - option \"Poli Umum\" [selected]\n    - option \"Poli Gigi\"\n    - option \"Poli Anak\"\n  - text: Tanggal\n  - textbox \"Tanggal\":\n    - /placeholder: YYYY-MM-DD\n    - text: 2026-12-03\n  - text: Jam Kunjungan\n  - combobox \"Jam Kunjungan\":\n    - option \"09:00\"\n    - option \"10:00\" [selected]\n    - option \"11:00\"\n    - option \"14:00\"\n    - option \"15:00\"\n  - text: Keluhan\n  - textbox \"Keluhan\"\n  - button \"Simpan Janji Temu\"",
+      "snapshotBytes": 904,
+      "snapshotHash": "e88d26b812fb9a56b986af7b3895b98c83ae04a2944780bb5640ee921998e1ba",
+      "summary": "url=/book | headings=[Buat Janji Temu] | controls=[link:Daftar Janji Temu, link:Buat Janji Temu, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, textbox:Nama Pasien, textbox:Nomor Telepon, combobox:Poli]"
+    },
+    {
+      "id": "S18",
+      "setup": "none",
+      "startPath": "/book",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Jam Kunjungan",
+          "value": "11:00"
+        }
+      ],
+      "urlPath": "/book",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Antrean & Janji Temu\n  - navigation \"Main\":\n    - link \"Daftar Janji Temu\":\n      - /url: /\n    - link \"Buat Janji Temu\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\" [pressed]\n    - button \"Bahasa Melayu\"\n    - button \"English\"\n- main:\n  - heading \"Buat Janji Temu\" [level=1]\n  - text: Nama Pasien\n  - textbox \"Nama Pasien\"\n  - text: Nomor Telepon\n  - textbox \"Nomor Telepon\"\n  - text: Poli\n  - combobox \"Poli\":\n    - option \"Poli Umum\" [selected]\n    - option \"Poli Gigi\"\n    - option \"Poli Anak\"\n  - text: Tanggal\n  - textbox \"Tanggal\":\n    - /placeholder: YYYY-MM-DD\n    - text: 2026-12-03\n  - text: Jam Kunjungan\n  - combobox \"Jam Kunjungan\":\n    - option \"09:00\"\n    - option \"10:00\"\n    - option \"11:00\" [selected]\n    - option \"14:00\"\n    - option \"15:00\"\n  - text: Keluhan\n  - textbox \"Keluhan\"\n  - button \"Simpan Janji Temu\"",
+      "snapshotBytes": 904,
+      "snapshotHash": "c8ad05e431cdc1b5a255c2558dd765fc4e736f04d533f406bb88992153124ee3",
+      "summary": "url=/book | headings=[Buat Janji Temu] | controls=[link:Daftar Janji Temu, link:Buat Janji Temu, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, textbox:Nama Pasien, textbox:Nomor Telepon, combobox:Poli]"
+    },
+    {
+      "id": "S19",
+      "setup": "none",
+      "startPath": "/book",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Jam Kunjungan",
+          "value": "14:00"
+        }
+      ],
+      "urlPath": "/book",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Antrean & Janji Temu\n  - navigation \"Main\":\n    - link \"Daftar Janji Temu\":\n      - /url: /\n    - link \"Buat Janji Temu\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\" [pressed]\n    - button \"Bahasa Melayu\"\n    - button \"English\"\n- main:\n  - heading \"Buat Janji Temu\" [level=1]\n  - text: Nama Pasien\n  - textbox \"Nama Pasien\"\n  - text: Nomor Telepon\n  - textbox \"Nomor Telepon\"\n  - text: Poli\n  - combobox \"Poli\":\n    - option \"Poli Umum\" [selected]\n    - option \"Poli Gigi\"\n    - option \"Poli Anak\"\n  - text: Tanggal\n  - textbox \"Tanggal\":\n    - /placeholder: YYYY-MM-DD\n    - text: 2026-12-03\n  - text: Jam Kunjungan\n  - combobox \"Jam Kunjungan\":\n    - option \"09:00\"\n    - option \"10:00\"\n    - option \"11:00\"\n    - option \"14:00\" [selected]\n    - option \"15:00\"\n  - text: Keluhan\n  - textbox \"Keluhan\"\n  - button \"Simpan Janji Temu\"",
+      "snapshotBytes": 904,
+      "snapshotHash": "a2ce9f311b593afe1321e3eef45879e7ef8b866a0d26cb1fec52e3c664f10471",
+      "summary": "url=/book | headings=[Buat Janji Temu] | controls=[link:Daftar Janji Temu, link:Buat Janji Temu, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, textbox:Nama Pasien, textbox:Nomor Telepon, combobox:Poli]"
+    },
+    {
+      "id": "S20",
+      "setup": "none",
+      "startPath": "/book",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Jam Kunjungan",
+          "value": "15:00"
+        }
+      ],
+      "urlPath": "/book",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Antrean & Janji Temu\n  - navigation \"Main\":\n    - link \"Daftar Janji Temu\":\n      - /url: /\n    - link \"Buat Janji Temu\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\" [pressed]\n    - button \"Bahasa Melayu\"\n    - button \"English\"\n- main:\n  - heading \"Buat Janji Temu\" [level=1]\n  - text: Nama Pasien\n  - textbox \"Nama Pasien\"\n  - text: Nomor Telepon\n  - textbox \"Nomor Telepon\"\n  - text: Poli\n  - combobox \"Poli\":\n    - option \"Poli Umum\" [selected]\n    - option \"Poli Gigi\"\n    - option \"Poli Anak\"\n  - text: Tanggal\n  - textbox \"Tanggal\":\n    - /placeholder: YYYY-MM-DD\n    - text: 2026-12-03\n  - text: Jam Kunjungan\n  - combobox \"Jam Kunjungan\":\n    - option \"09:00\"\n    - option \"10:00\"\n    - option \"11:00\"\n    - option \"14:00\"\n    - option \"15:00\" [selected]\n  - text: Keluhan\n  - textbox \"Keluhan\"\n  - button \"Simpan Janji Temu\"",
+      "snapshotBytes": 904,
+      "snapshotHash": "bd5258daccc02f465622d8db6e0f2cf11bd6835bd0b7c31f233750f80311d5e4",
+      "summary": "url=/book | headings=[Buat Janji Temu] | controls=[link:Daftar Janji Temu, link:Buat Janji Temu, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, textbox:Nama Pasien, textbox:Nomor Telepon, combobox:Poli]"
+    },
+    {
+      "id": "S21",
+      "setup": "none",
+      "startPath": "/book",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "fillAndSubmit",
+          "fields": [
+            {
+              "kind": "input",
+              "name": "Nama Pasien",
+              "value": "Sample entry text"
+            },
+            {
+              "kind": "input",
+              "name": "Nomor Telepon",
+              "value": "Sample entry text"
+            },
+            {
+              "kind": "select",
+              "name": "Poli",
+              "value": "dental"
+            },
+            {
+              "kind": "input",
+              "name": "Tanggal",
+              "value": "Sample entry text"
+            },
+            {
+              "kind": "select",
+              "name": "Jam Kunjungan",
+              "value": "10:00"
+            },
+            {
+              "kind": "textarea",
+              "name": "Keluhan",
+              "value": "Sample description text"
+            }
+          ],
+          "submitName": "Simpan Janji Temu"
+        }
+      ],
+      "urlPath": "/book",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Antrean & Janji Temu\n  - navigation \"Main\":\n    - link \"Daftar Janji Temu\":\n      - /url: /\n    - link \"Buat Janji Temu\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\" [pressed]\n    - button \"Bahasa Melayu\"\n    - button \"English\"\n- main:\n  - heading \"Buat Janji Temu\" [level=1]\n  - alert: Nomor telepon harus berisi 8 sampai 15 angka\n  - text: Nama Pasien\n  - textbox \"Nama Pasien\": Sample entry text\n  - text: Nomor Telepon\n  - textbox \"Nomor Telepon\": Sample entry text\n  - text: Poli\n  - combobox \"Poli\":\n    - option \"Poli Umum\"\n    - option \"Poli Gigi\" [selected]\n    - option \"Poli Anak\"\n  - text: Tanggal\n  - textbox \"Tanggal\":\n    - /placeholder: YYYY-MM-DD\n    - text: Sample entry text\n  - text: Jam Kunjungan\n  - combobox \"Jam Kunjungan\":\n    - option \"09:00\"\n    - option \"10:00\" [selected]\n    - option \"11:00\"\n    - option \"14:00\"\n    - option \"15:00\"\n  - text: Keluhan\n  - textbox \"Keluhan\": Sample description text\n  - button \"Simpan Janji Temu\"",
+      "snapshotBytes": 1030,
+      "snapshotHash": "36f4e1d2b007371941e369e2d72c2d8ccffa10e2f81efa230cf0153df9feccc0",
+      "summary": "url=/book | headings=[Buat Janji Temu] | controls=[link:Daftar Janji Temu, link:Buat Janji Temu, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, textbox:Nama Pasien, textbox:Nomor Telepon, combobox:Poli]"
+    },
+    {
+      "id": "S22",
+      "setup": "langEn",
+      "startPath": "/",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickButton",
+          "name": "Apply"
+        }
+      ],
+      "urlPath": "/?dept=all&status=all",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Appointments\n  - navigation \"Main\":\n    - link \"Appointments\":\n      - /url: /\n    - link \"Book Appointment\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\"\n    - button \"Bahasa Melayu\"\n    - button \"English\" [pressed]\n- main:\n  - heading \"Appointments\" [level=1]\n  - status: 3 active appointments\n  - region \"Filter Department\":\n    - text: Filter Department\n    - combobox \"Filter Department\":\n      - option \"All Departments\" [selected]\n      - option \"General Practice\"\n      - option \"Dental\"\n      - option \"Pediatrics\"\n    - text: Filter Status\n    - combobox \"Filter Status\":\n      - option \"All Statuses\" [selected]\n      - option \"Scheduled\"\n      - option \"Cancelled\"\n    - button \"Apply\"\n  - table \"Appointments\":\n    - rowgroup:\n      - row \"ID Patient Department Date Time Reason Status Action\":\n        - columnheader \"ID\"\n        - columnheader \"Patient\"\n        - columnheader \"Department\"\n        - columnheader \"Date\"\n        - columnheader \"Time\"\n        - columnheader \"Reason\"\n        - columnheader \"Status\"\n        - columnheader \"Action\"\n    - rowgroup:\n      - row \"KL-201 Siti Rahayu General Practice December 2, 2026 09:00 Demam dan batuk Scheduled Cancel\":\n        - cell \"KL-201\"\n        - cell \"Siti Rahayu\"\n        - cell \"General Practice\"\n        - cell \"December 2, 2026\"\n        - cell \"09:00\"\n        - cell \"Demam dan batuk\"\n        - cell \"Scheduled\"\n        - cell \"Cancel\":\n          - button \"Cancel\"\n      - row \"KL-202 Ahmad Faizal Dental December 5, 2026 10:00 Pemeriksaan gigi rutin Scheduled Cancel\":\n        - cell \"KL-202\"\n        - cell \"Ahmad Faizal\"\n        - cell \"Dental\"\n        - cell \"December 5, 2026\"\n        - cell \"10:00\"\n        - cell \"Pemeriksaan gigi rutin\"\n        - cell \"Scheduled\"\n        - cell \"Cancel\":\n          - button \"Cancel\"\n      - row \"KL-203 Mei Ling Tan Pediatrics December 10, 2026 14:00 Imunisasi anak Scheduled Cancel\":\n        - cell \"KL-203\"\n        - cell \"Mei Ling Tan\"\n        - cell \"Pediatrics\"\n        - cell \"December 10, 2026\"\n        - cell \"14:00\"\n        - cell \"Imunisasi anak\"\n        - cell \"Scheduled\"\n        - cell \"Cancel\":\n          - button \"Cancel\"",
+      "snapshotBytes": 2224,
+      "snapshotHash": "160503fe50473690a7fdc0dbcfaa4abc209b07062cabd3432bf757f335ced50b",
+      "summary": "url=/?dept=all&status=all | headings=[Appointments] | controls=[link:Appointments, link:Book Appointment, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, combobox:Filter Department, combobox:Filter Status, button:Apply]"
+    },
+    {
+      "id": "S23",
+      "setup": "langEn",
+      "startPath": "/",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "clickButton",
+          "name": "Cancel"
+        }
+      ],
+      "urlPath": "/",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Appointments\n  - navigation \"Main\":\n    - link \"Appointments\":\n      - /url: /\n    - link \"Book Appointment\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\"\n    - button \"Bahasa Melayu\"\n    - button \"English\" [pressed]\n- main:\n  - heading \"Appointments\" [level=1]\n  - status: 3 active appointments\n  - region \"Filter Department\":\n    - text: Filter Department\n    - combobox \"Filter Department\":\n      - option \"All Departments\" [selected]\n      - option \"General Practice\"\n      - option \"Dental\"\n      - option \"Pediatrics\"\n    - text: Filter Status\n    - combobox \"Filter Status\":\n      - option \"All Statuses\" [selected]\n      - option \"Scheduled\"\n      - option \"Cancelled\"\n    - button \"Apply\"\n  - table \"Appointments\":\n    - rowgroup:\n      - row \"ID Patient Department Date Time Reason Status Action\":\n        - columnheader \"ID\"\n        - columnheader \"Patient\"\n        - columnheader \"Department\"\n        - columnheader \"Date\"\n        - columnheader \"Time\"\n        - columnheader \"Reason\"\n        - columnheader \"Status\"\n        - columnheader \"Action\"\n    - rowgroup:\n      - row \"KL-201 Siti Rahayu General Practice December 2, 2026 09:00 Demam dan batuk Scheduled Cancel\":\n        - cell \"KL-201\"\n        - cell \"Siti Rahayu\"\n        - cell \"General Practice\"\n        - cell \"December 2, 2026\"\n        - cell \"09:00\"\n        - cell \"Demam dan batuk\"\n        - cell \"Scheduled\"\n        - cell \"Cancel\":\n          - button \"Cancel\"\n      - row \"KL-202 Ahmad Faizal Dental December 5, 2026 10:00 Pemeriksaan gigi rutin Scheduled Cancel\":\n        - cell \"KL-202\"\n        - cell \"Ahmad Faizal\"\n        - cell \"Dental\"\n        - cell \"December 5, 2026\"\n        - cell \"10:00\"\n        - cell \"Pemeriksaan gigi rutin\"\n        - cell \"Scheduled\"\n        - cell \"Cancel\":\n          - button \"Cancel\"\n      - row \"KL-203 Mei Ling Tan Pediatrics December 10, 2026 14:00 Imunisasi anak Scheduled Cancel\":\n        - cell \"KL-203\"\n        - cell \"Mei Ling Tan\"\n        - cell \"Pediatrics\"\n        - cell \"December 10, 2026\"\n        - cell \"14:00\"\n        - cell \"Imunisasi anak\"\n        - cell \"Scheduled\"\n        - cell \"Cancel\":\n          - button \"Cancel\"\n- dialog \"Confirm Cancellation\":\n  - heading \"Confirm Cancellation\" [level=2]\n  - paragraph: Cancel appointment KL-201 for Siti Rahayu?\n  - button \"Keep\"\n  - button \"Yes, Cancel\"",
+      "snapshotBytes": 2403,
+      "snapshotHash": "acaf0183078503be87de70046dbefbee18ed03ebb754b8b3ff498cae37a61873",
+      "summary": "url=/ | headings=[Appointments, Confirm Cancellation] | controls=[link:Appointments, link:Book Appointment, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, combobox:Filter Department, combobox:Filter Status, button:Apply]"
+    },
+    {
+      "id": "S24",
+      "setup": "langEn",
+      "startPath": "/",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Filter Department",
+          "value": "general"
+        }
+      ],
+      "urlPath": "/",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Appointments\n  - navigation \"Main\":\n    - link \"Appointments\":\n      - /url: /\n    - link \"Book Appointment\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\"\n    - button \"Bahasa Melayu\"\n    - button \"English\" [pressed]\n- main:\n  - heading \"Appointments\" [level=1]\n  - status: 3 active appointments\n  - region \"Filter Department\":\n    - text: Filter Department\n    - combobox \"Filter Department\":\n      - option \"All Departments\"\n      - option \"General Practice\" [selected]\n      - option \"Dental\"\n      - option \"Pediatrics\"\n    - text: Filter Status\n    - combobox \"Filter Status\":\n      - option \"All Statuses\" [selected]\n      - option \"Scheduled\"\n      - option \"Cancelled\"\n    - button \"Apply\"\n  - table \"Appointments\":\n    - rowgroup:\n      - row \"ID Patient Department Date Time Reason Status Action\":\n        - columnheader \"ID\"\n        - columnheader \"Patient\"\n        - columnheader \"Department\"\n        - columnheader \"Date\"\n        - columnheader \"Time\"\n        - columnheader \"Reason\"\n        - columnheader \"Status\"\n        - columnheader \"Action\"\n    - rowgroup:\n      - row \"KL-201 Siti Rahayu General Practice December 2, 2026 09:00 Demam dan batuk Scheduled Cancel\":\n        - cell \"KL-201\"\n        - cell \"Siti Rahayu\"\n        - cell \"General Practice\"\n        - cell \"December 2, 2026\"\n        - cell \"09:00\"\n        - cell \"Demam dan batuk\"\n        - cell \"Scheduled\"\n        - cell \"Cancel\":\n          - button \"Cancel\"\n      - row \"KL-202 Ahmad Faizal Dental December 5, 2026 10:00 Pemeriksaan gigi rutin Scheduled Cancel\":\n        - cell \"KL-202\"\n        - cell \"Ahmad Faizal\"\n        - cell \"Dental\"\n        - cell \"December 5, 2026\"\n        - cell \"10:00\"\n        - cell \"Pemeriksaan gigi rutin\"\n        - cell \"Scheduled\"\n        - cell \"Cancel\":\n          - button \"Cancel\"\n      - row \"KL-203 Mei Ling Tan Pediatrics December 10, 2026 14:00 Imunisasi anak Scheduled Cancel\":\n        - cell \"KL-203\"\n        - cell \"Mei Ling Tan\"\n        - cell \"Pediatrics\"\n        - cell \"December 10, 2026\"\n        - cell \"14:00\"\n        - cell \"Imunisasi anak\"\n        - cell \"Scheduled\"\n        - cell \"Cancel\":\n          - button \"Cancel\"",
+      "snapshotBytes": 2224,
+      "snapshotHash": "35a7502769f9f518bcd0eb4f945d53af9ff5756e6d400641ead3f9dbfb30cf5f",
+      "summary": "url=/ | headings=[Appointments] | controls=[link:Appointments, link:Book Appointment, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, combobox:Filter Department, combobox:Filter Status, button:Apply]"
+    },
+    {
+      "id": "S25",
+      "setup": "langEn",
+      "startPath": "/",
+      "depth": 1,
+      "actions": [
+        {
+          "op": "selectOption",
+          "name": "Filter Department",
+          "value": "dental"
+        }
+      ],
+      "urlPath": "/",
+      "ariaSnapshot": "- banner:\n  - text: Klinik Sejahtera — Appointments\n  - navigation \"Main\":\n    - link \"Appointments\":\n      - /url: /\n    - link \"Book Appointment\":\n      - /url: /book\n  - group \"Language\":\n    - button \"Bahasa Indonesia\"\n    - button \"Bahasa Melayu\"\n    - button \"English\" [pressed]\n- main:\n  - heading \"Appointments\" [level=1]\n  - status: 3 active appointments\n  - region \"Filter Department\":\n    - text: Filter Department\n    - combobox \"Filter Department\":\n      - option \"All Departments\"\n      - option \"General Practice\"\n      - option \"Dental\" [selected]\n      - option \"Pediatrics\"\n    - text: Filter Status\n    - combobox \"Filter Status\":\n      - option \"All Statuses\" [selected]\n      - option \"Scheduled\"\n      - option \"Cancelled\"\n    - button \"Apply\"\n  - table \"Appointments\":\n    - rowgroup:\n      - row \"ID Patient Department Date Time Reason Status Action\":\n        - columnheader \"ID\"\n        - columnheader \"Patient\"\n        - columnheader \"Department\"\n        - columnheader \"Date\"\n        - columnheader \"Time\"\n        - columnheader \"Reason\"\n        - columnheader \"Status\"\n        - columnheader \"Action\"\n    - rowgroup:\n      - row \"KL-201 Siti Rahayu General Practice December 2, 2026 09:00 Demam dan batuk Scheduled Cancel\":\n        - cell \"KL-201\"\n        - cell \"Siti Rahayu\"\n        - cell \"General Practice\"\n        - cell \"December 2, 2026\"\n        - cell \"09:00\"\n        - cell \"Demam dan batuk\"\n        - cell \"Scheduled\"\n        - cell \"Cancel\":\n          - button \"Cancel\"\n      - row \"KL-202 Ahmad Faizal Dental December 5, 2026 10:00 Pemeriksaan gigi rutin Scheduled Cancel\":\n        - cell \"KL-202\"\n        - cell \"Ahmad Faizal\"\n        - cell \"Dental\"\n        - cell \"December 5, 2026\"\n        - cell \"10:00\"\n        - cell \"Pemeriksaan gigi rutin\"\n        - cell \"Scheduled\"\n        - cell \"Cancel\":\n          - button \"Cancel\"\n      - row \"KL-203 Mei Ling Tan Pediatrics December 10, 2026 14:00 Imunisasi anak Scheduled Cancel\":\n        - cell \"KL-203\"\n        - cell \"Mei Ling Tan\"\n        - cell \"Pediatrics\"\n        - cell \"December 10, 2026\"\n        - cell \"14:00\"\n        - cell \"Imunisasi anak\"\n        - cell \"Scheduled\"\n        - cell \"Cancel\":\n          - button \"Cancel\"",
+      "snapshotBytes": 2224,
+      "snapshotHash": "a428652a7f4b1f747db933190da7c7439d845c6214eb91873ac704126a2deffe",
+      "summary": "url=/ | headings=[Appointments] | controls=[link:Appointments, link:Book Appointment, button:Bahasa Indonesia, button:Bahasa Melayu, button:English, combobox:Filter Department, combobox:Filter Status, button:Apply]"
+    }
+  ]
+}
