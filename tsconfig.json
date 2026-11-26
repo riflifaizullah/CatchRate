@@ -3,20 +3,27 @@
     "target": "ES2024",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "lib": ["ES2024", "DOM"],
+    "lib": [
+      "ES2024",
+      "DOM"
+    ],
     "strict": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
   "include": [
     "playwright.config.ts",
     "src/**/*.ts",
+    "tools/**/*.ts",
     "apps/**/*.ts",
-    "suites/**/*.ts",
+    "suites/baseline/**/*.ts",
+    "suites/_shared/**/*.ts",
     "test/**/*.ts"
   ]
 }

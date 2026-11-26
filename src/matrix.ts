@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process';
+import { spawn, type SpawnOptions } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -65,6 +65,26 @@ export function verifyBaselineFreeze(baselineDir: string, apps: readonly string[
   return frozen;
 }
 
+/**
+ * Like spawnSync, but the event loop keeps running. A blocked loop lets pooled keep-alive sockets
+ * go stale while Playwright runs, and on Linux the next health check then fails with "other side closed".
+ */
+function spawnAsync(
+  cmd: string,
+  args: string[],
+  opts: SpawnOptions,
+): Promise<{ error?: Error; status: number | null; stdout: string; stderr: string }> {
+  return new Promise((resolve) => {
+    const child = spawn(cmd, args, { ...opts, stdio: ['ignore', 'pipe', 'pipe'] });
+    let stdout = '';
+    let stderr = '';
+    child.stdout?.setEncoding('utf8').on('data', (d: string) => (stdout += d));
+    child.stderr?.setEncoding('utf8').on('data', (d: string) => (stderr += d));
+    child.once('error', (error) => resolve({ error, status: null, stdout, stderr }));
+    child.once('close', (status) => resolve({ status, stdout, stderr }));
+  });
+}
+
 interface PlaywrightRunOptions {
   rootDir: string;
   appsDir: string;
@@ -81,7 +101,7 @@ interface PlaywrightRunOptions {
   testListPath?: string;
 }
 
-function runPlaywrightOnce(opts: PlaywrightRunOptions): RawRow[] {
+async function runPlaywrightOnce(opts: PlaywrightRunOptions): Promise<RawRow[]> {
   const pwCli = path.join(opts.rootDir, 'node_modules', '@playwright', 'test', 'cli.js');
   const reporterPath = path.join(opts.rootDir, 'src', 'reporter.ts');
   const errorLogPath = path.join(opts.workDir, `pw-errors-${crypto.randomBytes(4).toString('hex')}.jsonl`);
@@ -98,10 +118,9 @@ function runPlaywrightOnce(opts: PlaywrightRunOptions): RawRow[] {
     args.push(`--test-list=${opts.testListPath}`);
   }
 
-  const res = spawnSync(process.execPath, args, {
+  const res = await spawnAsync(process.execPath, args, {
     cwd: opts.rootDir,
     shell: false,
-    encoding: 'utf8',
     env: {
       ...process.env,
       CATCHRATE_BASE_URL: opts.baseUrl,
@@ -174,7 +193,7 @@ export interface MatrixOptions {
   freezePath?: string;
 }
 
-export function runPlaywrightDiagnostic(opts: {
+export async function runPlaywrightDiagnostic(opts: {
   rootDir: string;
   appsDir: string;
   workDir: string;
@@ -184,7 +203,7 @@ export function runPlaywrightDiagnostic(opts: {
   app: string;
   reps: number;
   captureFailureAria: boolean;
-}): { rows: RawRow[]; diagnostics: RepairDiagRow[] } {
+}): Promise<{ rows: RawRow[]; diagnostics: RepairDiagRow[] }> {
   const pwCli = path.join(opts.rootDir, 'node_modules', '@playwright', 'test', 'cli.js');
   const reporterPath = path.join(opts.rootDir, 'src', 'reporter.ts');
   const id = crypto.randomBytes(4).toString('hex');
@@ -198,10 +217,9 @@ export function runPlaywrightDiagnostic(opts: {
   const args = [pwCli, 'test', relSpec, `--reporter=${reporterPath}`, `--repeat-each=${opts.reps}`];
 
   try {
-    const res = spawnSync(process.execPath, args, {
+    const res = await spawnAsync(process.execPath, args, {
       cwd: opts.rootDir,
       shell: false,
-      encoding: 'utf8',
       env: {
         ...process.env,
         CATCHRATE_BASE_URL: opts.baseUrl,
@@ -327,7 +345,7 @@ export async function runMatrix(opts: MatrixOptions): Promise<{ timings: MatrixT
       if (!(await cleanFilterApp.healthCheck())) {
         throw new Error(`Pre-run health check failed on clean ${target.app} (filter)`);
       }
-      const rows = runPlaywrightOnce({
+      const rows = await runPlaywrightOnce({
         rootDir: opts.rootDir,
         appsDir: opts.appsDir,
         workDir: opts.workDir,
@@ -374,7 +392,7 @@ export async function runMatrix(opts: MatrixOptions): Promise<{ timings: MatrixT
         if (!(await cleanHoldoutApp.healthCheck())) {
           throw new Error(`Pre-run health check failed on clean ${target.app} (holdout)`);
         }
-        runPlaywrightOnce({
+        await runPlaywrightOnce({
           rootDir: opts.rootDir,
           appsDir: opts.appsDir,
           workDir: opts.workDir,
@@ -410,7 +428,7 @@ export async function runMatrix(opts: MatrixOptions): Promise<{ timings: MatrixT
             if (!(await running.healthCheck())) {
               throw new Error(`Pre-run health check failed on mutant ${mutant.id}`);
             }
-            const rep1Rows = runPlaywrightOnce({
+            const rep1Rows = await runPlaywrightOnce({
               rootDir: opts.rootDir,
               appsDir: opts.appsDir,
               workDir: opts.workDir,
@@ -433,7 +451,7 @@ export async function runMatrix(opts: MatrixOptions): Promise<{ timings: MatrixT
               );
               writeTestListFile(failListPath, opts.rootDir, target.specPath, failedInRep1);
               try {
-                runPlaywrightOnce({
+                await runPlaywrightOnce({
                   rootDir: opts.rootDir,
                   appsDir: opts.appsDir,
                   workDir: opts.workDir,
@@ -570,7 +588,7 @@ export async function runWitnesses(opts: {
         if (!(await cleanApp.healthCheck())) {
           throw new Error(`Clean app health check failed before witness for ${mutant.id}`);
         }
-        const rows = runPlaywrightOnce({
+        const rows = await runPlaywrightOnce({
           rootDir: opts.rootDir,
           appsDir: opts.appsDir,
           workDir: witnessWorkDir,
@@ -601,7 +619,7 @@ export async function runWitnesses(opts: {
           if (!(await mutApp.healthCheck())) {
             throw new Error(`Mutated app health check failed before witness for ${mutant.id}`);
           }
-          const rows = runPlaywrightOnce({
+          const rows = await runPlaywrightOnce({
             rootDir: opts.rootDir,
             appsDir: opts.appsDir,
             workDir: witnessWorkDir,

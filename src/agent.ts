@@ -891,7 +891,7 @@ export async function repairSuite(opts: RepairSuiteOptions): Promise<{
           .replace(/from\s+['"][^'"]*_shared\/fixture\.ts['"]/g, `from '${workFixtureImport}'`);
         fs.writeFileSync(runCopyPath, srcCode, 'utf8');
         try {
-          const { diagnostics } = runPlaywrightDiagnostic({
+          const { diagnostics } = await runPlaywrightDiagnostic({
             rootDir: opts.rootDir,
             appsDir,
             workDir,
@@ -1043,7 +1043,7 @@ export async function repairSuite(opts: RepairSuiteOptions): Promise<{
             const tmpSpec = path.join(workDir, `cand-${appName}-${rec.id}-a${attempt}-${crypto.randomBytes(3).toString('hex')}.spec.ts`);
             fs.writeFileSync(tmpSpec, buildSingleSpecCode(workFixtureImport, compiled.body), 'utf8');
             try {
-              const check = runPlaywrightDiagnostic({
+              const check = await runPlaywrightDiagnostic({
                 rootDir: opts.rootDir,
                 appsDir,
                 workDir,
@@ -1104,7 +1104,7 @@ export async function repairSuite(opts: RepairSuiteOptions): Promise<{
             const tmpSpec = path.join(workDir, `cand-${appName}-${rec.id}-a${attempt}-${crypto.randomBytes(3).toString('hex')}.spec.ts`);
             fs.writeFileSync(tmpSpec, buildSingleSpecCode(workFixtureImport, block), 'utf8');
             try {
-              const check = runPlaywrightDiagnostic({
+              const check = await runPlaywrightDiagnostic({
                 rootDir: opts.rootDir,
                 appsDir,
                 workDir,

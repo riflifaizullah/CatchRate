@@ -45,3 +45,10 @@ Effect on the suites: offline replay of `9b-dsl-s1` and `9b-freeform-s1` was byt
 - `9b-freeform-s1-repair`: kept 5/10 (was 6/10), broken 4, holdoutFalseAlarms 0/25, repairStats={attempted:19, accepted:5, assertionsChanged:3, unreliable:14}.
 - Unchanged: `9b-dsl-s1` kept 2/10, `9b-freeform-s1` kept 3/10, `aria-control` 10/10, `aria-control-all` 25/25, `baseline` 10/10.
 The prompts were not tuned to win back the lost repair.
+
+## Linux CI failure after the phase 3 grid (frozen code changed, full rerun)
+The first CI run on GitHub (ubuntu-latest) failed three unit tests that pass on Windows: the matrix and witness tests reported "Post-run health check failed" and the agent test got `ECONNRESET`. Logging on Linux showed the app server was still alive and the health check failed with `UND_ERR_SOCKET other side closed`.
+- **Cause.** `src/matrix.ts` started Playwright with `spawnSync`, which blocks the event loop for the whole run. The app server closes idle keep-alive sockets after 5 s, but the blocked runner could not see that, so its next request went out on a closed socket. Windows hid the race.
+- **Fix.** Playwright now runs through an async spawn (`spawnAsync` in `src/matrix.ts`); behaviour is otherwise unchanged. `test/review3.test.ts` checks that the event loop keeps running during a Playwright run (it ticked 0 times before the fix).
+- **Also.** `npm run typecheck` checked the model-written suites, and some 4b and 2b free-form suites contain type errors. Those are the model's output and Playwright runs them without type checks, so `tsconfig.json` now covers our code (`src`, `tools`, `apps`, `test`, the baseline and the shared fixture) and not `suites/generated`.
+- **Rerun.** This fix touched frozen code after mutant results were seen, so `frozen.json` was rewritten and the full grid was rerun from the committed suites (no generation, no prompt change). The stored run is now `results/phase3-grid-r2`; the first run, `phase3-grid`, is in git history at commit `4d2253a`.
