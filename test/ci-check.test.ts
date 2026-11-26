@@ -97,3 +97,14 @@ test('ci-check fails when baseline or control is not 100% clean-kept', () => {
     `Expected aria-control false-alarm error, got: ${resCtrl.errors.join('; ')}`,
   );
 });
+
+test('ci-check fails when a CI run drops an app that the stored run has', () => {
+  const stored = loadSynthetic();
+  const current = loadSynthetic();
+  const dsl = current.suites.find((s) => s.id === '9b-dsl-s1')!;
+  delete (dsl.perApp as Record<string, unknown>).klinik;
+
+  const res = evaluateCiCheck({ stored, current });
+  assert.equal(res.ok, false);
+  assert.ok(res.errors.some((e) => e.includes('9b-dsl-s1') && e.includes('klinik')), res.errors.join('\n'));
+});

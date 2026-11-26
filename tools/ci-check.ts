@@ -98,6 +98,12 @@ export function evaluateCiCheck(opts: {
       continue;
     }
 
+    for (const app of Object.keys(storedSuite.perApp).sort()) {
+      if (!curSuite.perApp[app]) {
+        errors.push(`Suite "${curSuite.id}" app "${app}" is in stored metrics "${opts.stored.runId}" but missing from CI metrics.`);
+      }
+    }
+
     const apps = Object.keys(curSuite.perApp).sort();
     for (const app of apps) {
       const curApp = curSuite.perApp[app];
