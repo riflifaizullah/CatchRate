@@ -1,0 +1,8 @@
+{
+  "storedRunId": "TBD",
+  "injectRunId": "TBD",
+  "tolerance": {
+    "maxCaughtDrop": 1,
+    "maxKeptDrop": 1
+  }
+}

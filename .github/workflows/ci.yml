@@ -1,0 +1,65 @@
+name: CI (no Ollama, no GPU)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: {}
+
+jobs:
+  verify-no-ollama-no-gpu:
+    name: Verify CatchRate (no Ollama, no GPU)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium headless shell only
+        run: npx playwright install --with-deps chromium-headless-shell
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Run TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Verify witnesses on mutants/
+        run: node src/cli.ts witness --dir mutants --out results/witness.json
+
+      - name: Run matrix (baseline, aria-control, aria-control-all, all committed 9b-dsl-* suites; no Ollama, no GPU)
+        env:
+          CI_RUN_ID: ci-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          SUITES=$(node -e "import fs from 'node:fs'; const dsl = fs.readdirSync('suites/generated').filter((d) => d.startsWith('9b-dsl-') && fs.existsSync('suites/generated/' + d + '/manifest.json')).sort(); console.log(['baseline', 'aria-control', 'aria-control-all', ...dsl].join(','));")
+          echo "Running suites: $SUITES -> results/$CI_RUN_ID"
+          node src/cli.ts matrix --suites "$SUITES" --apps tasklist,helpdesk,klinik --dir mutants --run-id "$CI_RUN_ID"
+
+      - name: Verify frozen hashes
+        run: node tools/ci-check.ts --verify-freeze --mutants-dir mutants
+
+      - name: Check rendered reports match stored metrics
+        run: node tools/report.ts --check
+
+      - name: Check CI floors against stored results
+        env:
+          CI_RUN_ID: ci-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          STORED=$(node -e "import fs from 'node:fs'; console.log(JSON.parse(fs.readFileSync('results/floors.json', 'utf8')).storedRunId);")
+          node tools/ci-check.ts --stored "$STORED" --new "results/$CI_RUN_ID"
+
+      - name: Upload CI results artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-results-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/ci-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
