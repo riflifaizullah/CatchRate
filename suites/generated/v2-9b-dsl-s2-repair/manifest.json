@@ -1,0 +1,60 @@
+{
+  "id": "v2-9b-dsl-s2-repair",
+  "arm": "dsl",
+  "agentVersion": 2,
+  "author": "qwen3.5:9b",
+  "model": "qwen3.5:9b",
+  "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "ollamaVersion": "0.40.18",
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "repair": true,
+  "seed": 2,
+  "perApp": {
+    "tasklist": {
+      "requested": 10,
+      "generated": 10,
+      "rejected": {},
+      "ungroundedTargets": 0,
+      "planFailures": 0,
+      "casesWithTransition": 8
+    },
+    "helpdesk": {
+      "requested": 10,
+      "generated": 10,
+      "rejected": {},
+      "ungroundedTargets": 0,
+      "planFailures": 0,
+      "casesWithTransition": 6
+    },
+    "klinik": {
+      "requested": 10,
+      "generated": 9,
+      "rejected": {
+        "no_assertion_after_last_action": 1
+      },
+      "ungroundedTargets": 0,
+      "planFailures": 0,
+      "casesWithTransition": 5
+    },
+    "kedai": {
+      "requested": 10,
+      "generated": 10,
+      "rejected": {},
+      "ungroundedTargets": 0,
+      "planFailures": 0,
+      "casesWithTransition": 8
+    }
+  },
+  "repairStats": {
+    "attempted": 28,
+    "accepted": 18,
+    "assertionsChanged": 17,
+    "unreliable": 10
+  },
+  "llm": {
+    "calls": 103,
+    "promptTokens": 404696,
+    "outputTokens": 13781,
+    "wallMs": 718616
+  }
+}

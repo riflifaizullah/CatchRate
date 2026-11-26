@@ -1,0 +1,520 @@
+{
+  "kedai": [
+    {
+      "index": 0,
+      "id": "T01",
+      "title": "Verify product catalog listing",
+      "requirement": "R1",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Navigate to shop and verify all 8 products, cart count, and navigation links are displayed correctly.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectVisible\",\"role\":\"heading\",\"text\":\"Shop\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"text\":\"Shop\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"text\":\"Cart\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"text\":\"Orders\"},{\"op\":\"expectVisible\",\"role\":\"status\",\"text\":\"Cart items: 0\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"P01\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"P02\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"P03\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"P04\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"P05\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"P06\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"P07\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"P08\"}]}",
+      "steps": [
+        {
+          "op": "expectVisible",
+          "role": "heading",
+          "text": "Shop"
+        },
+        {
+          "op": "expectVisible",
+          "role": "link",
+          "text": "Shop"
+        },
+        {
+          "op": "expectVisible",
+          "role": "link",
+          "text": "Cart"
+        },
+        {
+          "op": "expectVisible",
+          "role": "link",
+          "text": "Orders"
+        },
+        {
+          "op": "expectVisible",
+          "role": "status",
+          "text": "Cart items: 0"
+        },
+        {
+          "op": "expectVisible",
+          "role": "row",
+          "text": "P01"
+        },
+        {
+          "op": "expectVisible",
+          "role": "row",
+          "text": "P02"
+        },
+        {
+          "op": "expectVisible",
+          "role": "row",
+          "text": "P03"
+        },
+        {
+          "op": "expectVisible",
+          "role": "row",
+          "text": "P04"
+        },
+        {
+          "op": "expectVisible",
+          "role": "row",
+          "text": "P05"
+        },
+        {
+          "op": "expectVisible",
+          "role": "row",
+          "text": "P06"
+        },
+        {
+          "op": "expectVisible",
+          "role": "row",
+          "text": "P07"
+        },
+        {
+          "op": "expectVisible",
+          "role": "row",
+          "text": "P08"
+        }
+      ],
+      "assertionCount": 13,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"heading\",\"text\":\"Shop\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"text\":\"Shop\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"text\":\"Cart\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"text\":\"Orders\"},{\"op\":\"expectVisible\",\"role\":\"status\",\"text\":\"Cart items: 0\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"P01\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"P02\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"P03\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"P04\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"P05\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"P06\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"P07\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"P08\"}]"
+    },
+    {
+      "index": 1,
+      "id": "T02",
+      "title": "Verify search and category filter logic",
+      "requirement": "R2",
+      "setup": "none",
+      "states": [
+        "S06",
+        "S09"
+      ],
+      "goal": "Select Drinks category, apply filters, and verify only Drinks products are displayed.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"goto\",\n      \"path\": \"/\"\n    },\n    {\n      \"op\": \"select\",\n      \"role\": \"combobox\",\n      \"name\": \"Category\",\n      \"value\": \"Drinks\"\n    },\n    {\n      \"op\": \"click\",\n      \"role\": \"button\",\n      \"name\": \"Apply filters\"\n    },\n    {\n      \"op\": \"expectCount\",\n      \"role\": \"row\",\n      \"count\": 3\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Category",
+          "value": "Drinks"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Apply filters"
+        },
+        {
+          "op": "expectCount",
+          "role": "row",
+          "count": 3
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectCount\",\"role\":\"row\",\"count\":3}]"
+    },
+    {
+      "index": 2,
+      "id": "T03",
+      "title": "Add item to cart and verify redirection",
+      "requirement": "R3",
+      "setup": "none",
+      "states": [
+        "S01",
+        "S04"
+      ],
+      "goal": "Click Add to cart on a product and verify redirection to /cart with success message and updated count.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"click\",\n      \"role\": \"button\",\n      \"name\": \"Add to cart\",\n      \"within\": {\n        \"role\": \"row\",\n        \"text\": \"Kopi O Tin\"\n      }\n    },\n    {\n      \"op\": \"expectUrl\",\n      \"path\": \"/cart\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"role\": \"status\",\n      \"text\": \"Added Kopi O Tin to cart\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"role\": \"textbox\",\n      \"name\": \"Quantity for Kopi O Tin\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Add to cart",
+          "within": {
+            "role": "row",
+            "text": "Kopi O Tin"
+          }
+        },
+        {
+          "op": "expectUrl",
+          "path": "/cart"
+        },
+        {
+          "op": "expectVisible",
+          "role": "status",
+          "text": "Added Kopi O Tin to cart"
+        },
+        {
+          "op": "expectVisible",
+          "role": "textbox",
+          "name": "Quantity for Kopi O Tin"
+        }
+      ],
+      "assertionCount": 3,
+      "assertionSignature": "[{\"op\":\"expectUrl\",\"path\":\"/cart\"},{\"op\":\"expectVisible\",\"role\":\"status\",\"text\":\"Added Kopi O Tin to cart\"},{\"op\":\"expectVisible\",\"role\":\"textbox\",\"name\":\"Quantity for Kopi O Tin\"}]"
+    },
+    {
+      "index": 3,
+      "id": "T04",
+      "title": "Update cart quantity with valid input",
+      "requirement": "R4",
+      "setup": "withCart",
+      "states": [
+        "S04",
+        "S14"
+      ],
+      "goal": "Update quantity for an item to a valid integer and verify line total and summary update.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"click\",\"role\":\"spinbutton\",\"name\":\"Quantity for Kopi O Tin\",\"within\":{\"role\":\"cell\",\"text\":\"Quantity for Kopi O Tin\"}},{\"op\":\"fill\",\"role\":\"spinbutton\",\"name\":\"Quantity for Kopi O Tin\",\"value\":\"5\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Update\"},{\"op\":\"expectText\",\"text\":\"Cart updated\"},{\"op\":\"expectValue\",\"role\":\"spinbutton\",\"name\":\"Quantity for Kopi O Tin\",\"value\":\"5\"},{\"op\":\"expectText\",\"text\":\"RM 62.50\"}]}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "spinbutton",
+          "name": "Quantity for Kopi O Tin",
+          "within": {
+            "role": "cell",
+            "text": "Quantity for Kopi O Tin"
+          }
+        },
+        {
+          "op": "fill",
+          "role": "spinbutton",
+          "name": "Quantity for Kopi O Tin",
+          "value": "5"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Update"
+        },
+        {
+          "op": "expectText",
+          "text": "Cart updated"
+        },
+        {
+          "op": "expectValue",
+          "role": "spinbutton",
+          "name": "Quantity for Kopi O Tin",
+          "value": "5"
+        },
+        {
+          "op": "expectText",
+          "text": "RM 62.50"
+        }
+      ],
+      "assertionCount": 3,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Cart updated\"},{\"op\":\"expectValue\",\"role\":\"spinbutton\",\"name\":\"Quantity for Kopi O Tin\",\"value\":\"5\"},{\"op\":\"expectText\",\"text\":\"RM 62.50\"}]"
+    },
+    {
+      "index": 4,
+      "id": "T05",
+      "title": "Remove item and verify confirmation modal",
+      "requirement": "R5",
+      "setup": "withCart",
+      "states": [
+        "S04",
+        "S15"
+      ],
+      "goal": "Click Remove on an item and verify the confirmation modal appears with Cancel and Confirm buttons.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"click\",\"role\":\"button\",\"name\":\"Remove\",\"within\":{\"role\":\"row\",\"text\":\"Kopi O Tin\"}},{\"op\":\"expectVisible\",\"role\":\"dialog\",\"name\":\"Cancel\"},{\"op\":\"expectVisible\",\"role\":\"dialog\",\"name\":\"Confirm\"}]}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Remove",
+          "within": {
+            "role": "row",
+            "text": "Kopi O Tin"
+          }
+        },
+        {
+          "op": "expectVisible",
+          "role": "dialog",
+          "name": "Cancel"
+        },
+        {
+          "op": "expectVisible",
+          "role": "dialog",
+          "name": "Confirm"
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"dialog\",\"name\":\"Cancel\"},{\"op\":\"expectVisible\",\"role\":\"dialog\",\"name\":\"Confirm\"}]"
+    },
+    {
+      "index": 5,
+      "id": "T06",
+      "title": "Apply valid coupon SAVE10",
+      "requirement": "R6",
+      "setup": "withCart",
+      "states": [
+        "S04",
+        "S16"
+      ],
+      "goal": "Apply coupon SAVE10 and verify 10% discount applied and status message displayed.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"fill\",\n      \"role\": \"textbox\",\n      \"name\": \"Coupon code\",\n      \"value\": \"SAVE10\"\n    },\n    {\n      \"op\": \"click\",\n      \"role\": \"button\",\n      \"name\": \"Apply coupon\"\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Coupon SAVE10 applied\",\n      \"role\": \"status\"\n    },\n    {\n      \"op\": \"expectValue\",\n      \"role\": \"textbox\",\n      \"name\": \"Coupon code\",\n      \"value\": \"SAVE10\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Coupon code",
+          "value": "SAVE10"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Apply coupon"
+        },
+        {
+          "op": "expectText",
+          "text": "Coupon SAVE10 applied",
+          "role": "status"
+        },
+        {
+          "op": "expectValue",
+          "role": "textbox",
+          "name": "Coupon code",
+          "value": "SAVE10"
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Coupon SAVE10 applied\",\"role\":\"status\"},{\"op\":\"expectValue\",\"role\":\"textbox\",\"name\":\"Coupon code\",\"value\":\"SAVE10\"}]"
+    },
+    {
+      "index": 6,
+      "id": "T07",
+      "title": "Update shipping to express method",
+      "requirement": "R7",
+      "setup": "withCart",
+      "states": [
+        "S04",
+        "S19"
+      ],
+      "goal": "Select Express shipping method and verify shipping cost updates to RM 18.00.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"click\",\n      \"role\": \"combobox\",\n      \"name\": \"Shipping method\",\n      \"within\": {\n        \"role\": \"region\",\n        \"text\": \"Shipping\"\n      }\n    },\n    {\n      \"op\": \"select\",\n      \"role\": \"combobox\",\n      \"name\": \"Shipping method\",\n      \"value\": \"Express (RM 18.00)\",\n      \"within\": {\n        \"role\": \"region\",\n        \"text\": \"Shipping\"\n      }\n    },\n    {\n      \"op\": \"click\",\n      \"role\": \"button\",\n      \"name\": \"Update shipping\",\n      \"within\": {\n        \"role\": \"region\",\n        \"text\": \"Shipping\"\n      }\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"role\": \"status\",\n      \"text\": \"Shipping updated\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"role\": \"cell\",\n      \"name\": \"Shipping\",\n      \"text\": \"RM 18.00\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "combobox",
+          "name": "Shipping method",
+          "within": {
+            "role": "region",
+            "text": "Shipping"
+          }
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Shipping method",
+          "value": "Express (RM 18.00)",
+          "within": {
+            "role": "region",
+            "text": "Shipping"
+          }
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Update shipping",
+          "within": {
+            "role": "region",
+            "text": "Shipping"
+          }
+        },
+        {
+          "op": "expectVisible",
+          "role": "status",
+          "text": "Shipping updated"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "Shipping",
+          "text": "RM 18.00"
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"status\",\"text\":\"Shipping updated\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"Shipping\",\"text\":\"RM 18.00\"}]"
+    },
+    {
+      "index": 7,
+      "id": "T08",
+      "title": "Validate checkout form name length",
+      "requirement": "R9",
+      "setup": "withCart",
+      "states": [
+        "S18"
+      ],
+      "goal": "Submit checkout with a name shorter than 2 characters and verify specific validation error.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Full name\",\"value\":\"A\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Delivery address\",\"value\":\"123 Main St\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Place order\"},{\"op\":\"expectVisible\",\"role\":\"alert\",\"text\":\"Full name must be at least 2 characters\"}]}",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Full name",
+          "value": "A"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Delivery address",
+          "value": "123 Main St"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Place order"
+        },
+        {
+          "op": "expectVisible",
+          "role": "alert",
+          "text": "Full name must be at least 2 characters"
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"alert\",\"text\":\"Full name must be at least 2 characters\"}]"
+    },
+    {
+      "index": 8,
+      "id": "T09",
+      "title": "Place order and verify confirmation page",
+      "requirement": "R10",
+      "setup": "withCart",
+      "states": [
+        "S24"
+      ],
+      "goal": "Submit valid checkout details and verify order created, cart emptied, and confirmation page displayed.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Full name\",\"value\":\"John Doe\"},\n    {\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Delivery address\",\"value\":\"14 Jalan Ampang\"},\n    {\"op\":\"click\",\"role\":\"button\",\"name\":\"Place order\"},\n    {\"op\":\"expectUrl\",\"path\":\"/orders/ORD-1002\"},\n    {\"op\":\"expectVisible\",\"role\":\"status\",\"text\":\"Order placed: ORD-1002\"},\n    {\"op\":\"expectText\",\"text\":\"Order ORD-1002\"},\n    {\"op\":\"expectText\",\"text\":\"2026-11-25\"},\n    {\"op\":\"expectText\",\"text\":\"Sample entry text\"},\n    {\"op\":\"expectText\",\"text\":\"14 Jalan Ampang\"},\n    {\"op\":\"expectText\",\"text\":\"Standard\"},\n    {\"op\":\"expectText\",\"text\":\"None\"},\n    {\"op\":\"expectText\",\"text\":\"RM 12.50\"},\n    {\"op\":\"expectText\",\"text\":\"RM 0.00\"},\n    {\"op\":\"expectText\",\"text\":\"RM 8.00\"}\n  ]\n}",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Full name",
+          "value": "John Doe"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Delivery address",
+          "value": "14 Jalan Ampang"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Place order"
+        },
+        {
+          "op": "expectUrl",
+          "path": "/orders/ORD-1002"
+        },
+        {
+          "op": "expectVisible",
+          "role": "status",
+          "text": "Order placed: ORD-1002"
+        },
+        {
+          "op": "expectText",
+          "text": "Order ORD-1002"
+        },
+        {
+          "op": "expectText",
+          "text": "2026-11-25"
+        },
+        {
+          "op": "expectText",
+          "text": "Sample entry text"
+        },
+        {
+          "op": "expectText",
+          "text": "14 Jalan Ampang"
+        },
+        {
+          "op": "expectText",
+          "text": "Standard"
+        },
+        {
+          "op": "expectText",
+          "text": "None"
+        },
+        {
+          "op": "expectText",
+          "text": "RM 12.50"
+        },
+        {
+          "op": "expectText",
+          "text": "RM 0.00"
+        },
+        {
+          "op": "expectText",
+          "text": "RM 8.00"
+        }
+      ],
+      "assertionCount": 11,
+      "assertionSignature": "[{\"op\":\"expectUrl\",\"path\":\"/orders/ORD-1002\"},{\"op\":\"expectVisible\",\"role\":\"status\",\"text\":\"Order placed: ORD-1002\"},{\"op\":\"expectText\",\"text\":\"Order ORD-1002\"},{\"op\":\"expectText\",\"text\":\"2026-11-25\"},{\"op\":\"expectText\",\"text\":\"Sample entry text\"},{\"op\":\"expectText\",\"text\":\"14 Jalan Ampang\"},{\"op\":\"expectText\",\"text\":\"Standard\"},{\"op\":\"expectText\",\"text\":\"None\"},{\"op\":\"expectText\",\"text\":\"RM 12.50\"},{\"op\":\"expectText\",\"text\":\"RM 0.00\"},{\"op\":\"expectText\",\"text\":\"RM 8.00\"}]"
+    },
+    {
+      "index": 9,
+      "id": "T10",
+      "title": "Navigate to non-existent order page",
+      "requirement": "R11",
+      "setup": "none",
+      "states": [
+        "S03",
+        "S13"
+      ],
+      "goal": "Navigate to an unknown order ID and verify 404 page with Back to shop link is displayed.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"goto\",\n      \"path\": \"/orders/ORD-9999\"\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Order not found\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"role\": \"link\",\n      \"name\": \"Back to shop\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/orders/ORD-9999"
+        },
+        {
+          "op": "expectText",
+          "text": "Order not found"
+        },
+        {
+          "op": "expectVisible",
+          "role": "link",
+          "name": "Back to shop"
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Order not found\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"name\":\"Back to shop\"}]"
+    }
+  ]
+}

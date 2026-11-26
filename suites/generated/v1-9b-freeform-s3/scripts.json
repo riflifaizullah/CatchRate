@@ -1,0 +1,191 @@
+{
+  "kedai": [
+    {
+      "index": 0,
+      "id": "T01",
+      "title": "Verify product catalog display",
+      "requirement": "R1",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Confirm all 8 products appear with correct details and navigation links on the home page.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait page.goto('/');\nawait expect(page.getByRole('heading', { name: 'Shop' })).toBeVisible();\nawait expect(page.getByRole('link', { name: 'Shop' })).toHaveAttribute('href', '/');\nawait expect(page.getByRole('link', { name: 'Cart' })).toHaveAttribute('href', '/cart');\nawait expect(page.getByRole('link', { name: 'Orders' })).toHaveAttribute('href', '/orders');\nawait expect(page.getByText('Cart items: 0')).toBeVisible();\nawait expect(page.getByRole('row', { name: 'P01 Kopi O Tin Drinks RM 12.50' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'P02 Teh Tarik Pack Drinks RM 14.25' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'P03 Matcha Whisk Set Drinks RM 45.00' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'P04 Pandan Kaya Jar Pantry RM 9.75' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'P05 Artisan Honey Pantry RM 35.75' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'P06 Sambal Chili Paste Pantry RM 11.50' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'P07 Ceramic Mug Home RM 24.00' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'P08 Bamboo Cutting Board Home RM 55.00' })).toBeVisible();\n```",
+      "body": "await page.goto('/');\nawait expect(page.getByRole('heading', { name: 'Shop' })).toBeVisible();\nawait expect(page.getByRole('link', { name: 'Shop' })).toHaveAttribute('href', '/');\nawait expect(page.getByRole('link', { name: 'Cart' })).toHaveAttribute('href', '/cart');\nawait expect(page.getByRole('link', { name: 'Orders' })).toHaveAttribute('href', '/orders');\nawait expect(page.getByText('Cart items: 0')).toBeVisible();\nawait expect(page.getByRole('row', { name: 'P01 Kopi O Tin Drinks RM 12.50' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'P02 Teh Tarik Pack Drinks RM 14.25' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'P03 Matcha Whisk Set Drinks RM 45.00' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'P04 Pandan Kaya Jar Pantry RM 9.75' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'P05 Artisan Honey Pantry RM 35.75' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'P06 Sambal Chili Paste Pantry RM 11.50' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'P07 Ceramic Mug Home RM 24.00' })).toBeVisible();\nawait expect(page.getByRole('row', { name: 'P08 Bamboo Cutting Board Home RM 55.00' })).toBeVisible();",
+      "assertionCount": 13,
+      "assertionSignature": "[\"await expect(page.getByRole('heading', { name: 'Shop' })).toBeVisible();\",\"await expect(page.getByRole('link', { name: 'Shop' })).toHaveAttribute('href', '/');\",\"await expect(page.getByRole('link', { name: 'Cart' })).toHaveAttribute('href', '/cart');\",\"await expect(page.getByRole('link', { name: 'Orders' })).toHaveAttribute('href', '/orders');\",\"await expect(page.getByText('Cart items: 0')).toBeVisible();\",\"await expect(page.getByRole('row', { name: 'P01 Kopi O Tin Drinks RM 12.50' })).toBeVisible();\",\"await expect(page.getByRole('row', { name: 'P02 Teh Tarik Pack Drinks RM 14.25' })).toBeVisible();\",\"await expect(page.getByRole('row', { name: 'P03 Matcha Whisk Set Drinks RM 45.00' })).toBeVisible();\",\"await expect(page.getByRole('row', { name: 'P04 Pandan Kaya Jar Pantry RM 9.75' })).toBeVisible();\",\"await expect(page.getByRole('row', { name: 'P05 Artisan Honey Pantry RM 35.75' })).toBeVisible();\",\"await expect(page.getByRole('row', { name: 'P06 Sambal Chili Paste Pantry RM 11.50' })).toBeVisible();\",\"await expect(page.getByRole('row', { name: 'P07 Ceramic Mug Home RM 24.00' })).toBeVisible();\",\"await expect(page.getByRole('row', { name: 'P08 Bamboo Cutting Board Home RM 55.00' })).toBeVisible();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 1,
+      "id": "T02",
+      "title": "Apply category filter for drinks",
+      "requirement": "R2",
+      "setup": "none",
+      "states": [
+        "S06"
+      ],
+      "goal": "Filter products to only show items in the Drinks category after selecting and applying filters.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait page.goto('/');\nawait page.getByRole('combobox', { name: 'Category' }).selectOption('Drinks');\nawait page.getByRole('button', { name: 'Apply filters' }).click();\nawait expect(page.getByRole('status')).toContainText('Drinks');\nawait expect(page.getByRole('row').filter({ hasText: 'Drinks' })).toHaveCount(3);\nawait expect(page.getByRole('row').filter({ hasText: 'Pantry' })).toHaveCount(0);\nawait expect(page.getByRole('row').filter({ hasText: 'Home' })).toHaveCount(0);\n```",
+      "body": "await page.goto('/');\nawait page.getByRole('combobox', { name: 'Category' }).selectOption('Drinks');\nawait page.getByRole('button', { name: 'Apply filters' }).click();\nawait expect(page.getByRole('status')).toContainText('Drinks');\nawait expect(page.getByRole('row').filter({ hasText: 'Drinks' })).toHaveCount(3);\nawait expect(page.getByRole('row').filter({ hasText: 'Pantry' })).toHaveCount(0);\nawait expect(page.getByRole('row').filter({ hasText: 'Home' })).toHaveCount(0);",
+      "assertionCount": 4,
+      "assertionSignature": "[\"await expect(page.getByRole('status')).toContainText('Drinks');\",\"await expect(page.getByRole('row').filter({ hasText: 'Drinks' })).toHaveCount(3);\",\"await expect(page.getByRole('row').filter({ hasText: 'Pantry' })).toHaveCount(0);\",\"await expect(page.getByRole('row').filter({ hasText: 'Home' })).toHaveCount(0);\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 2,
+      "id": "T03",
+      "title": "Add item to cart and verify redirect",
+      "requirement": "R3",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Add a product to the cart and verify redirection to the cart page with a success status.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait page.goto('/');\nawait page.getByRole('button', { name: 'Add to cart' }).click();\nawait expect(page).toHaveURL('/cart');\nawait expect(page.getByRole('status')).toContainText('Added');\n```",
+      "body": "await page.goto('/');\nawait page.getByRole('button', { name: 'Add to cart' }).click();\nawait expect(page).toHaveURL('/cart');\nawait expect(page.getByRole('status')).toContainText('Added');",
+      "assertionCount": 2,
+      "assertionSignature": "[\"await expect(page).toHaveURL('/cart');\",\"await expect(page.getByRole('status')).toContainText('Added');\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 3,
+      "id": "T04",
+      "title": "Update cart quantity and recalculate totals",
+      "requirement": "R4",
+      "setup": "withCart",
+      "states": [
+        "S04"
+      ],
+      "goal": "Update the quantity of an item and verify the line total and cart item count update correctly.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait page.getByRole('spinbutton', { name: 'Quantity for Kopi O Tin' }).fill('2');\nawait page.getByRole('button', { name: 'Update' }).click();\nawait expect(page.getByRole('status')).toContainText('Cart updated');\nawait expect(page.getByRole('cell', { name: 'Kopi O Tin' })).toContainText('RM 25.00');\nawait expect(page.getByText('Cart items:')).toHaveText('Cart items: 2');\nawait expect(page.getByRole('term', { name: 'Subtotal' })).toHaveText('RM 25.00');\nawait expect(page.getByRole('term', { name: 'Total' })).toHaveText('RM 33.00');\n```",
+      "body": "await page.getByRole('spinbutton', { name: 'Quantity for Kopi O Tin' }).fill('2');\nawait page.getByRole('button', { name: 'Update' }).click();\nawait expect(page.getByRole('status')).toContainText('Cart updated');\nawait expect(page.getByRole('cell', { name: 'Kopi O Tin' })).toContainText('RM 25.00');\nawait expect(page.getByText('Cart items:')).toHaveText('Cart items: 2');\nawait expect(page.getByRole('term', { name: 'Subtotal' })).toHaveText('RM 25.00');\nawait expect(page.getByRole('term', { name: 'Total' })).toHaveText('RM 33.00');",
+      "assertionCount": 5,
+      "assertionSignature": "[\"await expect(page.getByRole('status')).toContainText('Cart updated');\",\"await expect(page.getByRole('cell', { name: 'Kopi O Tin' })).toContainText('RM 25.00');\",\"await expect(page.getByText('Cart items:')).toHaveText('Cart items: 2');\",\"await expect(page.getByRole('term', { name: 'Subtotal' })).toHaveText('RM 25.00');\",\"await expect(page.getByRole('term', { name: 'Total' })).toHaveText('RM 33.00');\"]",
+      "startsWithGoto": false
+    },
+    {
+      "index": 4,
+      "id": "T05",
+      "title": "Remove item with confirmation dialog",
+      "requirement": "R5",
+      "setup": "withCart",
+      "states": [
+        "S15"
+      ],
+      "goal": "Click remove on an item, confirm in the modal, and verify the item is removed from the cart.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait page.getByRole('row', { name: 'Kopi O Tin' }).getByRole('button', { name: 'Remove' }).click();\nawait expect(page.getByRole('dialog')).toBeVisible();\nawait expect(page.getByText('Remove Kopi O Tin from your cart?')).toBeVisible();\nawait page.getByRole('button', { name: 'Confirm' }).click();\nawait expect(page.getByText('Removed Kopi O Tin from cart')).toBeVisible();\nawait expect(page.getByText('Cart items: 0')).toBeVisible();\nawait expect(page.getByRole('status')).toHaveText('Your cart is empty');\nawait expect(page.getByRole('region', { name: 'Coupon' })).toBeHidden();\nawait expect(page.getByRole('region', { name: 'Shipping' })).toBeHidden();\nawait expect(page.getByRole('region', { name: 'Order summary' })).toBeHidden();\nawait expect(page.getByRole('region', { name: 'Checkout' })).toBeHidden();\nawait expect(page.getByRole('combobox')).toHaveValue('Standard (RM 8.00)');\nawait expect(page.getByRole('textbox', { name: 'Coupon code' })).toBeDisabled();\nawait expect(page.getByRole('textbox', { name: 'Full name' })).toBeDisabled();\nawait expect(page.getByRole('textbox', { name: 'Delivery address' })).toBeDisabled();\nawait expect(page.getByRole('combobox')).toHaveValue('Standard (RM 8.00)');\n```",
+      "body": "await page.getByRole('row', { name: 'Kopi O Tin' }).getByRole('button', { name: 'Remove' }).click();\nawait expect(page.getByRole('dialog')).toBeVisible();\nawait expect(page.getByText('Remove Kopi O Tin from your cart?')).toBeVisible();\nawait page.getByRole('button', { name: 'Confirm' }).click();\nawait expect(page.getByText('Removed Kopi O Tin from cart')).toBeVisible();\nawait expect(page.getByText('Cart items: 0')).toBeVisible();\nawait expect(page.getByRole('status')).toHaveText('Your cart is empty');\nawait expect(page.getByRole('region', { name: 'Coupon' })).toBeHidden();\nawait expect(page.getByRole('region', { name: 'Shipping' })).toBeHidden();\nawait expect(page.getByRole('region', { name: 'Order summary' })).toBeHidden();\nawait expect(page.getByRole('region', { name: 'Checkout' })).toBeHidden();\nawait expect(page.getByRole('combobox')).toHaveValue('Standard (RM 8.00)');\nawait expect(page.getByRole('textbox', { name: 'Coupon code' })).toBeDisabled();\nawait expect(page.getByRole('textbox', { name: 'Full name' })).toBeDisabled();\nawait expect(page.getByRole('textbox', { name: 'Delivery address' })).toBeDisabled();\nawait expect(page.getByRole('combobox')).toHaveValue('Standard (RM 8.00)');",
+      "assertionCount": 14,
+      "assertionSignature": "[\"await expect(page.getByRole('dialog')).toBeVisible();\",\"await expect(page.getByText('Remove Kopi O Tin from your cart?')).toBeVisible();\",\"await expect(page.getByText('Removed Kopi O Tin from cart')).toBeVisible();\",\"await expect(page.getByText('Cart items: 0')).toBeVisible();\",\"await expect(page.getByRole('status')).toHaveText('Your cart is empty');\",\"await expect(page.getByRole('region', { name: 'Coupon' })).toBeHidden();\",\"await expect(page.getByRole('region', { name: 'Shipping' })).toBeHidden();\",\"await expect(page.getByRole('region', { name: 'Order summary' })).toBeHidden();\",\"await expect(page.getByRole('region', { name: 'Checkout' })).toBeHidden();\",\"await expect(page.getByRole('combobox')).toHaveValue('Standard (RM 8.00)');\",\"await expect(page.getByRole('textbox', { name: 'Coupon code' })).toBeDisabled();\",\"await expect(page.getByRole('textbox', { name: 'Full name' })).toBeDisabled();\",\"await expect(page.getByRole('textbox', { name: 'Delivery address' })).toBeDisabled();\",\"await expect(page.getByRole('combobox')).toHaveValue('Standard (RM 8.00)');\"]",
+      "startsWithGoto": false
+    },
+    {
+      "index": 5,
+      "id": "T06",
+      "title": "Apply valid coupon SAVE10",
+      "requirement": "R6",
+      "setup": "withCart",
+      "states": [
+        "S16"
+      ],
+      "goal": "Enter the coupon code SAVE10 and verify it is applied with the correct status message.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait page.getByLabel('Coupon code').fill('SAVE10');\nawait page.getByRole('button', { name: 'Apply coupon' }).click();\nawait expect(page.getByRole('status')).toContainText('Coupon SAVE10 applied');\n```",
+      "body": "await page.getByLabel('Coupon code').fill('SAVE10');\nawait page.getByRole('button', { name: 'Apply coupon' }).click();\nawait expect(page.getByRole('status')).toContainText('Coupon SAVE10 applied');",
+      "assertionCount": 1,
+      "assertionSignature": "[\"await expect(page.getByRole('status')).toContainText('Coupon SAVE10 applied');\"]",
+      "startsWithGoto": false
+    },
+    {
+      "index": 6,
+      "id": "T07",
+      "title": "Select Express shipping method",
+      "requirement": "R7",
+      "setup": "withCart",
+      "states": [
+        "S19"
+      ],
+      "goal": "Select Express shipping and verify the cost updates to RM 18.00 and status reflects the change.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait page.getByRole('combobox', { name: 'Shipping method' }).selectOption('Express (RM 18.00)');\nawait page.getByRole('button', { name: 'Update shipping' }).click();\nawait expect(page.getByRole('status')).toContainText('Shipping updated');\nawait expect(page.getByRole('status')).toHaveText('Shipping updated');\nawait expect(page.getByRole('term', { name: 'Shipping' })).toHaveAttribute('aria-describedby', 'shipping-cost');\nawait expect(page.getByRole('definition', { name: 'Shipping' })).toHaveText('RM 18.00');\n```",
+      "body": "await page.getByRole('combobox', { name: 'Shipping method' }).selectOption('Express (RM 18.00)');\nawait page.getByRole('button', { name: 'Update shipping' }).click();\nawait expect(page.getByRole('status')).toContainText('Shipping updated');\nawait expect(page.getByRole('status')).toHaveText('Shipping updated');\nawait expect(page.getByRole('term', { name: 'Shipping' })).toHaveAttribute('aria-describedby', 'shipping-cost');\nawait expect(page.getByRole('definition', { name: 'Shipping' })).toHaveText('RM 18.00');",
+      "assertionCount": 4,
+      "assertionSignature": "[\"await expect(page.getByRole('status')).toContainText('Shipping updated');\",\"await expect(page.getByRole('status')).toHaveText('Shipping updated');\",\"await expect(page.getByRole('term', { name: 'Shipping' })).toHaveAttribute('aria-describedby', 'shipping-cost');\",\"await expect(page.getByRole('definition', { name: 'Shipping' })).toHaveText('RM 18.00');\"]",
+      "startsWithGoto": false
+    },
+    {
+      "index": 7,
+      "id": "T08",
+      "title": "Validate checkout form empty name",
+      "requirement": "R9",
+      "setup": "withCart",
+      "states": [
+        "S18"
+      ],
+      "goal": "Submit checkout with an empty name field and verify the specific error message appears.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait page.getByLabel('Full name').fill('');\nawait page.getByRole('button', { name: 'Place order' }).click();\nawait expect(page.getByRole('alert')).toContainText('Full name is required');\n```",
+      "body": "await page.getByLabel('Full name').fill('');\nawait page.getByRole('button', { name: 'Place order' }).click();\nawait expect(page.getByRole('alert')).toContainText('Full name is required');",
+      "assertionCount": 1,
+      "assertionSignature": "[\"await expect(page.getByRole('alert')).toContainText('Full name is required');\"]",
+      "startsWithGoto": false
+    },
+    {
+      "index": 8,
+      "id": "T09",
+      "title": "Place order and verify order history",
+      "requirement": "R10",
+      "setup": "withCart",
+      "states": [
+        "S24"
+      ],
+      "goal": "Place a valid order and verify redirection to the order confirmation page with correct order number.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait page.getByRole('button', { name: 'Place order' }).click();\nawait expect(page).toHaveURL(/\\/orders\\/ORD-1002/);\nawait expect(page.getByRole('heading', { name: 'Order ORD-1002' })).toBeVisible();\nawait expect(page.getByRole('status')).toContainText('Order placed: ORD-1002');\nawait expect(page.getByText('Order number')).toHaveAttribute('aria-label', 'Order number');\nawait expect(page.getByText('ORD-1002')).toBeVisible();\nawait expect(page.getByText('Kopi O Tin')).toBeVisible();\nawait expect(page.getByText('RM 12.50')).toBeVisible();\n```",
+      "body": "await page.getByRole('button', { name: 'Place order' }).click();\nawait expect(page).toHaveURL(/\\/orders\\/ORD-1002/);\nawait expect(page.getByRole('heading', { name: 'Order ORD-1002' })).toBeVisible();\nawait expect(page.getByRole('status')).toContainText('Order placed: ORD-1002');\nawait expect(page.getByText('Order number')).toHaveAttribute('aria-label', 'Order number');\nawait expect(page.getByText('ORD-1002')).toBeVisible();\nawait expect(page.getByText('Kopi O Tin')).toBeVisible();\nawait expect(page.getByText('RM 12.50')).toBeVisible();",
+      "assertionCount": 7,
+      "assertionSignature": "[\"await expect(page).toHaveURL(/\\\\/orders\\\\/ORD-1002/);\",\"await expect(page.getByRole('heading', { name: 'Order ORD-1002' })).toBeVisible();\",\"await expect(page.getByRole('status')).toContainText('Order placed: ORD-1002');\",\"await expect(page.getByText('Order number')).toHaveAttribute('aria-label', 'Order number');\",\"await expect(page.getByText('ORD-1002')).toBeVisible();\",\"await expect(page.getByText('Kopi O Tin')).toBeVisible();\",\"await expect(page.getByText('RM 12.50')).toBeVisible();\"]",
+      "startsWithGoto": false
+    },
+    {
+      "index": 9,
+      "id": "T10",
+      "title": "View order history page",
+      "requirement": "R11",
+      "setup": "none",
+      "states": [
+        "S03"
+      ],
+      "goal": "Navigate to the orders page and verify the seeded order ORD-1001 is listed first.",
+      "compiled": false,
+      "rejectReason": "gate_disallowed_member",
+      "rejectMessage": "Disallowed assertion matcher \"toBeFirst\"",
+      "rawOutput": "```ts\nawait page.goto('/orders');\nawait expect(page.getByRole('heading', { name: 'Order history' })).toBeVisible();\nawait expect(page.getByRole('link', { name: 'ORD-1001' })).toBeVisible();\nawait expect(page.getByText('ORD-1001')).toBeFirst();\nawait expect(page.getByText('Nadia Rahman')).toBeVisible();\nawait expect(page.getByText('RM 57.00')).toBeVisible();\n```",
+      "body": null
+    }
+  ]
+}

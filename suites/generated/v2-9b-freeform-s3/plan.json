@@ -1,0 +1,487 @@
+{
+  "tasklist": {
+    "app": "tasklist",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Verify seeded items and counter",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Visiting / seeds four items and displays status bar showing 3 items remaining (4 units)."
+      },
+      {
+        "id": "T02",
+        "title": "Add new item with persistence",
+        "requirement": "R2",
+        "setup": "none",
+        "states": [
+          "S23",
+          "S01"
+        ],
+        "transition": "S23",
+        "goal": "Submitting a valid add form clears the name, resets quantity, and persists the new item across reloads."
+      },
+      {
+        "id": "T03",
+        "title": "Validate empty item name error",
+        "requirement": "R3",
+        "setup": "none",
+        "states": [
+          "S03",
+          "S01"
+        ],
+        "transition": "S03",
+        "goal": "Submitting an empty item name displays an alert with the exact message Item name is required."
+      },
+      {
+        "id": "T04",
+        "title": "Toggle bought state and update counter",
+        "requirement": "R4",
+        "setup": "none",
+        "states": [
+          "S25",
+          "S01"
+        ],
+        "transition": "S25",
+        "goal": "Toggling the checkbox for an item updates its bought state and updates the remaining counter."
+      },
+      {
+        "id": "T05",
+        "title": "Increase quantity and update counter",
+        "requirement": "R5",
+        "setup": "none",
+        "states": [
+          "S08",
+          "S01"
+        ],
+        "transition": "S08",
+        "goal": "Increasing the quantity of an item updates the status counter immediately to reflect new units."
+      },
+      {
+        "id": "T06",
+        "title": "Filter items by category",
+        "requirement": "R6",
+        "setup": "none",
+        "states": [
+          "S17",
+          "S01"
+        ],
+        "transition": "S17",
+        "goal": "Selecting a category filter hides items outside that category while maintaining the status bar."
+      },
+      {
+        "id": "T07",
+        "title": "Sort items by name alphabetically",
+        "requirement": "R7",
+        "setup": "none",
+        "states": [
+          "S21",
+          "S01"
+        ],
+        "transition": "S21",
+        "goal": "Changing the sort selector to Name (A-Z) immediately reorders the visible item rows."
+      },
+      {
+        "id": "T08",
+        "title": "Confirm deletion of single item",
+        "requirement": "R8",
+        "setup": "none",
+        "states": [
+          "S09",
+          "S01"
+        ],
+        "transition": "S09",
+        "goal": "Clicking Confirm in the delete modal removes the item and updates the counter and persistence."
+      },
+      {
+        "id": "T09",
+        "title": "Clear all bought items",
+        "requirement": "R9",
+        "setup": "none",
+        "states": [
+          "S06",
+          "S01"
+        ],
+        "transition": "S06",
+        "goal": "Clicking Confirm in the clear bought modal removes only bought items and updates the counter."
+      },
+      {
+        "id": "T10",
+        "title": "Navigate to summary page",
+        "requirement": "R10",
+        "setup": "none",
+        "states": [
+          "S04",
+          "S01"
+        ],
+        "transition": "S04",
+        "goal": "Navigating to /summary displays a table with counts for each category and remaining units."
+      }
+    ]
+  },
+  "helpdesk": {
+    "app": "helpdesk",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Login with valid credentials",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S04",
+          "S01"
+        ],
+        "transition": "S04",
+        "goal": "Submit valid credentials signs in and redirects to /tickets."
+      },
+      {
+        "id": "T02",
+        "title": "Sign out and redirect to login",
+        "requirement": "R2",
+        "setup": "login",
+        "states": [
+          "S02"
+        ],
+        "goal": "Click Sign out ends session and redirects to /login."
+      },
+      {
+        "id": "T03",
+        "title": "Display global status counters",
+        "requirement": "R3",
+        "setup": "login",
+        "states": [
+          "S02"
+        ],
+        "goal": "Verify /tickets displays Open: 4, In Progress: 2, Resolved: 2 counters."
+      },
+      {
+        "id": "T04",
+        "title": "Navigate to next page",
+        "requirement": "R4",
+        "setup": "login",
+        "states": [
+          "S18",
+          "S02"
+        ],
+        "transition": "S18",
+        "goal": "Click Next navigates to page 2 showing tickets 6-8."
+      },
+      {
+        "id": "T05",
+        "title": "Filter by status Open",
+        "requirement": "R5",
+        "setup": "login",
+        "states": [
+          "S19",
+          "S02"
+        ],
+        "transition": "S19",
+        "goal": "Select Status=Open filters list to show only open tickets."
+      },
+      {
+        "id": "T06",
+        "title": "Sort by priority highest first",
+        "requirement": "R6",
+        "setup": "login",
+        "states": [
+          "S02"
+        ],
+        "goal": "Sort by Priority (highest first) reorders tickets Urgent before High."
+      },
+      {
+        "id": "T07",
+        "title": "Create new ticket",
+        "requirement": "R7",
+        "setup": "login",
+        "states": [
+          "S05",
+          "S02"
+        ],
+        "transition": "S05",
+        "goal": "Click New ticket opens form to create TK-109."
+      },
+      {
+        "id": "T08",
+        "title": "Validate empty title field",
+        "requirement": "R8",
+        "setup": "login",
+        "states": [
+          "S05"
+        ],
+        "goal": "Submit empty title shows alert 'Title is required'."
+      },
+      {
+        "id": "T09",
+        "title": "Confirm delete ticket",
+        "requirement": "R10",
+        "setup": "login",
+        "states": [
+          "S17",
+          "S06"
+        ],
+        "transition": "S17",
+        "goal": "Click Delete opens Confirm delete modal dialog."
+      },
+      {
+        "id": "T10",
+        "title": "Resolve ticket without note",
+        "requirement": "R9",
+        "setup": "login",
+        "states": [
+          "S07"
+        ],
+        "goal": "Change status to Resolved without note fails validation."
+      }
+    ]
+  },
+  "klinik": {
+    "app": "klinik",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Default Indonesian Locale",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Verify fresh session shows Indonesian locale, seeded appointments KL-201 to KL-203, and counter '3 janji temu aktif'."
+      },
+      {
+        "id": "T02",
+        "title": "Language Switcher Persistence",
+        "requirement": "R2",
+        "setup": "none",
+        "states": [
+          "S13",
+          "S01"
+        ],
+        "transition": "S13",
+        "goal": "Click 'English' to switch locale, verify UI updates to English labels and persists across reloads."
+      },
+      {
+        "id": "T03",
+        "title": "Localized Date Formatting",
+        "requirement": "R3",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Verify dates render as localized formats (e.g., '2 Desember 2026' in Indonesian)."
+      },
+      {
+        "id": "T04",
+        "title": "Top Navigation Switching",
+        "requirement": "R4",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Click 'Buat Janji Temu' to navigate to /book, verify localized link names and selected language persist."
+      },
+      {
+        "id": "T05",
+        "title": "Book Appointment Success",
+        "requirement": "R5",
+        "setup": "none",
+        "states": [
+          "S21",
+          "S02"
+        ],
+        "transition": "S21",
+        "goal": "Fill valid form and submit, verify new appointment KL-204 created, redirect to /, and counter updates."
+      },
+      {
+        "id": "T06",
+        "title": "Name Field Validation",
+        "requirement": "R6",
+        "setup": "none",
+        "states": [
+          "S14",
+          "S02"
+        ],
+        "transition": "S14",
+        "goal": "Submit empty name, verify alert 'Nama pasien wajib diisi' appears and inputs are preserved."
+      },
+      {
+        "id": "T07",
+        "title": "Phone Number Validation",
+        "requirement": "R7",
+        "setup": "none",
+        "states": [
+          "S21",
+          "S02"
+        ],
+        "transition": "S21",
+        "goal": "Submit with invalid phone, verify alert 'Nomor telepon harus berisi 8 sampai 15 angka' appears."
+      },
+      {
+        "id": "T08",
+        "title": "Date Boundary Validation",
+        "requirement": "R8",
+        "setup": "none",
+        "states": [
+          "S21",
+          "S02"
+        ],
+        "transition": "S21",
+        "goal": "Submit with date outside range, verify alert 'Tanggal kunjungan tidak valid' appears."
+      },
+      {
+        "id": "T09",
+        "title": "Department Filtering",
+        "requirement": "R10",
+        "setup": "none",
+        "states": [
+          "S08",
+          "S01"
+        ],
+        "transition": "S08",
+        "goal": "Filter by 'dental' department, verify only KL-202 remains or 'Tidak ada janji temu yang cocok' if none."
+      },
+      {
+        "id": "T10",
+        "title": "Cancel Appointment Confirmation",
+        "requirement": "R11",
+        "setup": "none",
+        "states": [
+          "S06"
+        ],
+        "transition": "S06",
+        "goal": "Click cancel on row, verify modal 'Konfirmasi Pembatalan' opens with back/confirm buttons."
+      }
+    ]
+  },
+  "kedai": {
+    "app": "kedai",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Verify product catalog display",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S05",
+          "S01"
+        ],
+        "transition": "S05",
+        "goal": "Shop page shows 8 products with name, category, price, cart count 0, and navigation links."
+      },
+      {
+        "id": "T02",
+        "title": "Apply category filter to Drinks",
+        "requirement": "R2",
+        "setup": "none",
+        "states": [
+          "S06",
+          "S01"
+        ],
+        "transition": "S06",
+        "goal": "Filtering by Drinks category shows only 3 drink products and removes All option."
+      },
+      {
+        "id": "T03",
+        "title": "Add item to cart increments quantity",
+        "requirement": "R3",
+        "setup": "withCart",
+        "states": [
+          "S12",
+          "S01"
+        ],
+        "transition": "S12",
+        "goal": "Adding Kopi O Tin increments cart count and shows added status on cart page."
+      },
+      {
+        "id": "T04",
+        "title": "Update cart quantity with valid integer",
+        "requirement": "R4",
+        "setup": "withCart",
+        "states": [
+          "S21",
+          "S04"
+        ],
+        "transition": "S21",
+        "goal": "Entering 2 and updating quantity changes cart items count and line total correctly."
+      },
+      {
+        "id": "T05",
+        "title": "Remove item via confirmation dialog",
+        "requirement": "R5",
+        "setup": "withCart",
+        "states": [
+          "S15",
+          "S04"
+        ],
+        "transition": "S15",
+        "goal": "Clicking Remove opens confirmation dialog to delete the item from the cart."
+      },
+      {
+        "id": "T06",
+        "title": "Apply valid SAVE10 coupon code",
+        "requirement": "R6",
+        "setup": "withCart",
+        "states": [
+          "S22",
+          "S04"
+        ],
+        "transition": "S22",
+        "goal": "Entering SAVE10 and applying it shows discount applied and updates totals."
+      },
+      {
+        "id": "T07",
+        "title": "Select Express shipping method",
+        "requirement": "R7",
+        "setup": "withCart",
+        "states": [
+          "S19",
+          "S04"
+        ],
+        "transition": "S19",
+        "goal": "Selecting Express shipping changes shipping cost to RM 18.00 and updates status."
+      },
+      {
+        "id": "T08",
+        "title": "Place order with valid customer data",
+        "requirement": "R10",
+        "setup": "withCart",
+        "states": [
+          "S18",
+          "S04"
+        ],
+        "transition": "S18",
+        "goal": "Submitting order with name and address creates order ORD-1002 and redirects to order page."
+      },
+      {
+        "id": "T09",
+        "title": "View seeded historical order",
+        "requirement": "R11",
+        "setup": "none",
+        "states": [
+          "S10",
+          "S03"
+        ],
+        "transition": "S10",
+        "goal": "Clicking ORD-1001 link in order history displays details of the seeded order."
+      },
+      {
+        "id": "T10",
+        "title": "Search for product substring text",
+        "requirement": "R2",
+        "setup": "none",
+        "states": [
+          "S09",
+          "S01"
+        ],
+        "transition": "S09",
+        "goal": "Entering text and applying filters searches product names and updates product list."
+      }
+    ]
+  }
+}

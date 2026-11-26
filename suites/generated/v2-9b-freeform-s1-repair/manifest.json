@@ -19,18 +19,42 @@
       "ungroundedTargets": 0,
       "planFailures": 0,
       "casesWithTransition": 8
+    },
+    "helpdesk": {
+      "requested": 10,
+      "generated": 10,
+      "rejected": {},
+      "ungroundedTargets": 0,
+      "planFailures": 0,
+      "casesWithTransition": 7
+    },
+    "klinik": {
+      "requested": 10,
+      "generated": 10,
+      "rejected": {},
+      "ungroundedTargets": 0,
+      "planFailures": 0,
+      "casesWithTransition": 4
+    },
+    "kedai": {
+      "requested": 10,
+      "generated": 10,
+      "rejected": {},
+      "ungroundedTargets": 0,
+      "planFailures": 0,
+      "casesWithTransition": 7
     }
   },
   "repairStats": {
-    "attempted": 7,
-    "accepted": 2,
-    "assertionsChanged": 0,
-    "unreliable": 5
+    "attempted": 22,
+    "accepted": 8,
+    "assertionsChanged": 4,
+    "unreliable": 14
   },
   "llm": {
-    "calls": 30,
-    "promptTokens": 99883,
-    "outputTokens": 4805,
-    "wallMs": 213804
+    "calls": 99,
+    "promptTokens": 381427,
+    "outputTokens": 17580,
+    "wallMs": 790301
   }
 }

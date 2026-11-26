@@ -1,0 +1,108 @@
+{
+  "kedai": {
+    "app": "kedai",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Verify product catalog display",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Confirm all 8 products appear with correct details and navigation links on the home page."
+      },
+      {
+        "id": "T02",
+        "title": "Apply category filter for drinks",
+        "requirement": "R2",
+        "setup": "none",
+        "states": [
+          "S06"
+        ],
+        "goal": "Filter products to only show items in the Drinks category after selecting and applying filters."
+      },
+      {
+        "id": "T03",
+        "title": "Add item to cart and verify redirect",
+        "requirement": "R3",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Add a product to the cart and verify redirection to the cart page with a success status."
+      },
+      {
+        "id": "T04",
+        "title": "Update cart quantity and recalculate totals",
+        "requirement": "R4",
+        "setup": "withCart",
+        "states": [
+          "S04"
+        ],
+        "goal": "Update the quantity of an item and verify the line total and cart item count update correctly."
+      },
+      {
+        "id": "T05",
+        "title": "Remove item with confirmation dialog",
+        "requirement": "R5",
+        "setup": "withCart",
+        "states": [
+          "S15"
+        ],
+        "goal": "Click remove on an item, confirm in the modal, and verify the item is removed from the cart."
+      },
+      {
+        "id": "T06",
+        "title": "Apply valid coupon SAVE10",
+        "requirement": "R6",
+        "setup": "withCart",
+        "states": [
+          "S16"
+        ],
+        "goal": "Enter the coupon code SAVE10 and verify it is applied with the correct status message."
+      },
+      {
+        "id": "T07",
+        "title": "Select Express shipping method",
+        "requirement": "R7",
+        "setup": "withCart",
+        "states": [
+          "S19"
+        ],
+        "goal": "Select Express shipping and verify the cost updates to RM 18.00 and status reflects the change."
+      },
+      {
+        "id": "T08",
+        "title": "Validate checkout form empty name",
+        "requirement": "R9",
+        "setup": "withCart",
+        "states": [
+          "S18"
+        ],
+        "goal": "Submit checkout with an empty name field and verify the specific error message appears."
+      },
+      {
+        "id": "T09",
+        "title": "Place order and verify order history",
+        "requirement": "R10",
+        "setup": "withCart",
+        "states": [
+          "S24"
+        ],
+        "goal": "Place a valid order and verify redirection to the order confirmation page with correct order number."
+      },
+      {
+        "id": "T10",
+        "title": "View order history page",
+        "requirement": "R11",
+        "setup": "none",
+        "states": [
+          "S03"
+        ],
+        "goal": "Navigate to the orders page and verify the seeded order ORD-1001 is listed first."
+      }
+    ]
+  }
+}

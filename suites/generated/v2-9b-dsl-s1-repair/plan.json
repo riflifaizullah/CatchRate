@@ -120,5 +120,358 @@
         "goal": "Navigating to /summary displays table with per-category counts and remaining units."
       }
     ]
+  },
+  "helpdesk": {
+    "app": "helpdesk",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Login with invalid credentials",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S03",
+          "S01"
+        ],
+        "transition": "S03",
+        "goal": "Submit wrong credentials and verify alert 'Invalid email or password' appears."
+      },
+      {
+        "id": "T02",
+        "title": "Successful login and redirect",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S04",
+          "S01"
+        ],
+        "transition": "S04",
+        "goal": "Submit valid credentials and verify redirect to /tickets."
+      },
+      {
+        "id": "T03",
+        "title": "Sign out and redirect to login",
+        "requirement": "R2",
+        "setup": "login",
+        "states": [
+          "S02"
+        ],
+        "goal": "Click Sign out and verify redirect to /login."
+      },
+      {
+        "id": "T04",
+        "title": "View global status counters",
+        "requirement": "R3",
+        "setup": "login",
+        "states": [
+          "S02"
+        ],
+        "goal": "Verify page displays status counts: Open 4, In Progress 2, Resolved 2."
+      },
+      {
+        "id": "T05",
+        "title": "Navigate to next page",
+        "requirement": "R4",
+        "setup": "login",
+        "states": [
+          "S18",
+          "S02"
+        ],
+        "transition": "S18",
+        "goal": "Click Next and verify page changes to show tickets 6-8."
+      },
+      {
+        "id": "T06",
+        "title": "Filter by status Open",
+        "requirement": "R5",
+        "setup": "login",
+        "states": [
+          "S19",
+          "S02"
+        ],
+        "transition": "S19",
+        "goal": "Select Status=Open and verify only Open tickets are displayed."
+      },
+      {
+        "id": "T07",
+        "title": "Filter by priority Urgent",
+        "requirement": "R5",
+        "setup": "login",
+        "states": [
+          "S22",
+          "S02"
+        ],
+        "transition": "S22",
+        "goal": "Select Priority=Urgent and verify only Urgent tickets are displayed."
+      },
+      {
+        "id": "T08",
+        "title": "Sort by newest first",
+        "requirement": "R6",
+        "setup": "login",
+        "states": [
+          "S02"
+        ],
+        "goal": "Select Sort=Newest first and verify tickets ordered by updated date descending."
+      },
+      {
+        "id": "T09",
+        "title": "Navigate to ticket detail page",
+        "requirement": "R11",
+        "setup": "login",
+        "states": [
+          "S06",
+          "S02"
+        ],
+        "transition": "S06",
+        "goal": "Click a ticket title and verify redirect to /tickets/TK-101."
+      },
+      {
+        "id": "T10",
+        "title": "Open edit page for ticket",
+        "requirement": "R7",
+        "setup": "login",
+        "states": [
+          "S07",
+          "S02"
+        ],
+        "transition": "S07",
+        "goal": "Click Edit ticket and verify redirect to /tickets/TK-101/edit."
+      }
+    ]
+  },
+  "klinik": {
+    "app": "klinik",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Default Indonesian locale list",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Verify default language is Indonesian and seeded appointments KL-201, KL-202, KL-203 are listed chronologically."
+      },
+      {
+        "id": "T02",
+        "title": "Language switcher persistence",
+        "requirement": "R2",
+        "setup": "none",
+        "states": [
+          "S13",
+          "S03"
+        ],
+        "transition": "S13",
+        "goal": "Switching to English updates HTML lang and all localized labels, persisting across navigation."
+      },
+      {
+        "id": "T03",
+        "title": "Localized date formatting",
+        "requirement": "R3",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Verify dates render as 2 Desember 2026, 2 Disember 2026, or December 2, 2026 based on locale."
+      },
+      {
+        "id": "T04",
+        "title": "Navigation between list and book",
+        "requirement": "R4",
+        "setup": "none",
+        "states": [
+          "S01",
+          "S02"
+        ],
+        "goal": "Clicking Book Appointment navigates to /book while keeping the selected language."
+      },
+      {
+        "id": "T05",
+        "title": "Successful appointment booking",
+        "requirement": "R5",
+        "setup": "none",
+        "states": [
+          "S21",
+          "S02"
+        ],
+        "transition": "S21",
+        "goal": "Submitting a valid form creates KL-204, redirects to /, and displays confirmation message."
+      },
+      {
+        "id": "T06",
+        "title": "Name field validation",
+        "requirement": "R6",
+        "setup": "none",
+        "states": [
+          "S14",
+          "S02"
+        ],
+        "transition": "S14",
+        "goal": "Leaving name empty triggers alert and preserves inputs without creating an appointment."
+      },
+      {
+        "id": "T07",
+        "title": "Phone number validation",
+        "requirement": "R7",
+        "setup": "none",
+        "states": [
+          "S02"
+        ],
+        "goal": "Entering an invalid phone number triggers the required digits error message."
+      },
+      {
+        "id": "T08",
+        "title": "Date boundary validation",
+        "requirement": "R8",
+        "setup": "none",
+        "states": [
+          "S02"
+        ],
+        "goal": "Entering a date outside the valid range triggers the specific error message."
+      },
+      {
+        "id": "T09",
+        "title": "Double-booking prevention",
+        "requirement": "R9",
+        "setup": "none",
+        "states": [
+          "S02"
+        ],
+        "goal": "Booking a slot already occupied triggers the slot availability error message."
+      },
+      {
+        "id": "T10",
+        "title": "Cancel appointment confirmation",
+        "requirement": "R11",
+        "setup": "none",
+        "states": [
+          "S06"
+        ],
+        "transition": "S06",
+        "goal": "Clicking Cancel opens the confirmation modal and marks the appointment as cancelled upon confirmation."
+      }
+    ]
+  },
+  "kedai": {
+    "app": "kedai",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Verify product catalog listing",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Verify homepage displays 8 products, cart count 0, and navigation links Shop, Cart, Orders."
+      },
+      {
+        "id": "T02",
+        "title": "Filter by Drinks category",
+        "requirement": "R2",
+        "setup": "none",
+        "states": [
+          "S06"
+        ],
+        "transition": "S06",
+        "goal": "Verify selecting Drinks category and applying filters shows only Drink products."
+      },
+      {
+        "id": "T03",
+        "title": "Add Kopi O Tin to cart",
+        "requirement": "R3",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Verify clicking Add to cart increments cart count and redirects to /cart with confirmation message."
+      },
+      {
+        "id": "T04",
+        "title": "Update cart quantity to 2",
+        "requirement": "R4",
+        "setup": "withCart",
+        "states": [
+          "S21",
+          "S04"
+        ],
+        "transition": "S21",
+        "goal": "Verify updating quantity to 2 updates line total and displays Cart updated status."
+      },
+      {
+        "id": "T05",
+        "title": "Remove item with confirmation",
+        "requirement": "R5",
+        "setup": "withCart",
+        "states": [
+          "S15",
+          "S04"
+        ],
+        "transition": "S15",
+        "goal": "Verify clicking Remove opens confirmation modal and confirms removal upon confirmation."
+      },
+      {
+        "id": "T06",
+        "title": "Apply valid SAVE10 coupon",
+        "requirement": "R6",
+        "setup": "withCart",
+        "states": [
+          "S22",
+          "S04"
+        ],
+        "transition": "S22",
+        "goal": "Verify applying SAVE10 coupon applies 10% discount and displays Coupon SAVE10 applied status."
+      },
+      {
+        "id": "T07",
+        "title": "Update shipping to Express",
+        "requirement": "R7",
+        "setup": "withCart",
+        "states": [
+          "S19",
+          "S04"
+        ],
+        "transition": "S19",
+        "goal": "Verify selecting Express shipping updates shipping cost to RM 18.00 and displays Shipping updated."
+      },
+      {
+        "id": "T08",
+        "title": "Validate order name length",
+        "requirement": "R9",
+        "setup": "withCart",
+        "states": [
+          "S18",
+          "S04"
+        ],
+        "transition": "S18",
+        "goal": "Verify submitting empty name displays Full name is required alert and preserves input."
+      },
+      {
+        "id": "T09",
+        "title": "View seeded order history",
+        "requirement": "R11",
+        "setup": "none",
+        "states": [
+          "S10",
+          "S03"
+        ],
+        "transition": "S10",
+        "goal": "Verify /orders page lists ORD-1001 and clicking link displays order details."
+      },
+      {
+        "id": "T10",
+        "title": "Navigate to unknown order",
+        "requirement": "R11",
+        "setup": "none",
+        "states": [
+          "S03"
+        ],
+        "goal": "Verify visiting unknown order ID returns HTTP 404 with Order not found heading and Back to shop link."
+      }
+    ]
   }
 }

@@ -24,6 +24,12 @@
       "generated": 25,
       "rejected": {},
       "ungroundedTargets": 0
+    },
+    "kedai": {
+      "requested": 25,
+      "generated": 25,
+      "rejected": {},
+      "ungroundedTargets": 0
     }
   }
 }

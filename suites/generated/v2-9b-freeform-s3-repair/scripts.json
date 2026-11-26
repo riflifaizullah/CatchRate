@@ -1,0 +1,1377 @@
+{
+  "tasklist": [
+    {
+      "index": 0,
+      "id": "T01",
+      "title": "Verify seeded items and counter",
+      "requirement": "R1",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Visiting / seeds four items and displays status bar showing 3 items remaining (4 units).",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait page.goto('/');\nawait expect(page.getByRole('status')).toHaveText('3 items remaining (4 units)');\n```",
+      "body": "await page.goto('/');\nawait expect(page.getByRole('status')).toHaveText('3 items remaining (4 units)');",
+      "assertionCount": 1,
+      "assertionSignature": "[\"await expect(page.getByRole('status')).toHaveText('3 items remaining (4 units)');\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 1,
+      "id": "T02",
+      "title": "Add new item with persistence",
+      "requirement": "R2",
+      "setup": "none",
+      "states": [
+        "S23",
+        "S01"
+      ],
+      "transition": "S23",
+      "goal": "Submitting a valid add form clears the name, resets quantity, and persists the new item across reloads.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"status\")).toContainText(\"4 items remaining (6 units)\");\nawait expect(page.getByRole(\"textbox\", { name: \"Item name\", exact: true })).toHaveValue(\"\");\nawait expect(page.getByRole(\"spinbutton\", { name: \"Quantity\", exact: true })).toHaveValue(\"1\");\nawait expect(page.getByRole(\"combobox\", { name: \"Category\", exact: true })).toHaveValue(\"Dairy\");\nawait expect(page.getByRole(\"cell\", { name: \"Sample entry text\", exact: true })).toBeVisible();\n```",
+      "body": "await page.goto(\"/\");\nawait page.getByRole(\"textbox\", { name: \"Item name\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"combobox\", { name: \"Category\", exact: true }).selectOption(\"Dairy\");\nawait page.getByRole(\"spinbutton\", { name: \"Quantity\", exact: true }).fill(\"2\");\nawait page.getByRole(\"button\", { name: \"Add item\", exact: true }).click();\nawait expect(page.getByRole(\"status\")).toContainText(\"4 items remaining (6 units)\");\nawait expect(page.getByRole(\"textbox\", { name: \"Item name\", exact: true })).toHaveValue(\"\");\nawait expect(page.getByRole(\"spinbutton\", { name: \"Quantity\", exact: true })).toHaveValue(\"1\");\nawait expect(page.getByRole(\"combobox\", { name: \"Category\", exact: true })).toHaveValue(\"Dairy\");\nawait expect(page.getByRole(\"cell\", { name: \"Sample entry text\", exact: true })).toBeVisible();",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Item name",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Category",
+          "value": "Dairy"
+        },
+        {
+          "op": "fill",
+          "role": "spinbutton",
+          "name": "Quantity",
+          "value": "2"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Add item"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"textbox\", { name: \"Item name\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"combobox\", { name: \"Category\", exact: true }).selectOption(\"Dairy\");\nawait page.getByRole(\"spinbutton\", { name: \"Quantity\", exact: true }).fill(\"2\");\nawait page.getByRole(\"button\", { name: \"Add item\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"status\")).toContainText(\"4 items remaining (6 units)\");\nawait expect(page.getByRole(\"textbox\", { name: \"Item name\", exact: true })).toHaveValue(\"\");\nawait expect(page.getByRole(\"spinbutton\", { name: \"Quantity\", exact: true })).toHaveValue(\"1\");\nawait expect(page.getByRole(\"combobox\", { name: \"Category\", exact: true })).toHaveValue(\"Dairy\");\nawait expect(page.getByRole(\"cell\", { name: \"Sample entry text\", exact: true })).toBeVisible();",
+      "assertionCount": 5,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"status\\\")).toContainText(\\\"4 items remaining (6 units)\\\");\",\"await expect(page.getByRole(\\\"textbox\\\", { name: \\\"Item name\\\", exact: true })).toHaveValue(\\\"\\\");\",\"await expect(page.getByRole(\\\"spinbutton\\\", { name: \\\"Quantity\\\", exact: true })).toHaveValue(\\\"1\\\");\",\"await expect(page.getByRole(\\\"combobox\\\", { name: \\\"Category\\\", exact: true })).toHaveValue(\\\"Dairy\\\");\",\"await expect(page.getByRole(\\\"cell\\\", { name: \\\"Sample entry text\\\", exact: true })).toBeVisible();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 2,
+      "id": "T03",
+      "title": "Validate empty item name error",
+      "requirement": "R3",
+      "setup": "none",
+      "states": [
+        "S03",
+        "S01"
+      ],
+      "transition": "S03",
+      "goal": "Submitting an empty item name displays an alert with the exact message Item name is required.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"alert\")).toContainText(\"Item name is required\");\nawait expect(page.getByRole(\"alert\")).toHaveText(\"Item name is required\");\nawait expect(page.getByRole(\"alert\")).toBeVisible();\nawait expect(page.getByRole(\"textbox\", { name: \"Item name\" })).toBeVisible();\n```",
+      "body": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"Add item\", exact: true }).click();\nawait expect(page.getByRole(\"alert\")).toContainText(\"Item name is required\");\nawait expect(page.getByRole(\"alert\")).toHaveText(\"Item name is required\");\nawait expect(page.getByRole(\"alert\")).toBeVisible();\nawait expect(page.getByRole(\"textbox\", { name: \"Item name\" })).toBeVisible();",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Add item"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"Add item\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"alert\")).toContainText(\"Item name is required\");\nawait expect(page.getByRole(\"alert\")).toHaveText(\"Item name is required\");\nawait expect(page.getByRole(\"alert\")).toBeVisible();\nawait expect(page.getByRole(\"textbox\", { name: \"Item name\" })).toBeVisible();",
+      "assertionCount": 4,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"alert\\\")).toContainText(\\\"Item name is required\\\");\",\"await expect(page.getByRole(\\\"alert\\\")).toHaveText(\\\"Item name is required\\\");\",\"await expect(page.getByRole(\\\"alert\\\")).toBeVisible();\",\"await expect(page.getByRole(\\\"textbox\\\", { name: \\\"Item name\\\" })).toBeVisible();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 3,
+      "id": "T04",
+      "title": "Toggle bought state and update counter",
+      "requirement": "R4",
+      "setup": "none",
+      "states": [
+        "S25",
+        "S01"
+      ],
+      "transition": "S25",
+      "goal": "Toggling the checkbox for an item updates its bought state and updates the remaining counter.",
+      "compiled": false,
+      "rejectReason": "gate_disallowed_member",
+      "rejectMessage": "Disallowed assertion matcher \"toBeUnchecked\"",
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"status\")).toHaveText(\"1 item remaining (1 unit)\");\nawait expect(page.getByRole(\"checkbox\", { name: \"Mark Bananas as bought\" })).toBeChecked();\nawait expect(page.getByRole(\"checkbox\", { name: \"Mark Whole Milk as bought\" })).toBeUnchecked();\nawait expect(page.getByRole(\"button\", { name: \"Bought\", exact: true })).toBePressed();\n```",
+      "body": null,
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Add item"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Bought"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"Add item\", exact: true }).click();\nawait page.getByRole(\"button\", { name: \"Bought\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"status\")).toHaveText(\"1 item remaining (1 unit)\");\nawait expect(page.getByRole(\"checkbox\", { name: \"Mark Bananas as bought\" })).toBeChecked();\nawait expect(page.getByRole(\"checkbox\", { name: \"Mark Whole Milk as bought\" })).toBeUnchecked();\nawait expect(page.getByRole(\"button\", { name: \"Bought\", exact: true })).toBePressed();"
+    },
+    {
+      "index": 4,
+      "id": "T05",
+      "title": "Increase quantity and update counter",
+      "requirement": "R5",
+      "setup": "none",
+      "states": [
+        "S08",
+        "S01"
+      ],
+      "transition": "S08",
+      "goal": "Increasing the quantity of an item updates the status counter immediately to reflect new units.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"status\")).toContainText(\"3 items remaining (5 units)\");\nawait expect(page.getByRole(\"cell\", { name: \"Decrease quantity for Whole Milk 3 Increase quantity for Whole Milk\" })).toContainText(\"3\");\n```",
+      "body": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"Increase quantity for Whole Milk\", exact: true }).click();\nawait expect(page.getByRole(\"status\")).toContainText(\"3 items remaining (5 units)\");\nawait expect(page.getByRole(\"cell\", { name: \"Decrease quantity for Whole Milk 3 Increase quantity for Whole Milk\" })).toContainText(\"3\");",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Increase quantity for Whole Milk"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"Increase quantity for Whole Milk\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"status\")).toContainText(\"3 items remaining (5 units)\");\nawait expect(page.getByRole(\"cell\", { name: \"Decrease quantity for Whole Milk 3 Increase quantity for Whole Milk\" })).toContainText(\"3\");",
+      "assertionCount": 2,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"status\\\")).toContainText(\\\"3 items remaining (5 units)\\\");\",\"await expect(page.getByRole(\\\"cell\\\", { name: \\\"Decrease quantity for Whole Milk 3 Increase quantity for Whole Milk\\\" })).toContainText(\\\"3\\\");\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 5,
+      "id": "T06",
+      "title": "Filter items by category",
+      "requirement": "R6",
+      "setup": "none",
+      "states": [
+        "S17",
+        "S01"
+      ],
+      "transition": "S17",
+      "goal": "Selecting a category filter hides items outside that category while maintaining the status bar.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"status\")).toContainText(\"1 items remaining (1 unit)\");\nawait expect(page.getByRole(\"table\", { name: \"Shopping list items\" })).toHaveCount(1);\nawait expect(page.getByRole(\"combobox\", { name: \"Category filter\", exact: true })).toHaveAttribute(\"aria-pressed\", \"false\");\nawait expect(page.getByRole(\"button\", { name: \"Reset filters\" })).toBeEnabled();\n```",
+      "body": "await page.goto(\"/\");\nawait page.getByRole(\"combobox\", { name: \"Category filter\", exact: true }).selectOption(\"Produce\");\nawait expect(page.getByRole(\"status\")).toContainText(\"1 items remaining (1 unit)\");\nawait expect(page.getByRole(\"table\", { name: \"Shopping list items\" })).toHaveCount(1);\nawait expect(page.getByRole(\"combobox\", { name: \"Category filter\", exact: true })).toHaveAttribute(\"aria-pressed\", \"false\");\nawait expect(page.getByRole(\"button\", { name: \"Reset filters\" })).toBeEnabled();",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Category filter",
+          "value": "Produce"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"combobox\", { name: \"Category filter\", exact: true }).selectOption(\"Produce\");",
+      "modelBody": "await expect(page.getByRole(\"status\")).toContainText(\"1 items remaining (1 unit)\");\nawait expect(page.getByRole(\"table\", { name: \"Shopping list items\" })).toHaveCount(1);\nawait expect(page.getByRole(\"combobox\", { name: \"Category filter\", exact: true })).toHaveAttribute(\"aria-pressed\", \"false\");\nawait expect(page.getByRole(\"button\", { name: \"Reset filters\" })).toBeEnabled();",
+      "assertionCount": 4,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"status\\\")).toContainText(\\\"1 items remaining (1 unit)\\\");\",\"await expect(page.getByRole(\\\"table\\\", { name: \\\"Shopping list items\\\" })).toHaveCount(1);\",\"await expect(page.getByRole(\\\"combobox\\\", { name: \\\"Category filter\\\", exact: true })).toHaveAttribute(\\\"aria-pressed\\\", \\\"false\\\");\",\"await expect(page.getByRole(\\\"button\\\", { name: \\\"Reset filters\\\" })).toBeEnabled();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 6,
+      "id": "T07",
+      "title": "Sort items by name alphabetically",
+      "requirement": "R7",
+      "setup": "none",
+      "states": [
+        "S21",
+        "S01"
+      ],
+      "transition": "S21",
+      "goal": "Changing the sort selector to Name (A-Z) immediately reorders the visible item rows.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"combobox\", { name: \"Sort by\", exact: true })).toHaveValue(\"name\");\nawait expect(page.getByRole(\"row\", { name: \"Mark Bananas as bought Bananas Produce Decrease quantity for Bananas 6 Increase quantity for Bananas Delete\" })).toBeVisible();\nawait expect(page.getByRole(\"row\", { name: \"Mark Dish Soap as bought Dish Soap Household Decrease quantity for Dish Soap 1 Increase quantity for Dish Soap Delete\" })).toBeVisible();\nawait expect(page.getByRole(\"row\", { name: \"Mark Sourdough Bread as bought Sourdough Bread Bakery Decrease quantity for Sourdough Bread 1 Increase quantity for Sourdough Bread Delete\" })).toBeVisible();\nawait expect(page.getByRole(\"row\", { name: \"Mark Whole Milk as bought Whole Milk Dairy Decrease quantity for Whole Milk 2 Increase quantity for Whole Milk Delete\" })).toBeVisible();\n```",
+      "body": "await page.goto(\"/\");\nawait page.getByRole(\"combobox\", { name: \"Sort by\", exact: true }).selectOption(\"name\");\nawait expect(page.getByRole(\"combobox\", { name: \"Sort by\", exact: true })).toHaveValue(\"name\");\nawait expect(page.getByRole(\"row\", { name: \"Mark Bananas as bought Bananas Produce Decrease quantity for Bananas 6 Increase quantity for Bananas Delete\" })).toBeVisible();\nawait expect(page.getByRole(\"row\", { name: \"Mark Dish Soap as bought Dish Soap Household Decrease quantity for Dish Soap 1 Increase quantity for Dish Soap Delete\" })).toBeVisible();\nawait expect(page.getByRole(\"row\", { name: \"Mark Sourdough Bread as bought Sourdough Bread Bakery Decrease quantity for Sourdough Bread 1 Increase quantity for Sourdough Bread Delete\" })).toBeVisible();\nawait expect(page.getByRole(\"row\", { name: \"Mark Whole Milk as bought Whole Milk Dairy Decrease quantity for Whole Milk 2 Increase quantity for Whole Milk Delete\" })).toBeVisible();",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Sort by",
+          "value": "name"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"combobox\", { name: \"Sort by\", exact: true }).selectOption(\"name\");",
+      "modelBody": "await expect(page.getByRole(\"combobox\", { name: \"Sort by\", exact: true })).toHaveValue(\"name\");\nawait expect(page.getByRole(\"row\", { name: \"Mark Bananas as bought Bananas Produce Decrease quantity for Bananas 6 Increase quantity for Bananas Delete\" })).toBeVisible();\nawait expect(page.getByRole(\"row\", { name: \"Mark Dish Soap as bought Dish Soap Household Decrease quantity for Dish Soap 1 Increase quantity for Dish Soap Delete\" })).toBeVisible();\nawait expect(page.getByRole(\"row\", { name: \"Mark Sourdough Bread as bought Sourdough Bread Bakery Decrease quantity for Sourdough Bread 1 Increase quantity for Sourdough Bread Delete\" })).toBeVisible();\nawait expect(page.getByRole(\"row\", { name: \"Mark Whole Milk as bought Whole Milk Dairy Decrease quantity for Whole Milk 2 Increase quantity for Whole Milk Delete\" })).toBeVisible();",
+      "assertionCount": 5,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"combobox\\\", { name: \\\"Sort by\\\", exact: true })).toHaveValue(\\\"name\\\");\",\"await expect(page.getByRole(\\\"row\\\", { name: \\\"Mark Bananas as bought Bananas Produce Decrease quantity for Bananas 6 Increase quantity for Bananas Delete\\\" })).toBeVisible();\",\"await expect(page.getByRole(\\\"row\\\", { name: \\\"Mark Dish Soap as bought Dish Soap Household Decrease quantity for Dish Soap 1 Increase quantity for Dish Soap Delete\\\" })).toBeVisible();\",\"await expect(page.getByRole(\\\"row\\\", { name: \\\"Mark Sourdough Bread as bought Sourdough Bread Bakery Decrease quantity for Sourdough Bread 1 Increase quantity for Sourdough Bread Delete\\\" })).toBeVisible();\",\"await expect(page.getByRole(\\\"row\\\", { name: \\\"Mark Whole Milk as bought Whole Milk Dairy Decrease quantity for Whole Milk 2 Increase quantity for Whole Milk Delete\\\" })).toBeVisible();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 7,
+      "id": "T08",
+      "title": "Confirm deletion of single item",
+      "requirement": "R8",
+      "setup": "none",
+      "states": [
+        "S09",
+        "S01"
+      ],
+      "transition": "S09",
+      "goal": "Clicking Confirm in the delete modal removes the item and updates the counter and persistence.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"dialog\")).toBeVisible();\nawait expect(page.getByRole(\"heading\", { name: \"Confirm delete\" })).toBeVisible();\nawait expect(page.getByText('Remove \"Whole Milk\" from your shopping list?')).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Confirm\" })).toBeVisible();\n```",
+      "body": "await page.goto(\"/\");\nawait page.getByRole(\"row\").filter({ hasText: \"Whole Milk\" }).first().getByRole(\"button\", { name: \"Delete\", exact: true }).click();\nawait expect(page.getByRole(\"dialog\")).toBeVisible();\nawait expect(page.getByRole(\"heading\", { name: \"Confirm delete\" })).toBeVisible();\nawait expect(page.getByText('Remove \"Whole Milk\" from your shopping list?')).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Confirm\" })).toBeVisible();",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Delete",
+          "within": {
+            "role": "row",
+            "text": "Whole Milk"
+          }
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"row\").filter({ hasText: \"Whole Milk\" }).first().getByRole(\"button\", { name: \"Delete\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"dialog\")).toBeVisible();\nawait expect(page.getByRole(\"heading\", { name: \"Confirm delete\" })).toBeVisible();\nawait expect(page.getByText('Remove \"Whole Milk\" from your shopping list?')).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Confirm\" })).toBeVisible();",
+      "assertionCount": 4,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"dialog\\\")).toBeVisible();\",\"await expect(page.getByRole(\\\"heading\\\", { name: \\\"Confirm delete\\\" })).toBeVisible();\",\"await expect(page.getByText('Remove \\\"Whole Milk\\\" from your shopping list?')).toBeVisible();\",\"await expect(page.getByRole(\\\"button\\\", { name: \\\"Confirm\\\" })).toBeVisible();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 8,
+      "id": "T09",
+      "title": "Clear all bought items",
+      "requirement": "R9",
+      "setup": "none",
+      "states": [
+        "S06",
+        "S01"
+      ],
+      "transition": "S06",
+      "goal": "Clicking Confirm in the clear bought modal removes only bought items and updates the counter.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"dialog\")).toBeVisible();\nawait expect(page.getByRole(\"heading\", { name: \"Confirm clear bought\" })).toBeVisible();\nawait expect(page.getByText(\"Remove all bought items?\")).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Confirm\" })).toBeVisible();\n```",
+      "body": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"Clear bought\", exact: true }).click();\nawait expect(page.getByRole(\"dialog\")).toBeVisible();\nawait expect(page.getByRole(\"heading\", { name: \"Confirm clear bought\" })).toBeVisible();\nawait expect(page.getByText(\"Remove all bought items?\")).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Confirm\" })).toBeVisible();",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Clear bought"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"Clear bought\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"dialog\")).toBeVisible();\nawait expect(page.getByRole(\"heading\", { name: \"Confirm clear bought\" })).toBeVisible();\nawait expect(page.getByText(\"Remove all bought items?\")).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Confirm\" })).toBeVisible();",
+      "assertionCount": 4,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"dialog\\\")).toBeVisible();\",\"await expect(page.getByRole(\\\"heading\\\", { name: \\\"Confirm clear bought\\\" })).toBeVisible();\",\"await expect(page.getByText(\\\"Remove all bought items?\\\")).toBeVisible();\",\"await expect(page.getByRole(\\\"button\\\", { name: \\\"Confirm\\\" })).toBeVisible();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 9,
+      "id": "T10",
+      "title": "Navigate to summary page",
+      "requirement": "R10",
+      "setup": "none",
+      "states": [
+        "S04",
+        "S01"
+      ],
+      "transition": "S04",
+      "goal": "Navigating to /summary displays a table with counts for each category and remaining units.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"status\")).toHaveText(\"3 items remaining (4 units)\");\nawait expect(page.getByRole(\"button\", { name: \"To buy\", exact: true })).toBeChecked();\nawait expect(page.getByRole(\"button\", { name: \"All\" })).toBeHidden();\nawait expect(page.getByRole(\"button\", { name: \"Bought\" })).toBeHidden();\nawait expect(page.getByRole(\"link\", { name: \"Summary\" })).toBeVisible();\n```",
+      "body": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"To buy\", exact: true }).click();\nawait expect(page.getByRole(\"status\")).toHaveText(\"3 items remaining (4 units)\");\nawait expect(page.getByRole(\"button\", { name: \"To buy\", exact: true })).toBeChecked();\nawait expect(page.getByRole(\"button\", { name: \"All\" })).toBeHidden();\nawait expect(page.getByRole(\"button\", { name: \"Bought\" })).toBeHidden();\nawait expect(page.getByRole(\"link\", { name: \"Summary\" })).toBeVisible();",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "To buy"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"To buy\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"status\")).toHaveText(\"3 items remaining (4 units)\");\nawait expect(page.getByRole(\"button\", { name: \"To buy\", exact: true })).toBeChecked();\nawait expect(page.getByRole(\"button\", { name: \"All\" })).toBeHidden();\nawait expect(page.getByRole(\"button\", { name: \"Bought\" })).toBeHidden();\nawait expect(page.getByRole(\"link\", { name: \"Summary\" })).toBeVisible();",
+      "assertionCount": 5,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"status\\\")).toHaveText(\\\"3 items remaining (4 units)\\\");\",\"await expect(page.getByRole(\\\"button\\\", { name: \\\"To buy\\\", exact: true })).toBeChecked();\",\"await expect(page.getByRole(\\\"button\\\", { name: \\\"All\\\" })).toBeHidden();\",\"await expect(page.getByRole(\\\"button\\\", { name: \\\"Bought\\\" })).toBeHidden();\",\"await expect(page.getByRole(\\\"link\\\", { name: \\\"Summary\\\" })).toBeVisible();\"]",
+      "startsWithGoto": true
+    }
+  ],
+  "helpdesk": [
+    {
+      "index": 0,
+      "id": "T01",
+      "title": "Login with valid credentials",
+      "requirement": "R1",
+      "setup": "none",
+      "states": [
+        "S04",
+        "S01"
+      ],
+      "transition": "S04",
+      "goal": "Submit valid credentials signs in and redirects to /tickets.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"alert\")).toContainText(\"Invalid email or password\");\nawait expect(page.getByRole(\"textbox\", { name: \"Email\", exact: true })).toHaveValue(\"Sample entry text\");\n```",
+      "body": "await page.goto(\"/login\");\nawait page.getByRole(\"textbox\", { name: \"Email\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"textbox\", { name: \"Password\", exact: true }).fill(\"sample-pass-1\");\nawait page.getByRole(\"button\", { name: \"Sign in\", exact: true }).click();\nawait expect(page.getByRole(\"alert\")).toContainText(\"Invalid email or password\");\nawait expect(page.getByRole(\"textbox\", { name: \"Email\", exact: true })).toHaveValue(\"Sample entry text\");",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/login"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Email",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Password",
+          "value": "sample-pass-1"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Sign in"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/login\");\nawait page.getByRole(\"textbox\", { name: \"Email\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"textbox\", { name: \"Password\", exact: true }).fill(\"sample-pass-1\");\nawait page.getByRole(\"button\", { name: \"Sign in\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"alert\")).toContainText(\"Invalid email or password\");\nawait expect(page.getByRole(\"textbox\", { name: \"Email\", exact: true })).toHaveValue(\"Sample entry text\");",
+      "assertionCount": 2,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"alert\\\")).toContainText(\\\"Invalid email or password\\\");\",\"await expect(page.getByRole(\\\"textbox\\\", { name: \\\"Email\\\", exact: true })).toHaveValue(\\\"Sample entry text\\\");\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 1,
+      "id": "T02",
+      "title": "Sign out and redirect to login",
+      "requirement": "R2",
+      "setup": "login",
+      "states": [
+        "S02"
+      ],
+      "goal": "Click Sign out ends session and redirects to /login.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait page.getByRole('button', { name: 'Sign out' }).click();\nawait expect(page).toHaveURL('/login');\n```",
+      "body": "await page.getByRole('button', { name: 'Sign out' }).click();\nawait expect(page).toHaveURL('/login');",
+      "assertionCount": 1,
+      "assertionSignature": "[\"await expect(page).toHaveURL('/login');\"]",
+      "startsWithGoto": false
+    },
+    {
+      "index": 2,
+      "id": "T03",
+      "title": "Display global status counters",
+      "requirement": "R3",
+      "setup": "login",
+      "states": [
+        "S02"
+      ],
+      "goal": "Verify /tickets displays Open: 4, In Progress: 2, Resolved: 2 counters.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByText('Open: 4 In Progress: 2 Resolved: 2')).toBeVisible();\n```",
+      "body": "await expect(page.getByText('Open: 4 In Progress: 2 Resolved: 2')).toBeVisible();",
+      "assertionCount": 1,
+      "assertionSignature": "[\"await expect(page.getByText('Open: 4 In Progress: 2 Resolved: 2')).toBeVisible();\"]",
+      "startsWithGoto": false
+    },
+    {
+      "index": 3,
+      "id": "T04",
+      "title": "Navigate to next page",
+      "requirement": "R4",
+      "setup": "login",
+      "states": [
+        "S18",
+        "S02"
+      ],
+      "transition": "S18",
+      "goal": "Click Next navigates to page 2 showing tickets 6-8.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByText('Showing 6-8 of 8 tickets')).toBeVisible();\nawait expect(page.getByText('TK-106')).toBeVisible();\nawait expect(page.getByText('TK-107')).toBeVisible();\nawait expect(page.getByText('TK-108')).toBeVisible();\nawait expect(page.getByText('TK-101')).toBeHidden();\nawait expect(page.getByText('TK-102')).toBeHidden();\nawait expect(page.getByText('TK-103')).toBeHidden();\nawait expect(page.getByText('TK-104')).toBeHidden();\nawait expect(page.getByText('TK-105')).toBeHidden();\n```",
+      "body": "await page.getByRole(\"button\", { name: \"Next\", exact: true }).click();\nawait expect(page.getByText('Showing 6-8 of 8 tickets')).toBeVisible();\nawait expect(page.getByText('TK-106')).toBeVisible();\nawait expect(page.getByText('TK-107')).toBeVisible();\nawait expect(page.getByText('TK-108')).toBeVisible();\nawait expect(page.getByText('TK-101')).toBeHidden();\nawait expect(page.getByText('TK-102')).toBeHidden();\nawait expect(page.getByText('TK-103')).toBeHidden();\nawait expect(page.getByText('TK-104')).toBeHidden();\nawait expect(page.getByText('TK-105')).toBeHidden();",
+      "prefixSteps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Next"
+        }
+      ],
+      "prefixBody": "await page.getByRole(\"button\", { name: \"Next\", exact: true }).click();",
+      "modelBody": "await expect(page.getByText('Showing 6-8 of 8 tickets')).toBeVisible();\nawait expect(page.getByText('TK-106')).toBeVisible();\nawait expect(page.getByText('TK-107')).toBeVisible();\nawait expect(page.getByText('TK-108')).toBeVisible();\nawait expect(page.getByText('TK-101')).toBeHidden();\nawait expect(page.getByText('TK-102')).toBeHidden();\nawait expect(page.getByText('TK-103')).toBeHidden();\nawait expect(page.getByText('TK-104')).toBeHidden();\nawait expect(page.getByText('TK-105')).toBeHidden();",
+      "assertionCount": 9,
+      "assertionSignature": "[\"await expect(page.getByText('Showing 6-8 of 8 tickets')).toBeVisible();\",\"await expect(page.getByText('TK-106')).toBeVisible();\",\"await expect(page.getByText('TK-107')).toBeVisible();\",\"await expect(page.getByText('TK-108')).toBeVisible();\",\"await expect(page.getByText('TK-101')).toBeHidden();\",\"await expect(page.getByText('TK-102')).toBeHidden();\",\"await expect(page.getByText('TK-103')).toBeHidden();\",\"await expect(page.getByText('TK-104')).toBeHidden();\",\"await expect(page.getByText('TK-105')).toBeHidden();\"]",
+      "startsWithGoto": false
+    },
+    {
+      "index": 4,
+      "id": "T05",
+      "title": "Filter by status Open",
+      "requirement": "R5",
+      "setup": "login",
+      "states": [
+        "S19",
+        "S02"
+      ],
+      "transition": "S19",
+      "goal": "Select Status=Open filters list to show only open tickets.",
+      "compiled": false,
+      "rejectReason": "gate_await_required",
+      "rejectMessage": "Assertion \".toHaveAttribute()\" must be awaited",
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"combobox\", { name: \"Status\" })).toHaveAttribute(\"aria-selected\", \"true\").nth(1);\nawait expect(page.getByText(\"Open: 4 In Progress: 2 Resolved: 2\")).toBeVisible();\nawait expect(page.getByText(\"Showing 1-5 of 8 tickets\")).toBeVisible();\nawait expect(page.getByRole(\"row\", { name: \"TK-101 Printer jam on floor 2 Open\" })).toBeVisible();\nawait expect(page.getByRole(\"row\", { name: \"TK-102 VPN drops every hour Open\" })).toBeVisible();\nawait expect(page.getByRole(\"row\", { name: \"TK-103 New monitor request In Progress\" })).toBeHidden();\nawait expect(page.getByRole(\"row\", { name: \"TK-104 Email signature broken Resolved\" })).toBeHidden();\nawait expect(page.getByRole(\"row\", { name: \"TK-105 Payroll login locked Open\" })).toBeVisible();\nawait expect(page.getByRole(\"row\", { name: \"TK-106 Wifi slow in meeting room B In Progress\" })).toBeHidden();\nawait expect(page.getByRole(\"row\", { name: \"TK-107 Keyboard replacement Resolved\" })).toBeHidden();\nawait expect(page.getByRole(\"row\", { name: \"TK-108 Invoice PDF export timeout Open\" })).toBeVisible();\n```",
+      "body": null,
+      "prefixSteps": [
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Status",
+          "value": "Open"
+        }
+      ],
+      "prefixBody": "await page.getByRole(\"combobox\", { name: \"Status\", exact: true }).selectOption(\"Open\");",
+      "modelBody": "await expect(page.getByRole(\"combobox\", { name: \"Status\" })).toHaveAttribute(\"aria-selected\", \"true\").nth(1);\nawait expect(page.getByText(\"Open: 4 In Progress: 2 Resolved: 2\")).toBeVisible();\nawait expect(page.getByText(\"Showing 1-5 of 8 tickets\")).toBeVisible();\nawait expect(page.getByRole(\"row\", { name: \"TK-101 Printer jam on floor 2 Open\" })).toBeVisible();\nawait expect(page.getByRole(\"row\", { name: \"TK-102 VPN drops every hour Open\" })).toBeVisible();\nawait expect(page.getByRole(\"row\", { name: \"TK-103 New monitor request In Progress\" })).toBeHidden();\nawait expect(page.getByRole(\"row\", { name: \"TK-104 Email signature broken Resolved\" })).toBeHidden();\nawait expect(page.getByRole(\"row\", { name: \"TK-105 Payroll login locked Open\" })).toBeVisible();\nawait expect(page.getByRole(\"row\", { name: \"TK-106 Wifi slow in meeting room B In Progress\" })).toBeHidden();\nawait expect(page.getByRole(\"row\", { name: \"TK-107 Keyboard replacement Resolved\" })).toBeHidden();\nawait expect(page.getByRole(\"row\", { name: \"TK-108 Invoice PDF export timeout Open\" })).toBeVisible();"
+    },
+    {
+      "index": 5,
+      "id": "T06",
+      "title": "Sort by priority highest first",
+      "requirement": "R6",
+      "setup": "login",
+      "states": [
+        "S02"
+      ],
+      "goal": "Sort by Priority (highest first) reorders tickets Urgent before High.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait page.getByRole('combobox', { name: 'Sort' }).selectOption('Priority (highest first)');\nawait page.getByRole('button', { name: 'Apply filters' }).click();\nawait expect(page.getByRole('table').getByRole('row', { name: 'TK-102 VPN drops every hour' })).toContainText('TK-102');\nawait expect(page.getByRole('table').getByRole('row', { name: 'TK-105 Payroll login locked' })).toContainText('TK-105');\nawait expect(page.getByRole('table').getByRole('row', { name: 'TK-101 Printer jam on floor 2' })).toContainText('TK-101');\n```",
+      "body": "await page.getByRole('combobox', { name: 'Sort' }).selectOption('Priority (highest first)');\nawait page.getByRole('button', { name: 'Apply filters' }).click();\nawait expect(page.getByRole('table').getByRole('row', { name: 'TK-102 VPN drops every hour' })).toContainText('TK-102');\nawait expect(page.getByRole('table').getByRole('row', { name: 'TK-105 Payroll login locked' })).toContainText('TK-105');\nawait expect(page.getByRole('table').getByRole('row', { name: 'TK-101 Printer jam on floor 2' })).toContainText('TK-101');",
+      "assertionCount": 3,
+      "assertionSignature": "[\"await expect(page.getByRole('table').getByRole('row', { name: 'TK-102 VPN drops every hour' })).toContainText('TK-102');\",\"await expect(page.getByRole('table').getByRole('row', { name: 'TK-105 Payroll login locked' })).toContainText('TK-105');\",\"await expect(page.getByRole('table').getByRole('row', { name: 'TK-101 Printer jam on floor 2' })).toContainText('TK-101');\"]",
+      "startsWithGoto": false
+    },
+    {
+      "index": 6,
+      "id": "T07",
+      "title": "Create new ticket",
+      "requirement": "R7",
+      "setup": "login",
+      "states": [
+        "S05",
+        "S02"
+      ],
+      "transition": "S05",
+      "goal": "Click New ticket opens form to create TK-109.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"heading\", { name: \"New ticket\" })).toBeVisible();\nawait expect(page.getByLabel(\"Title\")).toBeVisible();\nawait expect(page.getByLabel(\"Description\")).toBeVisible();\nawait expect(page.getByLabel(\"Priority\")).toBeVisible();\nawait expect(page.getByLabel(\"Assignee\")).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Create ticket\" })).toBeVisible();\nawait expect(page.getByRole(\"link\", { name: \"Cancel\" })).toHaveAttribute(\"href\", \"/tickets\");\n```",
+      "body": "await page.getByRole(\"navigation\").filter({ hasText: \"Tickets\" }).first().getByRole(\"link\", { name: \"New ticket\", exact: true }).click();\nawait expect(page.getByRole(\"heading\", { name: \"New ticket\" })).toBeVisible();\nawait expect(page.getByLabel(\"Title\")).toBeVisible();\nawait expect(page.getByLabel(\"Description\")).toBeVisible();\nawait expect(page.getByLabel(\"Priority\")).toBeVisible();\nawait expect(page.getByLabel(\"Assignee\")).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Create ticket\" })).toBeVisible();\nawait expect(page.getByRole(\"link\", { name: \"Cancel\" })).toHaveAttribute(\"href\", \"/tickets\");",
+      "prefixSteps": [
+        {
+          "op": "click",
+          "role": "link",
+          "name": "New ticket",
+          "within": {
+            "role": "navigation",
+            "text": "Tickets"
+          }
+        }
+      ],
+      "prefixBody": "await page.getByRole(\"navigation\").filter({ hasText: \"Tickets\" }).first().getByRole(\"link\", { name: \"New ticket\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"heading\", { name: \"New ticket\" })).toBeVisible();\nawait expect(page.getByLabel(\"Title\")).toBeVisible();\nawait expect(page.getByLabel(\"Description\")).toBeVisible();\nawait expect(page.getByLabel(\"Priority\")).toBeVisible();\nawait expect(page.getByLabel(\"Assignee\")).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Create ticket\" })).toBeVisible();\nawait expect(page.getByRole(\"link\", { name: \"Cancel\" })).toHaveAttribute(\"href\", \"/tickets\");",
+      "assertionCount": 7,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"heading\\\", { name: \\\"New ticket\\\" })).toBeVisible();\",\"await expect(page.getByLabel(\\\"Title\\\")).toBeVisible();\",\"await expect(page.getByLabel(\\\"Description\\\")).toBeVisible();\",\"await expect(page.getByLabel(\\\"Priority\\\")).toBeVisible();\",\"await expect(page.getByLabel(\\\"Assignee\\\")).toBeVisible();\",\"await expect(page.getByRole(\\\"button\\\", { name: \\\"Create ticket\\\" })).toBeVisible();\",\"await expect(page.getByRole(\\\"link\\\", { name: \\\"Cancel\\\" })).toHaveAttribute(\\\"href\\\", \\\"/tickets\\\");\"]",
+      "startsWithGoto": false
+    },
+    {
+      "index": 7,
+      "id": "T08",
+      "title": "Validate empty title field",
+      "requirement": "R8",
+      "setup": "login",
+      "states": [
+        "S05"
+      ],
+      "goal": "Submit empty title shows alert 'Title is required'.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait page.goto('/tickets/new');\nawait page.getByLabel('Title').fill('');\nawait page.getByRole('button', { name: 'Create ticket' }).click();\nawait expect(page.getByRole('alert')).toContainText('Title is required');\n```",
+      "body": "await page.goto('/tickets/new');\nawait page.getByLabel('Title').fill('');\nawait page.getByRole('button', { name: 'Create ticket' }).click();\nawait expect(page.getByRole('alert')).toContainText('Title is required');",
+      "assertionCount": 1,
+      "assertionSignature": "[\"await expect(page.getByRole('alert')).toContainText('Title is required');\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 8,
+      "id": "T09",
+      "title": "Confirm delete ticket",
+      "requirement": "R10",
+      "setup": "login",
+      "states": [
+        "S17",
+        "S06"
+      ],
+      "transition": "S17",
+      "goal": "Click Delete opens Confirm delete modal dialog.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"dialog\")).toBeVisible();\nawait expect(page.getByRole(\"heading\", { name: \"Confirm delete\" })).toBeVisible();\nawait expect(page.getByText(\"Delete ticket TK-101: Printer jam on floor 2?\")).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Cancel\" })).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Confirm\" })).toBeVisible();\n```",
+      "body": "await page.getByRole(\"row\").filter({ hasText: \"TK-101\" }).first().getByRole(\"button\", { name: \"Delete\", exact: true }).click();\nawait expect(page.getByRole(\"dialog\")).toBeVisible();\nawait expect(page.getByRole(\"heading\", { name: \"Confirm delete\" })).toBeVisible();\nawait expect(page.getByText(\"Delete ticket TK-101: Printer jam on floor 2?\")).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Cancel\" })).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Confirm\" })).toBeVisible();",
+      "prefixSteps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Delete",
+          "within": {
+            "role": "row",
+            "text": "TK-101"
+          }
+        }
+      ],
+      "prefixBody": "await page.getByRole(\"row\").filter({ hasText: \"TK-101\" }).first().getByRole(\"button\", { name: \"Delete\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"dialog\")).toBeVisible();\nawait expect(page.getByRole(\"heading\", { name: \"Confirm delete\" })).toBeVisible();\nawait expect(page.getByText(\"Delete ticket TK-101: Printer jam on floor 2?\")).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Cancel\" })).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Confirm\" })).toBeVisible();",
+      "assertionCount": 5,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"dialog\\\")).toBeVisible();\",\"await expect(page.getByRole(\\\"heading\\\", { name: \\\"Confirm delete\\\" })).toBeVisible();\",\"await expect(page.getByText(\\\"Delete ticket TK-101: Printer jam on floor 2?\\\")).toBeVisible();\",\"await expect(page.getByRole(\\\"button\\\", { name: \\\"Cancel\\\" })).toBeVisible();\",\"await expect(page.getByRole(\\\"button\\\", { name: \\\"Confirm\\\" })).toBeVisible();\"]",
+      "startsWithGoto": false
+    },
+    {
+      "index": 9,
+      "id": "T10",
+      "title": "Resolve ticket without note",
+      "requirement": "R9",
+      "setup": "login",
+      "states": [
+        "S07"
+      ],
+      "goal": "Change status to Resolved without note fails validation.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait page.goto('/tickets/TK-101/edit');\nawait page.getByRole('combobox', { name: 'Status' }).selectOption('Resolved');\nawait page.getByRole('button', { name: 'Save changes' }).click();\nawait expect(page.getByRole('alert')).toContainText('Resolution note is required when resolving a ticket');\n```",
+      "body": "await page.goto('/tickets/TK-101/edit');\nawait page.getByRole('combobox', { name: 'Status' }).selectOption('Resolved');\nawait page.getByRole('button', { name: 'Save changes' }).click();\nawait expect(page.getByRole('alert')).toContainText('Resolution note is required when resolving a ticket');",
+      "assertionCount": 1,
+      "assertionSignature": "[\"await expect(page.getByRole('alert')).toContainText('Resolution note is required when resolving a ticket');\"]",
+      "startsWithGoto": true
+    }
+  ],
+  "klinik": [
+    {
+      "index": 0,
+      "id": "T01",
+      "title": "Default Indonesian Locale",
+      "requirement": "R1",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Verify fresh session shows Indonesian locale, seeded appointments KL-201 to KL-203, and counter '3 janji temu aktif'.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait page.goto('/');\nawait expect(page.getByRole('heading', { name: 'Daftar Janji Temu' })).toBeVisible();\nawait expect(page.getByRole('status')).toContainText('3 janji temu aktif');\nawait expect(page.getByRole('button', { name: 'Bahasa Indonesia' })).toBeEnabled();\nawait expect(page.getByText('KL-201')).toBeVisible();\nawait expect(page.getByText('KL-202')).toBeVisible();\nawait expect(page.getByText('KL-203')).toBeVisible();\n```",
+      "body": "await page.goto('/');\nawait expect(page.getByRole('heading', { name: 'Daftar Janji Temu' })).toBeVisible();\nawait expect(page.getByRole('status')).toContainText('3 janji temu aktif');\nawait expect(page.getByRole('button', { name: 'Bahasa Indonesia' })).toBeEnabled();\nawait expect(page.getByText('KL-201')).toBeVisible();\nawait expect(page.getByText('KL-202')).toBeVisible();\nawait expect(page.getByText('KL-203')).toBeVisible();",
+      "assertionCount": 6,
+      "assertionSignature": "[\"await expect(page.getByRole('heading', { name: 'Daftar Janji Temu' })).toBeVisible();\",\"await expect(page.getByRole('status')).toContainText('3 janji temu aktif');\",\"await expect(page.getByRole('button', { name: 'Bahasa Indonesia' })).toBeEnabled();\",\"await expect(page.getByText('KL-201')).toBeVisible();\",\"await expect(page.getByText('KL-202')).toBeVisible();\",\"await expect(page.getByText('KL-203')).toBeVisible();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 1,
+      "id": "T02",
+      "title": "Language Switcher Persistence",
+      "requirement": "R2",
+      "setup": "none",
+      "states": [
+        "S13",
+        "S01"
+      ],
+      "transition": "S13",
+      "goal": "Click 'English' to switch locale, verify UI updates to English labels and persists across reloads.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"heading\", { name: \"Book Appointment\", exact: true })).toBeVisible();\nawait expect(page.getByRole(\"textbox\", { name: \"Patient Name\" })).toBeVisible();\nawait expect(page.getByRole(\"combobox\", { name: \"Department\" })).toBeVisible();\nawait expect(page.getByRole(\"combobox\", { name: \"Time Slot\" })).toBeVisible();\nawait expect(page.getByRole(\"link\", { name: \"Appointments\", exact: true })).toBeVisible();\n```",
+      "body": "await page.goto(\"/book\");\nawait page.getByRole(\"button\", { name: \"English\", exact: true }).click();\nawait expect(page.getByRole(\"heading\", { name: \"Book Appointment\", exact: true })).toBeVisible();\nawait expect(page.getByRole(\"textbox\", { name: \"Patient Name\" })).toBeVisible();\nawait expect(page.getByRole(\"combobox\", { name: \"Department\" })).toBeVisible();\nawait expect(page.getByRole(\"combobox\", { name: \"Time Slot\" })).toBeVisible();\nawait expect(page.getByRole(\"link\", { name: \"Appointments\", exact: true })).toBeVisible();",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/book"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "English"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/book\");\nawait page.getByRole(\"button\", { name: \"English\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"heading\", { name: \"Book Appointment\", exact: true })).toBeVisible();\nawait expect(page.getByRole(\"textbox\", { name: \"Patient Name\" })).toBeVisible();\nawait expect(page.getByRole(\"combobox\", { name: \"Department\" })).toBeVisible();\nawait expect(page.getByRole(\"combobox\", { name: \"Time Slot\" })).toBeVisible();\nawait expect(page.getByRole(\"link\", { name: \"Appointments\", exact: true })).toBeVisible();",
+      "startsWithGoto": true,
+      "assertionCount": 5,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"heading\\\", { name: \\\"Book Appointment\\\", exact: true })).toBeVisible();\",\"await expect(page.getByRole(\\\"textbox\\\", { name: \\\"Patient Name\\\" })).toBeVisible();\",\"await expect(page.getByRole(\\\"combobox\\\", { name: \\\"Department\\\" })).toBeVisible();\",\"await expect(page.getByRole(\\\"combobox\\\", { name: \\\"Time Slot\\\" })).toBeVisible();\",\"await expect(page.getByRole(\\\"link\\\", { name: \\\"Appointments\\\", exact: true })).toBeVisible();\"]"
+    },
+    {
+      "index": 2,
+      "id": "T03",
+      "title": "Localized Date Formatting",
+      "requirement": "R3",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Verify dates render as localized formats (e.g., '2 Desember 2026' in Indonesian).",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait page.goto('/');\nawait expect(page.getByRole('cell', { name: '2 Desember 2026' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: '5 Desember 2026' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: '10 Desember 2026' })).toBeVisible();\nawait page.getByRole('button', { name: 'Bahasa Melayu' }).click();\nawait expect(page.getByRole('cell', { name: '2 Disember 2026' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: '5 Disember 2026' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: '10 Disember 2026' })).toBeVisible();\nawait page.getByRole('button', { name: 'English' }).click();\nawait expect(page.getByRole('cell', { name: 'December 2, 2026' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: 'December 5, 2026' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: 'December 10, 2026' })).toBeVisible();\n```",
+      "body": "await page.goto('/');\nawait expect(page.getByRole('cell', { name: '2 Desember 2026' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: '5 Desember 2026' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: '10 Desember 2026' })).toBeVisible();\nawait page.getByRole('button', { name: 'Bahasa Melayu' }).click();\nawait expect(page.getByRole('cell', { name: '2 Disember 2026' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: '5 Disember 2026' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: '10 Disember 2026' })).toBeVisible();\nawait page.getByRole('button', { name: 'English' }).click();\nawait expect(page.getByRole('cell', { name: 'December 2, 2026' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: 'December 5, 2026' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: 'December 10, 2026' })).toBeVisible();",
+      "assertionCount": 9,
+      "assertionSignature": "[\"await expect(page.getByRole('cell', { name: '2 Desember 2026' })).toBeVisible();\",\"await expect(page.getByRole('cell', { name: '5 Desember 2026' })).toBeVisible();\",\"await expect(page.getByRole('cell', { name: '10 Desember 2026' })).toBeVisible();\",\"await expect(page.getByRole('cell', { name: '2 Disember 2026' })).toBeVisible();\",\"await expect(page.getByRole('cell', { name: '5 Disember 2026' })).toBeVisible();\",\"await expect(page.getByRole('cell', { name: '10 Disember 2026' })).toBeVisible();\",\"await expect(page.getByRole('cell', { name: 'December 2, 2026' })).toBeVisible();\",\"await expect(page.getByRole('cell', { name: 'December 5, 2026' })).toBeVisible();\",\"await expect(page.getByRole('cell', { name: 'December 10, 2026' })).toBeVisible();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 3,
+      "id": "T04",
+      "title": "Top Navigation Switching",
+      "requirement": "R4",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Click 'Buat Janji Temu' to navigate to /book, verify localized link names and selected language persist.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait page.goto('/');\nawait page.getByRole('link', { name: 'Buat Janji Temu' }).click();\nawait expect(page).toHaveURL('/book');\nawait expect(page.getByRole('heading', { name: 'Buat Janji Temu' })).toBeVisible();\nawait expect(page.getByRole('button', { name: 'Bahasa Indonesia' })).toBeVisible();\nawait expect(page.getByRole('button', { name: 'Bahasa Melayu' })).toBeVisible();\nawait expect(page.getByRole('button', { name: 'English' })).toBeVisible();\n```",
+      "body": "await page.goto('/');\nawait page.getByRole('link', { name: 'Buat Janji Temu' }).click();\nawait expect(page).toHaveURL('/book');\nawait expect(page.getByRole('heading', { name: 'Buat Janji Temu' })).toBeVisible();\nawait expect(page.getByRole('button', { name: 'Bahasa Indonesia' })).toBeVisible();\nawait expect(page.getByRole('button', { name: 'Bahasa Melayu' })).toBeVisible();\nawait expect(page.getByRole('button', { name: 'English' })).toBeVisible();",
+      "assertionCount": 5,
+      "assertionSignature": "[\"await expect(page).toHaveURL('/book');\",\"await expect(page.getByRole('heading', { name: 'Buat Janji Temu' })).toBeVisible();\",\"await expect(page.getByRole('button', { name: 'Bahasa Indonesia' })).toBeVisible();\",\"await expect(page.getByRole('button', { name: 'Bahasa Melayu' })).toBeVisible();\",\"await expect(page.getByRole('button', { name: 'English' })).toBeVisible();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 4,
+      "id": "T05",
+      "title": "Book Appointment Success",
+      "requirement": "R5",
+      "setup": "none",
+      "states": [
+        "S21",
+        "S02"
+      ],
+      "transition": "S21",
+      "goal": "Fill valid form and submit, verify new appointment KL-204 created, redirect to /, and counter updates.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"alert\")).toContainText(\"Nomor telepon harus berisi 8 sampai 15 angka\");\nawait expect(page.getByRole(\"textbox\", { name: \"Nomor Telepon\", exact: true })).toHaveValue(\"Sample entry text\");\nawait expect(page.getByRole(\"textbox\", { name: \"Nama Pasien\", exact: true })).toHaveValue(\"Sample entry text\");\nawait expect(page.getByRole(\"textbox\", { name: \"Keluhan\", exact: true })).toHaveValue(\"Sample description text\");\n```",
+      "body": "await page.goto(\"/book\");\nawait page.getByRole(\"textbox\", { name: \"Nama Pasien\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"textbox\", { name: \"Nomor Telepon\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"combobox\", { name: \"Poli\", exact: true }).selectOption(\"dental\");\nawait page.getByRole(\"textbox\", { name: \"Tanggal\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"combobox\", { name: \"Jam Kunjungan\", exact: true }).selectOption(\"10:00\");\nawait page.getByRole(\"textbox\", { name: \"Keluhan\", exact: true }).fill(\"Sample description text\");\nawait page.getByRole(\"button\", { name: \"Simpan Janji Temu\", exact: true }).click();\nawait expect(page.getByRole(\"alert\")).toContainText(\"Nomor telepon harus berisi 8 sampai 15 angka\");\nawait expect(page.getByRole(\"textbox\", { name: \"Nomor Telepon\", exact: true })).toHaveValue(\"Sample entry text\");\nawait expect(page.getByRole(\"textbox\", { name: \"Nama Pasien\", exact: true })).toHaveValue(\"Sample entry text\");\nawait expect(page.getByRole(\"textbox\", { name: \"Keluhan\", exact: true })).toHaveValue(\"Sample description text\");",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/book"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nama Pasien",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nomor Telepon",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Poli",
+          "value": "dental"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Tanggal",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Jam Kunjungan",
+          "value": "10:00"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Keluhan",
+          "value": "Sample description text"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Simpan Janji Temu"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/book\");\nawait page.getByRole(\"textbox\", { name: \"Nama Pasien\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"textbox\", { name: \"Nomor Telepon\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"combobox\", { name: \"Poli\", exact: true }).selectOption(\"dental\");\nawait page.getByRole(\"textbox\", { name: \"Tanggal\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"combobox\", { name: \"Jam Kunjungan\", exact: true }).selectOption(\"10:00\");\nawait page.getByRole(\"textbox\", { name: \"Keluhan\", exact: true }).fill(\"Sample description text\");\nawait page.getByRole(\"button\", { name: \"Simpan Janji Temu\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"alert\")).toContainText(\"Nomor telepon harus berisi 8 sampai 15 angka\");\nawait expect(page.getByRole(\"textbox\", { name: \"Nomor Telepon\", exact: true })).toHaveValue(\"Sample entry text\");\nawait expect(page.getByRole(\"textbox\", { name: \"Nama Pasien\", exact: true })).toHaveValue(\"Sample entry text\");\nawait expect(page.getByRole(\"textbox\", { name: \"Keluhan\", exact: true })).toHaveValue(\"Sample description text\");",
+      "assertionCount": 4,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"alert\\\")).toContainText(\\\"Nomor telepon harus berisi 8 sampai 15 angka\\\");\",\"await expect(page.getByRole(\\\"textbox\\\", { name: \\\"Nomor Telepon\\\", exact: true })).toHaveValue(\\\"Sample entry text\\\");\",\"await expect(page.getByRole(\\\"textbox\\\", { name: \\\"Nama Pasien\\\", exact: true })).toHaveValue(\\\"Sample entry text\\\");\",\"await expect(page.getByRole(\\\"textbox\\\", { name: \\\"Keluhan\\\", exact: true })).toHaveValue(\\\"Sample description text\\\");\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 5,
+      "id": "T06",
+      "title": "Name Field Validation",
+      "requirement": "R6",
+      "setup": "none",
+      "states": [
+        "S14",
+        "S02"
+      ],
+      "transition": "S14",
+      "goal": "Submit empty name, verify alert 'Nama pasien wajib diisi' appears and inputs are preserved.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"alert\")).toContainText(\"Nama pasien wajib diisi\");\nawait expect(page.getByRole(\"textbox\", { name: \"Nama Pasien\" })).toBeVisible();\nawait expect(page.getByRole(\"textbox\", { name: \"Nomor Telepon\" })).toBeVisible();\nawait expect(page.getByRole(\"textbox\", { name: \"Keluhan\" })).toBeVisible();\n```",
+      "body": "await page.goto(\"/book\");\nawait page.getByRole(\"button\", { name: \"Simpan Janji Temu\", exact: true }).click();\nawait expect(page.getByRole(\"alert\")).toContainText(\"Nama pasien wajib diisi\");\nawait expect(page.getByRole(\"textbox\", { name: \"Nama Pasien\" })).toBeVisible();\nawait expect(page.getByRole(\"textbox\", { name: \"Nomor Telepon\" })).toBeVisible();\nawait expect(page.getByRole(\"textbox\", { name: \"Keluhan\" })).toBeVisible();",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/book"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Simpan Janji Temu"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/book\");\nawait page.getByRole(\"button\", { name: \"Simpan Janji Temu\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"alert\")).toContainText(\"Nama pasien wajib diisi\");\nawait expect(page.getByRole(\"textbox\", { name: \"Nama Pasien\" })).toBeVisible();\nawait expect(page.getByRole(\"textbox\", { name: \"Nomor Telepon\" })).toBeVisible();\nawait expect(page.getByRole(\"textbox\", { name: \"Keluhan\" })).toBeVisible();",
+      "assertionCount": 4,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"alert\\\")).toContainText(\\\"Nama pasien wajib diisi\\\");\",\"await expect(page.getByRole(\\\"textbox\\\", { name: \\\"Nama Pasien\\\" })).toBeVisible();\",\"await expect(page.getByRole(\\\"textbox\\\", { name: \\\"Nomor Telepon\\\" })).toBeVisible();\",\"await expect(page.getByRole(\\\"textbox\\\", { name: \\\"Keluhan\\\" })).toBeVisible();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 6,
+      "id": "T07",
+      "title": "Phone Number Validation",
+      "requirement": "R7",
+      "setup": "none",
+      "states": [
+        "S21",
+        "S02"
+      ],
+      "transition": "S21",
+      "goal": "Submit with invalid phone, verify alert 'Nomor telepon harus berisi 8 sampai 15 angka' appears.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"alert\")).toContainText(\"Nomor telepon harus berisi 8 sampai 15 angka\");\nawait expect(page.getByRole(\"textbox\", { name: \"Nomor Telepon\", exact: true })).toHaveValue(\"Sample entry text\");\nawait expect(page.getByRole(\"combobox\", { name: \"Poli\", exact: true })).toHaveValue(\"Poli Gigi\");\nawait expect(page.getByRole(\"button\", { name: \"Simpan Janji Temu\", exact: true })).toBeDisabled();\n```",
+      "body": "await page.goto(\"/book\");\nawait page.getByRole(\"textbox\", { name: \"Nama Pasien\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"textbox\", { name: \"Nomor Telepon\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"combobox\", { name: \"Poli\", exact: true }).selectOption(\"dental\");\nawait page.getByRole(\"textbox\", { name: \"Tanggal\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"combobox\", { name: \"Jam Kunjungan\", exact: true }).selectOption(\"10:00\");\nawait page.getByRole(\"textbox\", { name: \"Keluhan\", exact: true }).fill(\"Sample description text\");\nawait page.getByRole(\"button\", { name: \"Simpan Janji Temu\", exact: true }).click();\nawait expect(page.getByRole(\"alert\")).toContainText(\"Nomor telepon harus berisi 8 sampai 15 angka\");\nawait expect(page.getByRole(\"textbox\", { name: \"Nomor Telepon\", exact: true })).toHaveValue(\"Sample entry text\");\nawait expect(page.getByRole(\"combobox\", { name: \"Poli\", exact: true })).toHaveValue(\"Poli Gigi\");\nawait expect(page.getByRole(\"button\", { name: \"Simpan Janji Temu\", exact: true })).toBeDisabled();",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/book"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nama Pasien",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nomor Telepon",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Poli",
+          "value": "dental"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Tanggal",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Jam Kunjungan",
+          "value": "10:00"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Keluhan",
+          "value": "Sample description text"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Simpan Janji Temu"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/book\");\nawait page.getByRole(\"textbox\", { name: \"Nama Pasien\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"textbox\", { name: \"Nomor Telepon\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"combobox\", { name: \"Poli\", exact: true }).selectOption(\"dental\");\nawait page.getByRole(\"textbox\", { name: \"Tanggal\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"combobox\", { name: \"Jam Kunjungan\", exact: true }).selectOption(\"10:00\");\nawait page.getByRole(\"textbox\", { name: \"Keluhan\", exact: true }).fill(\"Sample description text\");\nawait page.getByRole(\"button\", { name: \"Simpan Janji Temu\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"alert\")).toContainText(\"Nomor telepon harus berisi 8 sampai 15 angka\");\nawait expect(page.getByRole(\"textbox\", { name: \"Nomor Telepon\", exact: true })).toHaveValue(\"Sample entry text\");\nawait expect(page.getByRole(\"combobox\", { name: \"Poli\", exact: true })).toHaveValue(\"Poli Gigi\");\nawait expect(page.getByRole(\"button\", { name: \"Simpan Janji Temu\", exact: true })).toBeDisabled();",
+      "assertionCount": 4,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"alert\\\")).toContainText(\\\"Nomor telepon harus berisi 8 sampai 15 angka\\\");\",\"await expect(page.getByRole(\\\"textbox\\\", { name: \\\"Nomor Telepon\\\", exact: true })).toHaveValue(\\\"Sample entry text\\\");\",\"await expect(page.getByRole(\\\"combobox\\\", { name: \\\"Poli\\\", exact: true })).toHaveValue(\\\"Poli Gigi\\\");\",\"await expect(page.getByRole(\\\"button\\\", { name: \\\"Simpan Janji Temu\\\", exact: true })).toBeDisabled();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 7,
+      "id": "T08",
+      "title": "Date Boundary Validation",
+      "requirement": "R8",
+      "setup": "none",
+      "states": [
+        "S21",
+        "S02"
+      ],
+      "transition": "S21",
+      "goal": "Submit with date outside range, verify alert 'Tanggal kunjungan tidak valid' appears.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"alert\")).toContainText(\"Nomor telepon harus berisi 8 sampai 15 angka\");\nawait expect(page.getByRole(\"textbox\", { name: \"Nomor Telepon\", exact: true })).toHaveValue(\"Sample entry text\");\nawait expect(page.getByRole(\"textbox\", { name: \"Nama Pasien\", exact: true })).toHaveValue(\"Sample entry text\");\nawait expect(page.getByRole(\"textbox\", { name: \"Keluhan\", exact: true })).toHaveValue(\"Sample description text\");\n```",
+      "body": "await page.goto(\"/book\");\nawait page.getByRole(\"textbox\", { name: \"Nama Pasien\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"textbox\", { name: \"Nomor Telepon\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"combobox\", { name: \"Poli\", exact: true }).selectOption(\"dental\");\nawait page.getByRole(\"textbox\", { name: \"Tanggal\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"combobox\", { name: \"Jam Kunjungan\", exact: true }).selectOption(\"10:00\");\nawait page.getByRole(\"textbox\", { name: \"Keluhan\", exact: true }).fill(\"Sample description text\");\nawait page.getByRole(\"button\", { name: \"Simpan Janji Temu\", exact: true }).click();\nawait expect(page.getByRole(\"alert\")).toContainText(\"Nomor telepon harus berisi 8 sampai 15 angka\");\nawait expect(page.getByRole(\"textbox\", { name: \"Nomor Telepon\", exact: true })).toHaveValue(\"Sample entry text\");\nawait expect(page.getByRole(\"textbox\", { name: \"Nama Pasien\", exact: true })).toHaveValue(\"Sample entry text\");\nawait expect(page.getByRole(\"textbox\", { name: \"Keluhan\", exact: true })).toHaveValue(\"Sample description text\");",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/book"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nama Pasien",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nomor Telepon",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Poli",
+          "value": "dental"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Tanggal",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Jam Kunjungan",
+          "value": "10:00"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Keluhan",
+          "value": "Sample description text"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Simpan Janji Temu"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/book\");\nawait page.getByRole(\"textbox\", { name: \"Nama Pasien\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"textbox\", { name: \"Nomor Telepon\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"combobox\", { name: \"Poli\", exact: true }).selectOption(\"dental\");\nawait page.getByRole(\"textbox\", { name: \"Tanggal\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"combobox\", { name: \"Jam Kunjungan\", exact: true }).selectOption(\"10:00\");\nawait page.getByRole(\"textbox\", { name: \"Keluhan\", exact: true }).fill(\"Sample description text\");\nawait page.getByRole(\"button\", { name: \"Simpan Janji Temu\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"alert\")).toContainText(\"Nomor telepon harus berisi 8 sampai 15 angka\");\nawait expect(page.getByRole(\"textbox\", { name: \"Nomor Telepon\", exact: true })).toHaveValue(\"Sample entry text\");\nawait expect(page.getByRole(\"textbox\", { name: \"Nama Pasien\", exact: true })).toHaveValue(\"Sample entry text\");\nawait expect(page.getByRole(\"textbox\", { name: \"Keluhan\", exact: true })).toHaveValue(\"Sample description text\");",
+      "assertionCount": 4,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"alert\\\")).toContainText(\\\"Nomor telepon harus berisi 8 sampai 15 angka\\\");\",\"await expect(page.getByRole(\\\"textbox\\\", { name: \\\"Nomor Telepon\\\", exact: true })).toHaveValue(\\\"Sample entry text\\\");\",\"await expect(page.getByRole(\\\"textbox\\\", { name: \\\"Nama Pasien\\\", exact: true })).toHaveValue(\\\"Sample entry text\\\");\",\"await expect(page.getByRole(\\\"textbox\\\", { name: \\\"Keluhan\\\", exact: true })).toHaveValue(\\\"Sample description text\\\");\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 8,
+      "id": "T09",
+      "title": "Department Filtering",
+      "requirement": "R10",
+      "setup": "none",
+      "states": [
+        "S08",
+        "S01"
+      ],
+      "transition": "S08",
+      "goal": "Filter by 'dental' department, verify only KL-202 remains or 'Tidak ada janji temu yang cocok' if none.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"status\")).toContainText(\"3 janji temu aktif\");\nawait expect(page.getByRole(\"rowgroup\").first().getByRole(\"cell\", { name: \"Poli Gigi\" })).toBeVisible();\nawait expect(page.getByRole(\"rowgroup\").first().getByRole(\"cell\", { name: \"Poli Umum\" })).toBeHidden();\nawait expect(page.getByRole(\"rowgroup\").first().getByRole(\"cell\", { name: \"Poli Anak\" })).toBeHidden();\n```",
+      "body": "await page.goto(\"/\");\nawait page.getByRole(\"combobox\", { name: \"Filter Poli\", exact: true }).selectOption(\"dental\");\nawait expect(page.getByRole(\"status\")).toContainText(\"3 janji temu aktif\");\nawait expect(page.getByRole(\"rowgroup\").first().getByRole(\"cell\", { name: \"Poli Gigi\" })).toBeVisible();\nawait expect(page.getByRole(\"rowgroup\").first().getByRole(\"cell\", { name: \"Poli Umum\" })).toBeHidden();\nawait expect(page.getByRole(\"rowgroup\").first().getByRole(\"cell\", { name: \"Poli Anak\" })).toBeHidden();",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Filter Poli",
+          "value": "dental"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"combobox\", { name: \"Filter Poli\", exact: true }).selectOption(\"dental\");",
+      "modelBody": "await expect(page.getByRole(\"status\")).toContainText(\"3 janji temu aktif\");\nawait expect(page.getByRole(\"rowgroup\").first().getByRole(\"cell\", { name: \"Poli Gigi\" })).toBeVisible();\nawait expect(page.getByRole(\"rowgroup\").first().getByRole(\"cell\", { name: \"Poli Umum\" })).toBeHidden();\nawait expect(page.getByRole(\"rowgroup\").first().getByRole(\"cell\", { name: \"Poli Anak\" })).toBeHidden();",
+      "assertionCount": 4,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"status\\\")).toContainText(\\\"3 janji temu aktif\\\");\",\"await expect(page.getByRole(\\\"rowgroup\\\").first().getByRole(\\\"cell\\\", { name: \\\"Poli Gigi\\\" })).toBeVisible();\",\"await expect(page.getByRole(\\\"rowgroup\\\").first().getByRole(\\\"cell\\\", { name: \\\"Poli Umum\\\" })).toBeHidden();\",\"await expect(page.getByRole(\\\"rowgroup\\\").first().getByRole(\\\"cell\\\", { name: \\\"Poli Anak\\\" })).toBeHidden();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 9,
+      "id": "T10",
+      "title": "Cancel Appointment Confirmation",
+      "requirement": "R11",
+      "setup": "none",
+      "states": [
+        "S06"
+      ],
+      "transition": "S06",
+      "goal": "Click cancel on row, verify modal 'Konfirmasi Pembatalan' opens with back/confirm buttons.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"dialog\")).toBeVisible();\nawait expect(page.getByRole(\"dialog\").getByRole(\"heading\", { level: 2 })).toHaveText(\"Konfirmasi Pembatalan\");\nawait expect(page.getByRole(\"dialog\").getByText(\"Batalkan janji temu KL-201 atas nama Siti Rahayu?\")).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Kembali\" })).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Ya, Batalkan\" })).toBeVisible();\n```",
+      "body": "await page.goto(\"/\");\nawait page.getByRole(\"row\").filter({ hasText: \"KL-201\" }).first().getByRole(\"button\", { name: \"Batalkan\", exact: true }).click();\nawait expect(page.getByRole(\"dialog\")).toBeVisible();\nawait expect(page.getByRole(\"dialog\").getByRole(\"heading\", { level: 2 })).toHaveText(\"Konfirmasi Pembatalan\");\nawait expect(page.getByRole(\"dialog\").getByText(\"Batalkan janji temu KL-201 atas nama Siti Rahayu?\")).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Kembali\" })).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Ya, Batalkan\" })).toBeVisible();",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Batalkan",
+          "within": {
+            "role": "row",
+            "text": "KL-201"
+          }
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"row\").filter({ hasText: \"KL-201\" }).first().getByRole(\"button\", { name: \"Batalkan\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"dialog\")).toBeVisible();\nawait expect(page.getByRole(\"dialog\").getByRole(\"heading\", { level: 2 })).toHaveText(\"Konfirmasi Pembatalan\");\nawait expect(page.getByRole(\"dialog\").getByText(\"Batalkan janji temu KL-201 atas nama Siti Rahayu?\")).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Kembali\" })).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Ya, Batalkan\" })).toBeVisible();",
+      "assertionCount": 5,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"dialog\\\")).toBeVisible();\",\"await expect(page.getByRole(\\\"dialog\\\").getByRole(\\\"heading\\\", { level: 2 })).toHaveText(\\\"Konfirmasi Pembatalan\\\");\",\"await expect(page.getByRole(\\\"dialog\\\").getByText(\\\"Batalkan janji temu KL-201 atas nama Siti Rahayu?\\\")).toBeVisible();\",\"await expect(page.getByRole(\\\"button\\\", { name: \\\"Kembali\\\" })).toBeVisible();\",\"await expect(page.getByRole(\\\"button\\\", { name: \\\"Ya, Batalkan\\\" })).toBeVisible();\"]",
+      "startsWithGoto": true
+    }
+  ],
+  "kedai": [
+    {
+      "index": 0,
+      "id": "T01",
+      "title": "Verify product catalog display",
+      "requirement": "R1",
+      "setup": "none",
+      "states": [
+        "S05",
+        "S01"
+      ],
+      "transition": "S05",
+      "goal": "Shop page shows 8 products with name, category, price, cart count 0, and navigation links.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"heading\", { name: \"Shop\" })).toBeVisible();\nawait expect(page.getByRole(\"link\", { name: \"Shop\" })).toHaveAttribute(\"href\", \"/\");\nawait expect(page.getByRole(\"link\", { name: \"Cart\" })).toHaveAttribute(\"href\", \"/cart\");\nawait expect(page.getByRole(\"link\", { name: \"Orders\" })).toHaveAttribute(\"href\", \"/orders\");\nawait expect(page.getByText(\"Cart items: 0\")).toBeVisible();\nawait expect(page.getByRole(\"cell\", { name: \"Kopi O Tin\" })).toBeVisible();\nawait expect(page.getByRole(\"cell\", { name: \"Drinks\" })).toHaveCount(3);\nawait expect(page.getByRole(\"cell\", { name: \"RM 12.50\" })).toBeVisible();\nawait expect(page.getByRole(\"cell\", { name: \"P01\" })).toBeVisible();\nawait expect(page.getByRole(\"cell\", { name: \"P08\" })).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Add to cart\" })).toHaveCount(8);\n```",
+      "body": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"Apply filters\", exact: true }).click();\nawait expect(page.getByRole(\"heading\", { name: \"Shop\" })).toBeVisible();\nawait expect(page.getByRole(\"link\", { name: \"Shop\" })).toHaveAttribute(\"href\", \"/\");\nawait expect(page.getByRole(\"link\", { name: \"Cart\" })).toHaveAttribute(\"href\", \"/cart\");\nawait expect(page.getByRole(\"link\", { name: \"Orders\" })).toHaveAttribute(\"href\", \"/orders\");\nawait expect(page.getByText(\"Cart items: 0\")).toBeVisible();\nawait expect(page.getByRole(\"cell\", { name: \"Kopi O Tin\" })).toBeVisible();\nawait expect(page.getByRole(\"cell\", { name: \"Drinks\" })).toHaveCount(3);\nawait expect(page.getByRole(\"cell\", { name: \"RM 12.50\" })).toBeVisible();\nawait expect(page.getByRole(\"cell\", { name: \"P01\" })).toBeVisible();\nawait expect(page.getByRole(\"cell\", { name: \"P08\" })).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Add to cart\" })).toHaveCount(8);",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Apply filters"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"button\", { name: \"Apply filters\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"heading\", { name: \"Shop\" })).toBeVisible();\nawait expect(page.getByRole(\"link\", { name: \"Shop\" })).toHaveAttribute(\"href\", \"/\");\nawait expect(page.getByRole(\"link\", { name: \"Cart\" })).toHaveAttribute(\"href\", \"/cart\");\nawait expect(page.getByRole(\"link\", { name: \"Orders\" })).toHaveAttribute(\"href\", \"/orders\");\nawait expect(page.getByText(\"Cart items: 0\")).toBeVisible();\nawait expect(page.getByRole(\"cell\", { name: \"Kopi O Tin\" })).toBeVisible();\nawait expect(page.getByRole(\"cell\", { name: \"Drinks\" })).toHaveCount(3);\nawait expect(page.getByRole(\"cell\", { name: \"RM 12.50\" })).toBeVisible();\nawait expect(page.getByRole(\"cell\", { name: \"P01\" })).toBeVisible();\nawait expect(page.getByRole(\"cell\", { name: \"P08\" })).toBeVisible();\nawait expect(page.getByRole(\"button\", { name: \"Add to cart\" })).toHaveCount(8);",
+      "assertionCount": 11,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"heading\\\", { name: \\\"Shop\\\" })).toBeVisible();\",\"await expect(page.getByRole(\\\"link\\\", { name: \\\"Shop\\\" })).toHaveAttribute(\\\"href\\\", \\\"/\\\");\",\"await expect(page.getByRole(\\\"link\\\", { name: \\\"Cart\\\" })).toHaveAttribute(\\\"href\\\", \\\"/cart\\\");\",\"await expect(page.getByRole(\\\"link\\\", { name: \\\"Orders\\\" })).toHaveAttribute(\\\"href\\\", \\\"/orders\\\");\",\"await expect(page.getByText(\\\"Cart items: 0\\\")).toBeVisible();\",\"await expect(page.getByRole(\\\"cell\\\", { name: \\\"Kopi O Tin\\\" })).toBeVisible();\",\"await expect(page.getByRole(\\\"cell\\\", { name: \\\"Drinks\\\" })).toHaveCount(3);\",\"await expect(page.getByRole(\\\"cell\\\", { name: \\\"RM 12.50\\\" })).toBeVisible();\",\"await expect(page.getByRole(\\\"cell\\\", { name: \\\"P01\\\" })).toBeVisible();\",\"await expect(page.getByRole(\\\"cell\\\", { name: \\\"P08\\\" })).toBeVisible();\",\"await expect(page.getByRole(\\\"button\\\", { name: \\\"Add to cart\\\" })).toHaveCount(8);\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 1,
+      "id": "T02",
+      "title": "Apply category filter to Drinks",
+      "requirement": "R2",
+      "setup": "none",
+      "states": [
+        "S06",
+        "S01"
+      ],
+      "transition": "S06",
+      "goal": "Filtering by Drinks category shows only 3 drink products and removes All option.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"combobox\", { name: \"Category\", exact: true })).toHaveAttribute(\"aria-selected\", \"true\");\nawait expect(page.getByRole(\"combobox\", { name: \"Category\", exact: true }).getByText(\"Drinks\")).toHaveAttribute(\"aria-selected\", \"true\");\nawait expect(page.getByRole(\"combobox\", { name: \"Category\", exact: true }).getByText(\"All\")).toBeHidden();\nawait expect(page.getByRole(\"combobox\", { name: \"Category\", exact: true }).getByText(\"Drinks\")).toBeVisible();\nawait expect(page.getByRole(\"status\")).toHaveCount(0);\nawait expect(page.getByRole(\"row\", { name: \"P04 Pandan Kaya Jar\" })).toBeHidden();\nawait expect(page.getByRole(\"row\", { name: \"P07 Ceramic Mug\" })).toBeHidden();\nawait expect(page.getByRole(\"row\", { name: \"P08 Bamboo Cutting Board\" })).toBeHidden();\n```",
+      "body": "await page.goto(\"/\");\nawait page.getByRole(\"combobox\", { name: \"Category\", exact: true }).selectOption(\"Drinks\");\nawait expect(page.getByRole(\"combobox\", { name: \"Category\", exact: true })).toHaveAttribute(\"aria-selected\", \"true\");\nawait expect(page.getByRole(\"combobox\", { name: \"Category\", exact: true }).getByText(\"Drinks\")).toHaveAttribute(\"aria-selected\", \"true\");\nawait expect(page.getByRole(\"combobox\", { name: \"Category\", exact: true }).getByText(\"All\")).toBeHidden();\nawait expect(page.getByRole(\"combobox\", { name: \"Category\", exact: true }).getByText(\"Drinks\")).toBeVisible();\nawait expect(page.getByRole(\"status\")).toHaveCount(0);\nawait expect(page.getByRole(\"row\", { name: \"P04 Pandan Kaya Jar\" })).toBeHidden();\nawait expect(page.getByRole(\"row\", { name: \"P07 Ceramic Mug\" })).toBeHidden();\nawait expect(page.getByRole(\"row\", { name: \"P08 Bamboo Cutting Board\" })).toBeHidden();",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Category",
+          "value": "Drinks"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"combobox\", { name: \"Category\", exact: true }).selectOption(\"Drinks\");",
+      "modelBody": "await expect(page.getByRole(\"combobox\", { name: \"Category\", exact: true })).toHaveAttribute(\"aria-selected\", \"true\");\nawait expect(page.getByRole(\"combobox\", { name: \"Category\", exact: true }).getByText(\"Drinks\")).toHaveAttribute(\"aria-selected\", \"true\");\nawait expect(page.getByRole(\"combobox\", { name: \"Category\", exact: true }).getByText(\"All\")).toBeHidden();\nawait expect(page.getByRole(\"combobox\", { name: \"Category\", exact: true }).getByText(\"Drinks\")).toBeVisible();\nawait expect(page.getByRole(\"status\")).toHaveCount(0);\nawait expect(page.getByRole(\"row\", { name: \"P04 Pandan Kaya Jar\" })).toBeHidden();\nawait expect(page.getByRole(\"row\", { name: \"P07 Ceramic Mug\" })).toBeHidden();\nawait expect(page.getByRole(\"row\", { name: \"P08 Bamboo Cutting Board\" })).toBeHidden();",
+      "assertionCount": 8,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"combobox\\\", { name: \\\"Category\\\", exact: true })).toHaveAttribute(\\\"aria-selected\\\", \\\"true\\\");\",\"await expect(page.getByRole(\\\"combobox\\\", { name: \\\"Category\\\", exact: true }).getByText(\\\"Drinks\\\")).toHaveAttribute(\\\"aria-selected\\\", \\\"true\\\");\",\"await expect(page.getByRole(\\\"combobox\\\", { name: \\\"Category\\\", exact: true }).getByText(\\\"All\\\")).toBeHidden();\",\"await expect(page.getByRole(\\\"combobox\\\", { name: \\\"Category\\\", exact: true }).getByText(\\\"Drinks\\\")).toBeVisible();\",\"await expect(page.getByRole(\\\"status\\\")).toHaveCount(0);\",\"await expect(page.getByRole(\\\"row\\\", { name: \\\"P04 Pandan Kaya Jar\\\" })).toBeHidden();\",\"await expect(page.getByRole(\\\"row\\\", { name: \\\"P07 Ceramic Mug\\\" })).toBeHidden();\",\"await expect(page.getByRole(\\\"row\\\", { name: \\\"P08 Bamboo Cutting Board\\\" })).toBeHidden();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 2,
+      "id": "T03",
+      "title": "Add item to cart increments quantity",
+      "requirement": "R3",
+      "setup": "withCart",
+      "states": [
+        "S12",
+        "S01"
+      ],
+      "transition": "S12",
+      "goal": "Adding Kopi O Tin increments cart count and shows added status on cart page.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole('status')).toHaveText('Added Kopi O Tin to cart');\nawait expect(page.getByText('Cart items: 1')).toBeVisible();\nawait expect(page.getByRole('spinbutton', { name: 'Quantity for Kopi O Tin' })).toHaveValue('1');\nawait expect(page.getByText('RM 12.50', { exact: true })).toHaveCount(2);\n```",
+      "body": "await page.getByRole(\"link\", { name: \"Cart\", exact: true }).click();\nawait expect(page.getByRole('status')).toHaveText('Added Kopi O Tin to cart');\nawait expect(page.getByText('Cart items: 1')).toBeVisible();\nawait expect(page.getByRole('spinbutton', { name: 'Quantity for Kopi O Tin' })).toHaveValue('1');\nawait expect(page.getByText('RM 12.50', { exact: true })).toHaveCount(2);",
+      "prefixSteps": [
+        {
+          "op": "click",
+          "role": "link",
+          "name": "Cart"
+        }
+      ],
+      "prefixBody": "await page.getByRole(\"link\", { name: \"Cart\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole('status')).toHaveText('Added Kopi O Tin to cart');\nawait expect(page.getByText('Cart items: 1')).toBeVisible();\nawait expect(page.getByRole('spinbutton', { name: 'Quantity for Kopi O Tin' })).toHaveValue('1');\nawait expect(page.getByText('RM 12.50', { exact: true })).toHaveCount(2);",
+      "assertionCount": 4,
+      "assertionSignature": "[\"await expect(page.getByRole('status')).toHaveText('Added Kopi O Tin to cart');\",\"await expect(page.getByText('Cart items: 1')).toBeVisible();\",\"await expect(page.getByRole('spinbutton', { name: 'Quantity for Kopi O Tin' })).toHaveValue('1');\",\"await expect(page.getByText('RM 12.50', { exact: true })).toHaveCount(2);\"]",
+      "startsWithGoto": false
+    },
+    {
+      "index": 3,
+      "id": "T04",
+      "title": "Update cart quantity with valid integer",
+      "requirement": "R4",
+      "setup": "withCart",
+      "states": [
+        "S21",
+        "S04"
+      ],
+      "transition": "S21",
+      "goal": "Entering 2 and updating quantity changes cart items count and line total correctly.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByText('Cart items: 2')).toBeVisible();\nawait expect(page.getByRole('status')).toHaveText('Cart updated');\nawait expect(page.getByRole('spinbutton', { name: 'Quantity for Kopi O Tin', exact: true })).toHaveValue('2');\nawait expect(page.getByRole('cell', { name: 'RM 25.00' })).toBeVisible();\n```",
+      "body": "await page.getByRole(\"spinbutton\", { name: \"Quantity for Kopi O Tin\", exact: true }).fill(\"2\");\nawait page.getByRole(\"button\", { name: \"Update\", exact: true }).click();\nawait expect(page.getByText('Cart items: 2')).toBeVisible();\nawait expect(page.getByRole('status')).toHaveText('Cart updated');\nawait expect(page.getByRole('spinbutton', { name: 'Quantity for Kopi O Tin', exact: true })).toHaveValue('2');\nawait expect(page.getByRole('cell', { name: 'RM 25.00' })).toBeVisible();",
+      "prefixSteps": [
+        {
+          "op": "fill",
+          "role": "spinbutton",
+          "name": "Quantity for Kopi O Tin",
+          "value": "2"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Update"
+        }
+      ],
+      "prefixBody": "await page.getByRole(\"spinbutton\", { name: \"Quantity for Kopi O Tin\", exact: true }).fill(\"2\");\nawait page.getByRole(\"button\", { name: \"Update\", exact: true }).click();",
+      "modelBody": "await expect(page.getByText('Cart items: 2')).toBeVisible();\nawait expect(page.getByRole('status')).toHaveText('Cart updated');\nawait expect(page.getByRole('spinbutton', { name: 'Quantity for Kopi O Tin', exact: true })).toHaveValue('2');\nawait expect(page.getByRole('cell', { name: 'RM 25.00' })).toBeVisible();",
+      "assertionCount": 4,
+      "assertionSignature": "[\"await expect(page.getByText('Cart items: 2')).toBeVisible();\",\"await expect(page.getByRole('status')).toHaveText('Cart updated');\",\"await expect(page.getByRole('spinbutton', { name: 'Quantity for Kopi O Tin', exact: true })).toHaveValue('2');\",\"await expect(page.getByRole('cell', { name: 'RM 25.00' })).toBeVisible();\"]",
+      "startsWithGoto": false
+    },
+    {
+      "index": 4,
+      "id": "T05",
+      "title": "Remove item via confirmation dialog",
+      "requirement": "R5",
+      "setup": "withCart",
+      "states": [
+        "S15",
+        "S04"
+      ],
+      "transition": "S15",
+      "goal": "Clicking Remove opens confirmation dialog to delete the item from the cart.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole('dialog')).toBeVisible();\nawait expect(page.getByRole('heading', { name: 'Confirm remove' })).toBeVisible();\nawait expect(page.getByText('Remove Kopi O Tin from your cart?')).toBeVisible();\nawait expect(page.getByRole('button', { name: 'Cancel' })).toBeVisible();\nawait expect(page.getByRole('button', { name: 'Confirm' })).toBeVisible();\n```",
+      "body": "await page.getByRole(\"button\", { name: \"Remove\", exact: true }).click();\nawait expect(page.getByRole('dialog')).toBeVisible();\nawait expect(page.getByRole('heading', { name: 'Confirm remove' })).toBeVisible();\nawait expect(page.getByText('Remove Kopi O Tin from your cart?')).toBeVisible();\nawait expect(page.getByRole('button', { name: 'Cancel' })).toBeVisible();\nawait expect(page.getByRole('button', { name: 'Confirm' })).toBeVisible();",
+      "prefixSteps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Remove"
+        }
+      ],
+      "prefixBody": "await page.getByRole(\"button\", { name: \"Remove\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole('dialog')).toBeVisible();\nawait expect(page.getByRole('heading', { name: 'Confirm remove' })).toBeVisible();\nawait expect(page.getByText('Remove Kopi O Tin from your cart?')).toBeVisible();\nawait expect(page.getByRole('button', { name: 'Cancel' })).toBeVisible();\nawait expect(page.getByRole('button', { name: 'Confirm' })).toBeVisible();",
+      "assertionCount": 5,
+      "assertionSignature": "[\"await expect(page.getByRole('dialog')).toBeVisible();\",\"await expect(page.getByRole('heading', { name: 'Confirm remove' })).toBeVisible();\",\"await expect(page.getByText('Remove Kopi O Tin from your cart?')).toBeVisible();\",\"await expect(page.getByRole('button', { name: 'Cancel' })).toBeVisible();\",\"await expect(page.getByRole('button', { name: 'Confirm' })).toBeVisible();\"]",
+      "startsWithGoto": false
+    },
+    {
+      "index": 5,
+      "id": "T06",
+      "title": "Apply valid SAVE10 coupon code",
+      "requirement": "R6",
+      "setup": "withCart",
+      "states": [
+        "S22",
+        "S04"
+      ],
+      "transition": "S22",
+      "goal": "Entering SAVE10 and applying it shows discount applied and updates totals.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"alert\")).toContainText(\"Invalid coupon code\");\nawait expect(page.getByRole(\"status\")).toBeHidden();\nawait expect(page.getByRole(\"textbox\", { name: \"Coupon code\", exact: true })).toHaveValue(\"Sample entry text\");\n```",
+      "body": "await page.getByRole(\"textbox\", { name: \"Coupon code\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"button\", { name: \"Apply coupon\", exact: true }).click();\nawait expect(page.getByRole(\"alert\")).toContainText(\"Invalid coupon code\");\nawait expect(page.getByRole(\"status\")).toBeHidden();\nawait expect(page.getByRole(\"textbox\", { name: \"Coupon code\", exact: true })).toHaveValue(\"Sample entry text\");",
+      "prefixSteps": [
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Coupon code",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Apply coupon"
+        }
+      ],
+      "prefixBody": "await page.getByRole(\"textbox\", { name: \"Coupon code\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"button\", { name: \"Apply coupon\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"alert\")).toContainText(\"Invalid coupon code\");\nawait expect(page.getByRole(\"status\")).toBeHidden();\nawait expect(page.getByRole(\"textbox\", { name: \"Coupon code\", exact: true })).toHaveValue(\"Sample entry text\");",
+      "assertionCount": 3,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"alert\\\")).toContainText(\\\"Invalid coupon code\\\");\",\"await expect(page.getByRole(\\\"status\\\")).toBeHidden();\",\"await expect(page.getByRole(\\\"textbox\\\", { name: \\\"Coupon code\\\", exact: true })).toHaveValue(\\\"Sample entry text\\\");\"]",
+      "startsWithGoto": false
+    },
+    {
+      "index": 6,
+      "id": "T07",
+      "title": "Select Express shipping method",
+      "requirement": "R7",
+      "setup": "withCart",
+      "states": [
+        "S19",
+        "S04"
+      ],
+      "transition": "S19",
+      "goal": "Selecting Express shipping changes shipping cost to RM 18.00 and updates status.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"status\")).toContainText(\"Shipping updated\");\nawait expect(page.getByRole(\"combobox\", { name: \"Shipping method\", exact: true })).toHaveAttribute(\"aria-selected\", \"true\");\nawait expect(page.getByRole(\"combobox\", { name: \"Shipping method\", exact: true }).getByText(\"Express (RM 18.00)\")).toHaveAttribute(\"aria-selected\", \"true\");\nawait expect(page.getByRole(\"term\", { name: \"Shipping\" }).locator(\"..\").locator(\"..\").locator(\"..\").locator(\"..\").locator(\"..\").locator(\"..\").getByText(\"RM 18.00\")).toBeVisible();\n```",
+      "body": "await page.getByRole(\"combobox\", { name: \"Shipping method\", exact: true }).selectOption(\"express\");\nawait expect(page.getByRole(\"status\")).toContainText(\"Shipping updated\");\nawait expect(page.getByRole(\"combobox\", { name: \"Shipping method\", exact: true })).toHaveAttribute(\"aria-selected\", \"true\");\nawait expect(page.getByRole(\"combobox\", { name: \"Shipping method\", exact: true }).getByText(\"Express (RM 18.00)\")).toHaveAttribute(\"aria-selected\", \"true\");\nawait expect(page.getByRole(\"term\", { name: \"Shipping\" }).locator(\"..\").locator(\"..\").locator(\"..\").locator(\"..\").locator(\"..\").locator(\"..\").getByText(\"RM 18.00\")).toBeVisible();",
+      "prefixSteps": [
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Shipping method",
+          "value": "express"
+        }
+      ],
+      "prefixBody": "await page.getByRole(\"combobox\", { name: \"Shipping method\", exact: true }).selectOption(\"express\");",
+      "modelBody": "await expect(page.getByRole(\"status\")).toContainText(\"Shipping updated\");\nawait expect(page.getByRole(\"combobox\", { name: \"Shipping method\", exact: true })).toHaveAttribute(\"aria-selected\", \"true\");\nawait expect(page.getByRole(\"combobox\", { name: \"Shipping method\", exact: true }).getByText(\"Express (RM 18.00)\")).toHaveAttribute(\"aria-selected\", \"true\");\nawait expect(page.getByRole(\"term\", { name: \"Shipping\" }).locator(\"..\").locator(\"..\").locator(\"..\").locator(\"..\").locator(\"..\").locator(\"..\").getByText(\"RM 18.00\")).toBeVisible();",
+      "assertionCount": 4,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"status\\\")).toContainText(\\\"Shipping updated\\\");\",\"await expect(page.getByRole(\\\"combobox\\\", { name: \\\"Shipping method\\\", exact: true })).toHaveAttribute(\\\"aria-selected\\\", \\\"true\\\");\",\"await expect(page.getByRole(\\\"combobox\\\", { name: \\\"Shipping method\\\", exact: true }).getByText(\\\"Express (RM 18.00)\\\")).toHaveAttribute(\\\"aria-selected\\\", \\\"true\\\");\",\"await expect(page.getByRole(\\\"term\\\", { name: \\\"Shipping\\\" }).locator(\\\"..\\\").locator(\\\"..\\\").locator(\\\"..\\\").locator(\\\"..\\\").locator(\\\"..\\\").locator(\\\"..\\\").getByText(\\\"RM 18.00\\\")).toBeVisible();\"]",
+      "startsWithGoto": false
+    },
+    {
+      "index": 7,
+      "id": "T08",
+      "title": "Place order with valid customer data",
+      "requirement": "R10",
+      "setup": "withCart",
+      "states": [
+        "S18",
+        "S04"
+      ],
+      "transition": "S18",
+      "goal": "Submitting order with name and address creates order ORD-1002 and redirects to order page.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole('alert')).toContainText('Full name is required');\n```",
+      "body": "await page.getByRole(\"button\", { name: \"Place order\", exact: true }).click();\nawait expect(page.getByRole('alert')).toContainText('Full name is required');",
+      "prefixSteps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Place order"
+        }
+      ],
+      "prefixBody": "await page.getByRole(\"button\", { name: \"Place order\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole('alert')).toContainText('Full name is required');",
+      "assertionCount": 1,
+      "assertionSignature": "[\"await expect(page.getByRole('alert')).toContainText('Full name is required');\"]",
+      "startsWithGoto": false
+    },
+    {
+      "index": 8,
+      "id": "T09",
+      "title": "View seeded historical order",
+      "requirement": "R11",
+      "setup": "none",
+      "states": [
+        "S10",
+        "S03"
+      ],
+      "transition": "S10",
+      "goal": "Clicking ORD-1001 link in order history displays details of the seeded order.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole(\"heading\", { name: \"Order ORD-1001\" })).toBeVisible();\nawait expect(page.getByText(\"ORD-1001\")).toBeVisible();\nawait expect(page.getByText(\"2026-11-20\")).toBeVisible();\nawait expect(page.getByText(\"Nadia Rahman\")).toBeVisible();\nawait expect(page.getByText(\"14 Jalan Ampang, 50450 Kuala Lumpur\")).toBeVisible();\nawait expect(page.getByText(\"RM 57.00\")).toBeVisible();\nawait expect(page.getByRole(\"link\", { name: \"View order history\" })).toBeVisible();\nawait expect(page.getByRole(\"link\", { name: \"Back to shop\" })).toBeVisible();\n```",
+      "body": "await page.goto(\"/orders\");\nawait page.getByRole(\"link\", { name: \"ORD-1001\", exact: true }).click();\nawait expect(page.getByRole(\"heading\", { name: \"Order ORD-1001\" })).toBeVisible();\nawait expect(page.getByText(\"ORD-1001\")).toBeVisible();\nawait expect(page.getByText(\"2026-11-20\")).toBeVisible();\nawait expect(page.getByText(\"Nadia Rahman\")).toBeVisible();\nawait expect(page.getByText(\"14 Jalan Ampang, 50450 Kuala Lumpur\")).toBeVisible();\nawait expect(page.getByText(\"RM 57.00\")).toBeVisible();\nawait expect(page.getByRole(\"link\", { name: \"View order history\" })).toBeVisible();\nawait expect(page.getByRole(\"link\", { name: \"Back to shop\" })).toBeVisible();",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/orders"
+        },
+        {
+          "op": "click",
+          "role": "link",
+          "name": "ORD-1001"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/orders\");\nawait page.getByRole(\"link\", { name: \"ORD-1001\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole(\"heading\", { name: \"Order ORD-1001\" })).toBeVisible();\nawait expect(page.getByText(\"ORD-1001\")).toBeVisible();\nawait expect(page.getByText(\"2026-11-20\")).toBeVisible();\nawait expect(page.getByText(\"Nadia Rahman\")).toBeVisible();\nawait expect(page.getByText(\"14 Jalan Ampang, 50450 Kuala Lumpur\")).toBeVisible();\nawait expect(page.getByText(\"RM 57.00\")).toBeVisible();\nawait expect(page.getByRole(\"link\", { name: \"View order history\" })).toBeVisible();\nawait expect(page.getByRole(\"link\", { name: \"Back to shop\" })).toBeVisible();",
+      "assertionCount": 8,
+      "assertionSignature": "[\"await expect(page.getByRole(\\\"heading\\\", { name: \\\"Order ORD-1001\\\" })).toBeVisible();\",\"await expect(page.getByText(\\\"ORD-1001\\\")).toBeVisible();\",\"await expect(page.getByText(\\\"2026-11-20\\\")).toBeVisible();\",\"await expect(page.getByText(\\\"Nadia Rahman\\\")).toBeVisible();\",\"await expect(page.getByText(\\\"14 Jalan Ampang, 50450 Kuala Lumpur\\\")).toBeVisible();\",\"await expect(page.getByText(\\\"RM 57.00\\\")).toBeVisible();\",\"await expect(page.getByRole(\\\"link\\\", { name: \\\"View order history\\\" })).toBeVisible();\",\"await expect(page.getByRole(\\\"link\\\", { name: \\\"Back to shop\\\" })).toBeVisible();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 9,
+      "id": "T10",
+      "title": "Search for product substring text",
+      "requirement": "R2",
+      "setup": "none",
+      "states": [
+        "S09",
+        "S01"
+      ],
+      "transition": "S09",
+      "goal": "Entering text and applying filters searches product names and updates product list.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```ts\nawait expect(page.getByRole('status')).toHaveText('No products found');\nawait expect(page.getByRole('textbox', { name: 'Search', exact: true })).toHaveValue('Sample entry text');\nawait expect(page.getByRole('combobox', { name: 'Category', exact: true })).toHaveAttribute('aria-selected', 'true');\nawait expect(page.getByRole('combobox', { name: 'Category', exact: true })).toContainText('Drinks');\n```",
+      "body": "await page.goto(\"/\");\nawait page.getByRole(\"textbox\", { name: \"Search\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"combobox\", { name: \"Category\", exact: true }).selectOption(\"Drinks\");\nawait page.getByRole(\"button\", { name: \"Apply filters\", exact: true }).click();\nawait expect(page.getByRole('status')).toHaveText('No products found');\nawait expect(page.getByRole('textbox', { name: 'Search', exact: true })).toHaveValue('Sample entry text');\nawait expect(page.getByRole('combobox', { name: 'Category', exact: true })).toHaveAttribute('aria-selected', 'true');\nawait expect(page.getByRole('combobox', { name: 'Category', exact: true })).toContainText('Drinks');",
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Search",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Category",
+          "value": "Drinks"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Apply filters"
+        }
+      ],
+      "prefixBody": "await page.goto(\"/\");\nawait page.getByRole(\"textbox\", { name: \"Search\", exact: true }).fill(\"Sample entry text\");\nawait page.getByRole(\"combobox\", { name: \"Category\", exact: true }).selectOption(\"Drinks\");\nawait page.getByRole(\"button\", { name: \"Apply filters\", exact: true }).click();",
+      "modelBody": "await expect(page.getByRole('status')).toHaveText('No products found');\nawait expect(page.getByRole('textbox', { name: 'Search', exact: true })).toHaveValue('Sample entry text');\nawait expect(page.getByRole('combobox', { name: 'Category', exact: true })).toHaveAttribute('aria-selected', 'true');\nawait expect(page.getByRole('combobox', { name: 'Category', exact: true })).toContainText('Drinks');",
+      "assertionCount": 4,
+      "assertionSignature": "[\"await expect(page.getByRole('status')).toHaveText('No products found');\",\"await expect(page.getByRole('textbox', { name: 'Search', exact: true })).toHaveValue('Sample entry text');\",\"await expect(page.getByRole('combobox', { name: 'Category', exact: true })).toHaveAttribute('aria-selected', 'true');\",\"await expect(page.getByRole('combobox', { name: 'Category', exact: true })).toContainText('Drinks');\"]",
+      "startsWithGoto": true
+    }
+  ]
+}

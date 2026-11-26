@@ -1,0 +1,35 @@
+{
+  "id": "v1-9b-dsl-s2",
+  "arm": "dsl",
+  "author": "qwen3.5:9b",
+  "model": "qwen3.5:9b",
+  "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "ollamaVersion": "0.40.18",
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "repair": false,
+  "seed": 2,
+  "perApp": {
+    "kedai": {
+      "requested": 10,
+      "generated": 9,
+      "rejected": {
+        "no_assertion_after_last_action": 1
+      },
+      "ungroundedTargets": 0,
+      "planFailures": 0
+    }
+  },
+  "repairStats": {
+    "attempted": 0,
+    "accepted": 0,
+    "assertionsChanged": 0,
+    "unreliable": 0
+  },
+  "llm": {
+    "calls": 11,
+    "promptTokens": 41565,
+    "outputTokens": 1576,
+    "wallMs": 59010
+  },
+  "agentVersion": 1
+}

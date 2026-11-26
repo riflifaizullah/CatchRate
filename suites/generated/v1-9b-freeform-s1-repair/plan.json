@@ -1,0 +1,115 @@
+{
+  "kedai": {
+    "app": "kedai",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Verify product catalog listing",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Navigate to shop and verify all 8 products, cart count, and navigation links are displayed correctly."
+      },
+      {
+        "id": "T02",
+        "title": "Verify search and category filter logic",
+        "requirement": "R2",
+        "setup": "none",
+        "states": [
+          "S06",
+          "S09"
+        ],
+        "goal": "Select Drinks category, apply filters, and verify only Drinks products are displayed."
+      },
+      {
+        "id": "T03",
+        "title": "Add item to cart and verify redirection",
+        "requirement": "R3",
+        "setup": "none",
+        "states": [
+          "S01",
+          "S04"
+        ],
+        "goal": "Click Add to cart on a product and verify redirection to /cart with success message and updated count."
+      },
+      {
+        "id": "T04",
+        "title": "Update cart quantity with valid input",
+        "requirement": "R4",
+        "setup": "withCart",
+        "states": [
+          "S04",
+          "S14"
+        ],
+        "goal": "Update quantity for an item to a valid integer and verify line total and summary update."
+      },
+      {
+        "id": "T05",
+        "title": "Remove item and verify confirmation modal",
+        "requirement": "R5",
+        "setup": "withCart",
+        "states": [
+          "S04",
+          "S15"
+        ],
+        "goal": "Click Remove on an item and verify the confirmation modal appears with Cancel and Confirm buttons."
+      },
+      {
+        "id": "T06",
+        "title": "Apply valid coupon SAVE10",
+        "requirement": "R6",
+        "setup": "withCart",
+        "states": [
+          "S04",
+          "S16"
+        ],
+        "goal": "Apply coupon SAVE10 and verify 10% discount applied and status message displayed."
+      },
+      {
+        "id": "T07",
+        "title": "Update shipping to express method",
+        "requirement": "R7",
+        "setup": "withCart",
+        "states": [
+          "S04",
+          "S19"
+        ],
+        "goal": "Select Express shipping method and verify shipping cost updates to RM 18.00."
+      },
+      {
+        "id": "T08",
+        "title": "Validate checkout form name length",
+        "requirement": "R9",
+        "setup": "withCart",
+        "states": [
+          "S18"
+        ],
+        "goal": "Submit checkout with a name shorter than 2 characters and verify specific validation error."
+      },
+      {
+        "id": "T09",
+        "title": "Place order and verify confirmation page",
+        "requirement": "R10",
+        "setup": "withCart",
+        "states": [
+          "S24"
+        ],
+        "goal": "Submit valid checkout details and verify order created, cart emptied, and confirmation page displayed."
+      },
+      {
+        "id": "T10",
+        "title": "Navigate to non-existent order page",
+        "requirement": "R11",
+        "setup": "none",
+        "states": [
+          "S03",
+          "S13"
+        ],
+        "goal": "Navigate to an unknown order ID and verify 404 page with Back to shop link is displayed."
+      }
+    ]
+  }
+}

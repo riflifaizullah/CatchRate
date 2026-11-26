@@ -1,0 +1,108 @@
+{
+  "kedai": {
+    "app": "kedai",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Verify product catalog and navigation",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Verify homepage displays 8 products, cart count, and navigation links (Shop, Cart, Orders)."
+      },
+      {
+        "id": "T02",
+        "title": "Verify search and category filter application",
+        "requirement": "R2",
+        "setup": "none",
+        "states": [
+          "S09"
+        ],
+        "goal": "Verify applying filters for search text and category updates product list or shows No products found."
+      },
+      {
+        "id": "T03",
+        "title": "Add item to cart and verify redirect",
+        "requirement": "R3",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Verify clicking Add to cart increments quantity and redirects to /cart with success message."
+      },
+      {
+        "id": "T04",
+        "title": "Update cart quantity with valid integer",
+        "requirement": "R4",
+        "setup": "withCart",
+        "states": [
+          "S04"
+        ],
+        "goal": "Verify submitting valid quantity 1-20 updates line total and displays Cart updated status."
+      },
+      {
+        "id": "T05",
+        "title": "Remove cart item via confirmation modal",
+        "requirement": "R5",
+        "setup": "withCart",
+        "states": [
+          "S15"
+        ],
+        "goal": "Verify clicking Remove opens modal, Confirm removes item and redirects with Removed status."
+      },
+      {
+        "id": "T06",
+        "title": "Apply valid coupon SAVE10",
+        "requirement": "R6",
+        "setup": "withCart",
+        "states": [
+          "S16"
+        ],
+        "goal": "Verify applying SAVE10 coupon shows applied status and discounts subtotal by 10%."
+      },
+      {
+        "id": "T07",
+        "title": "Change shipping method to Express",
+        "requirement": "R7",
+        "setup": "withCart",
+        "states": [
+          "S19"
+        ],
+        "goal": "Verify selecting Express shipping updates cost to RM 18.00 and displays Shipping updated."
+      },
+      {
+        "id": "T08",
+        "title": "Verify subtotal rounding for SAVE10 discount",
+        "requirement": "R8",
+        "setup": "withCart",
+        "states": [
+          "S04"
+        ],
+        "goal": "Verify SAVE10 discount is calculated as 10% of subtotal rounded half up to nearest sen."
+      },
+      {
+        "id": "T09",
+        "title": "Validate checkout form with short name error",
+        "requirement": "R9",
+        "setup": "withCart",
+        "states": [
+          "S18"
+        ],
+        "goal": "Verify submitting checkout with empty name displays Full name is required alert."
+      },
+      {
+        "id": "T10",
+        "title": "Verify order history list and link",
+        "requirement": "R10",
+        "setup": "none",
+        "states": [
+          "S03"
+        ],
+        "goal": "Verify /orders page lists ORD-1001 and links to its detail page."
+      }
+    ]
+  }
+}

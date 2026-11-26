@@ -982,5 +982,2333 @@
       "assertionCount": 10,
       "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"region\",\"name\":\"Category breakdown\"},{\"op\":\"expectVisible\",\"role\":\"table\",\"name\":\"Category summary\"},{\"op\":\"expectText\",\"text\":\"Produce\"},{\"op\":\"expectText\",\"text\":\"Dairy\"},{\"op\":\"expectText\",\"text\":\"Bakery\"},{\"op\":\"expectText\",\"text\":\"Household\"},{\"op\":\"expectText\",\"text\":\"0\"},{\"op\":\"expectText\",\"text\":\"1\"},{\"op\":\"expectText\",\"text\":\"2\"},{\"op\":\"expectText\",\"text\":\"3 items remaining (4 units)\"}]"
     }
+  ],
+  "helpdesk": [
+    {
+      "index": 0,
+      "id": "T01",
+      "title": "Login with invalid credentials",
+      "requirement": "R1",
+      "setup": "none",
+      "states": [
+        "S03",
+        "S01"
+      ],
+      "transition": "S03",
+      "goal": "Submit wrong credentials and verify alert 'Invalid email or password' appears.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Invalid email or password\",\n      \"target\": \"button: Sign in\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/login"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Sign in"
+        },
+        {
+          "op": "expectText",
+          "text": "Invalid email or password",
+          "role": "button",
+          "name": "Sign in"
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/login"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Sign in"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectText",
+          "text": "Invalid email or password",
+          "role": "button",
+          "name": "Sign in"
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Invalid email or password\",\"role\":\"button\",\"name\":\"Sign in\"}]"
+    },
+    {
+      "index": 1,
+      "id": "T02",
+      "title": "Successful login and redirect",
+      "requirement": "R1",
+      "setup": "none",
+      "states": [
+        "S04",
+        "S01"
+      ],
+      "transition": "S04",
+      "goal": "Submit valid credentials and verify redirect to /tickets.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectText\",\"text\":\"Invalid email or password\"},{\"op\":\"expectUrl\",\"path\":\"/login\"}]}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/login"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Email",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Password",
+          "value": "sample-pass-1"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Sign in"
+        },
+        {
+          "op": "expectText",
+          "text": "Invalid email or password"
+        },
+        {
+          "op": "expectUrl",
+          "path": "/login"
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/login"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Email",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Password",
+          "value": "sample-pass-1"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Sign in"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectText",
+          "text": "Invalid email or password"
+        },
+        {
+          "op": "expectUrl",
+          "path": "/login"
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Invalid email or password\"},{\"op\":\"expectUrl\",\"path\":\"/login\"}]"
+    },
+    {
+      "index": 2,
+      "id": "T03",
+      "title": "Sign out and redirect to login",
+      "requirement": "R2",
+      "setup": "login",
+      "states": [
+        "S02"
+      ],
+      "goal": "Click Sign out and verify redirect to /login.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"click\",\"target\":\"button: Sign out\"},{\"op\":\"expectUrl\",\"path\":\"/login\"}]}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Sign out"
+        },
+        {
+          "op": "expectUrl",
+          "path": "/login"
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectUrl\",\"path\":\"/login\"}]"
+    },
+    {
+      "index": 3,
+      "id": "T04",
+      "title": "View global status counters",
+      "requirement": "R3",
+      "setup": "login",
+      "states": [
+        "S02"
+      ],
+      "goal": "Verify page displays status counts: Open 4, In Progress 2, Resolved 2.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectText\",\"text\":\"Open: 4 In Progress: 2 Resolved: 2\"},{\"op\":\"expectText\",\"text\":\"Showing 1-5 of 8 tickets\"}]}",
+      "steps": [
+        {
+          "op": "expectText",
+          "text": "Open: 4 In Progress: 2 Resolved: 2"
+        },
+        {
+          "op": "expectText",
+          "text": "Showing 1-5 of 8 tickets"
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Open: 4 In Progress: 2 Resolved: 2\"},{\"op\":\"expectText\",\"text\":\"Showing 1-5 of 8 tickets\"}]"
+    },
+    {
+      "index": 4,
+      "id": "T05",
+      "title": "Navigate to next page",
+      "requirement": "R4",
+      "setup": "login",
+      "states": [
+        "S18",
+        "S02"
+      ],
+      "transition": "S18",
+      "goal": "Click Next and verify page changes to show tickets 6-8.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectText\",\"text\":\"Showing 6-8 of 8 tickets\"},{\"op\":\"expectText\",\"text\":\"TK-106 Wifi slow in meeting room B\"},{\"op\":\"expectText\",\"text\":\"TK-108 Invoice PDF export timeout\"},{\"op\":\"expectHidden\",\"target\":\"button: Previous\"}]}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Next"
+        },
+        {
+          "op": "expectText",
+          "text": "Showing 6-8 of 8 tickets"
+        },
+        {
+          "op": "expectText",
+          "text": "TK-106 Wifi slow in meeting room B"
+        },
+        {
+          "op": "expectText",
+          "text": "TK-108 Invoice PDF export timeout"
+        },
+        {
+          "op": "expectHidden",
+          "role": "button",
+          "name": "Previous"
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Next"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectText",
+          "text": "Showing 6-8 of 8 tickets"
+        },
+        {
+          "op": "expectText",
+          "text": "TK-106 Wifi slow in meeting room B"
+        },
+        {
+          "op": "expectText",
+          "text": "TK-108 Invoice PDF export timeout"
+        },
+        {
+          "op": "expectHidden",
+          "role": "button",
+          "name": "Previous"
+        }
+      ],
+      "assertionCount": 4,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Showing 6-8 of 8 tickets\"},{\"op\":\"expectText\",\"text\":\"TK-106 Wifi slow in meeting room B\"},{\"op\":\"expectText\",\"text\":\"TK-108 Invoice PDF export timeout\"},{\"op\":\"expectHidden\",\"role\":\"button\",\"name\":\"Previous\"}]"
+    },
+    {
+      "index": 5,
+      "id": "T06",
+      "title": "Filter by status Open",
+      "requirement": "R5",
+      "setup": "login",
+      "states": [
+        "S19",
+        "S02"
+      ],
+      "transition": "S19",
+      "goal": "Select Status=Open and verify only Open tickets are displayed.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectText\",\"text\":\"Open: 4 In Progress: 2 Resolved: 2\",\"within\":{\"role\":\"main\",\"text\":\"Tickets\"}},{\"op\":\"expectCount\",\"role\":\"row\",\"count\":5,\"within\":{\"role\":\"table\",\"text\":\"Tickets\"}},{\"op\":\"expectVisible\",\"target\":\"combobox: Status\",\"text\":\"Open\"},{\"op\":\"expectHidden\",\"target\":\"combobox: Status\",\"text\":\"In Progress\"}]\n}",
+      "steps": [
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Status",
+          "value": "Open"
+        },
+        {
+          "op": "expectText",
+          "text": "Open: 4 In Progress: 2 Resolved: 2",
+          "within": {
+            "role": "main",
+            "text": "Tickets"
+          }
+        },
+        {
+          "op": "expectCount",
+          "role": "row",
+          "count": 5,
+          "within": {
+            "role": "table",
+            "text": "Tickets"
+          }
+        },
+        {
+          "op": "expectVisible",
+          "role": "combobox",
+          "name": "Status",
+          "text": "Open"
+        },
+        {
+          "op": "expectHidden",
+          "role": "combobox",
+          "name": "Status",
+          "text": "In Progress"
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Status",
+          "value": "Open"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectText",
+          "text": "Open: 4 In Progress: 2 Resolved: 2",
+          "within": {
+            "role": "main",
+            "text": "Tickets"
+          }
+        },
+        {
+          "op": "expectCount",
+          "role": "row",
+          "count": 5,
+          "within": {
+            "role": "table",
+            "text": "Tickets"
+          }
+        },
+        {
+          "op": "expectVisible",
+          "role": "combobox",
+          "name": "Status",
+          "text": "Open"
+        },
+        {
+          "op": "expectHidden",
+          "role": "combobox",
+          "name": "Status",
+          "text": "In Progress"
+        }
+      ],
+      "assertionCount": 4,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Open: 4 In Progress: 2 Resolved: 2\",\"within\":{\"role\":\"main\",\"text\":\"Tickets\"}},{\"op\":\"expectCount\",\"role\":\"row\",\"count\":5,\"within\":{\"role\":\"table\",\"text\":\"Tickets\"}},{\"op\":\"expectVisible\",\"role\":\"combobox\",\"name\":\"Status\",\"text\":\"Open\"},{\"op\":\"expectHidden\",\"role\":\"combobox\",\"name\":\"Status\",\"text\":\"In Progress\"}]"
+    },
+    {
+      "index": 6,
+      "id": "T07",
+      "title": "Filter by priority Urgent",
+      "requirement": "R5",
+      "setup": "login",
+      "states": [
+        "S22",
+        "S02"
+      ],
+      "transition": "S22",
+      "goal": "Select Priority=Urgent and verify only Urgent tickets are displayed.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"expectCount\",\n      \"role\": \"row\",\n      \"count\": 2,\n      \"within\": {\n        \"role\": \"table\",\n        \"text\": \"Tickets\"\n      }\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"VPN drops every hour\",\n      \"within\": {\n        \"role\": \"table\",\n        \"text\": \"Tickets\"\n      }\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Payroll login locked\",\n      \"within\": {\n        \"role\": \"table\",\n        \"text\": \"Tickets\"\n      }\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Invoice PDF export timeout\",\n      \"within\": {\n        \"role\": \"table\",\n        \"text\": \"Tickets\"\n      }\n    },\n    {\n      \"op\": \"expectNoText\",\n      \"text\": \"Printer jam on floor 2\",\n      \"within\": {\n        \"role\": \"table\",\n        \"text\": \"Tickets\"\n      }\n    },\n    {\n      \"op\": \"expectNoText\",\n      \"text\": \"New monitor request\",\n      \"within\": {\n        \"role\": \"table\",\n        \"text\": \"Tickets\"\n      }\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Priority",
+          "value": "Urgent"
+        },
+        {
+          "op": "expectCount",
+          "role": "row",
+          "count": 2,
+          "within": {
+            "role": "table",
+            "text": "Tickets"
+          }
+        },
+        {
+          "op": "expectText",
+          "text": "VPN drops every hour",
+          "within": {
+            "role": "table",
+            "text": "Tickets"
+          }
+        },
+        {
+          "op": "expectText",
+          "text": "Payroll login locked",
+          "within": {
+            "role": "table",
+            "text": "Tickets"
+          }
+        },
+        {
+          "op": "expectText",
+          "text": "Invoice PDF export timeout",
+          "within": {
+            "role": "table",
+            "text": "Tickets"
+          }
+        },
+        {
+          "op": "expectNoText",
+          "text": "Printer jam on floor 2",
+          "within": {
+            "role": "table",
+            "text": "Tickets"
+          }
+        },
+        {
+          "op": "expectNoText",
+          "text": "New monitor request",
+          "within": {
+            "role": "table",
+            "text": "Tickets"
+          }
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Priority",
+          "value": "Urgent"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectCount",
+          "role": "row",
+          "count": 2,
+          "within": {
+            "role": "table",
+            "text": "Tickets"
+          }
+        },
+        {
+          "op": "expectText",
+          "text": "VPN drops every hour",
+          "within": {
+            "role": "table",
+            "text": "Tickets"
+          }
+        },
+        {
+          "op": "expectText",
+          "text": "Payroll login locked",
+          "within": {
+            "role": "table",
+            "text": "Tickets"
+          }
+        },
+        {
+          "op": "expectText",
+          "text": "Invoice PDF export timeout",
+          "within": {
+            "role": "table",
+            "text": "Tickets"
+          }
+        },
+        {
+          "op": "expectNoText",
+          "text": "Printer jam on floor 2",
+          "within": {
+            "role": "table",
+            "text": "Tickets"
+          }
+        },
+        {
+          "op": "expectNoText",
+          "text": "New monitor request",
+          "within": {
+            "role": "table",
+            "text": "Tickets"
+          }
+        }
+      ],
+      "assertionCount": 6,
+      "assertionSignature": "[{\"op\":\"expectCount\",\"role\":\"row\",\"count\":2,\"within\":{\"role\":\"table\",\"text\":\"Tickets\"}},{\"op\":\"expectText\",\"text\":\"VPN drops every hour\",\"within\":{\"role\":\"table\",\"text\":\"Tickets\"}},{\"op\":\"expectText\",\"text\":\"Payroll login locked\",\"within\":{\"role\":\"table\",\"text\":\"Tickets\"}},{\"op\":\"expectText\",\"text\":\"Invoice PDF export timeout\",\"within\":{\"role\":\"table\",\"text\":\"Tickets\"}},{\"op\":\"expectNoText\",\"text\":\"Printer jam on floor 2\",\"within\":{\"role\":\"table\",\"text\":\"Tickets\"}},{\"op\":\"expectNoText\",\"text\":\"New monitor request\",\"within\":{\"role\":\"table\",\"text\":\"Tickets\"}}]"
+    },
+    {
+      "index": 7,
+      "id": "T08",
+      "title": "Sort by newest first",
+      "requirement": "R6",
+      "setup": "login",
+      "states": [
+        "S02"
+      ],
+      "goal": "Select Sort=Newest first and verify tickets ordered by updated date descending.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"combobox: Sort\",\n      \"text\": \"Sort\"\n    },\n    {\n      \"op\": \"select\",\n      \"target\": \"combobox: Sort\",\n      \"value\": \"Newest first\"\n    },\n    {\n      \"op\": \"click\",\n      \"target\": \"button: Apply filters\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"cell: 2026-11-25\",\n      \"text\": \"2026-11-25\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"cell: 2026-11-24\",\n      \"text\": \"2026-11-24\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"cell: 2026-11-23\",\n      \"text\": \"2026-11-23\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"cell: 2026-11-22\",\n      \"text\": \"2026-11-22\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"target\": \"cell: 2026-11-21\",\n      \"text\": \"2026-11-21\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "expectVisible",
+          "role": "combobox",
+          "name": "Sort",
+          "text": "Sort"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Sort",
+          "value": "Newest first"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Apply filters"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "2026-11-25",
+          "text": "2026-11-25"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "2026-11-24",
+          "text": "2026-11-24"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "2026-11-23",
+          "text": "2026-11-23"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "2026-11-22",
+          "text": "2026-11-22"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "2026-11-21",
+          "text": "2026-11-21"
+        }
+      ],
+      "assertionCount": 6,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"combobox\",\"name\":\"Sort\",\"text\":\"Sort\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"2026-11-25\",\"text\":\"2026-11-25\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"2026-11-24\",\"text\":\"2026-11-24\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"2026-11-23\",\"text\":\"2026-11-23\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"2026-11-22\",\"text\":\"2026-11-22\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"2026-11-21\",\"text\":\"2026-11-21\"}]"
+    },
+    {
+      "index": 8,
+      "id": "T09",
+      "title": "Navigate to ticket detail page",
+      "requirement": "R11",
+      "setup": "login",
+      "states": [
+        "S06",
+        "S02"
+      ],
+      "transition": "S06",
+      "goal": "Click a ticket title and verify redirect to /tickets/TK-101.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectUrl\",\"path\":\"/tickets/TK-101\"},{\"op\":\"expectVisible\",\"target\":\"heading: Edit TK-101\"},{\"op\":\"expectVisible\",\"target\":\"heading: Edit TK-101\"},{\"op\":\"expectVisible\",\"target\":\"link: Back to tickets\"},{\"op\":\"expectVisible\",\"target\":\"link: Edit ticket\"},{\"op\":\"expectVisible\",\"target\":\"button: Delete ticket\"}]}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "link",
+          "name": "Printer jam on floor 2"
+        },
+        {
+          "op": "expectUrl",
+          "path": "/tickets/TK-101"
+        },
+        {
+          "op": "expectVisible",
+          "role": "heading",
+          "name": "Edit TK-101"
+        },
+        {
+          "op": "expectVisible",
+          "role": "heading",
+          "name": "Edit TK-101"
+        },
+        {
+          "op": "expectVisible",
+          "role": "link",
+          "name": "Back to tickets"
+        },
+        {
+          "op": "expectVisible",
+          "role": "link",
+          "name": "Edit ticket"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Delete ticket"
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "click",
+          "role": "link",
+          "name": "Printer jam on floor 2"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectUrl",
+          "path": "/tickets/TK-101"
+        },
+        {
+          "op": "expectVisible",
+          "role": "heading",
+          "name": "Edit TK-101"
+        },
+        {
+          "op": "expectVisible",
+          "role": "heading",
+          "name": "Edit TK-101"
+        },
+        {
+          "op": "expectVisible",
+          "role": "link",
+          "name": "Back to tickets"
+        },
+        {
+          "op": "expectVisible",
+          "role": "link",
+          "name": "Edit ticket"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Delete ticket"
+        }
+      ],
+      "assertionCount": 6,
+      "assertionSignature": "[{\"op\":\"expectUrl\",\"path\":\"/tickets/TK-101\"},{\"op\":\"expectVisible\",\"role\":\"heading\",\"name\":\"Edit TK-101\"},{\"op\":\"expectVisible\",\"role\":\"heading\",\"name\":\"Edit TK-101\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"name\":\"Back to tickets\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"name\":\"Edit ticket\"},{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"Delete ticket\"}]"
+    },
+    {
+      "index": 9,
+      "id": "T10",
+      "title": "Open edit page for ticket",
+      "requirement": "R7",
+      "setup": "login",
+      "states": [
+        "S07",
+        "S02"
+      ],
+      "transition": "S07",
+      "goal": "Click Edit ticket and verify redirect to /tickets/TK-101/edit.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Edit TK-101\",\n      \"target\": \"heading: Edit TK-101\"\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Printer jam on floor 2\",\n      \"target\": \"textbox: Title\"\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Laser printer near reception jams on duplex jobs.\",\n      \"target\": \"textbox: Description\"\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Amina\",\n      \"target\": \"textbox: Assignee\"\n    },\n    {\n      \"op\": \"expectUrl\",\n      \"path\": \"/tickets/TK-101/edit\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "link",
+          "name": "Edit",
+          "within": {
+            "role": "row",
+            "text": "TK-101"
+          }
+        },
+        {
+          "op": "expectText",
+          "text": "Edit TK-101",
+          "role": "heading",
+          "name": "Edit TK-101"
+        },
+        {
+          "op": "expectText",
+          "text": "Printer jam on floor 2",
+          "role": "textbox",
+          "name": "Title"
+        },
+        {
+          "op": "expectText",
+          "text": "Laser printer near reception jams on duplex jobs.",
+          "role": "textbox",
+          "name": "Description"
+        },
+        {
+          "op": "expectText",
+          "text": "Amina",
+          "role": "textbox",
+          "name": "Assignee"
+        },
+        {
+          "op": "expectUrl",
+          "path": "/tickets/TK-101/edit"
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "click",
+          "role": "link",
+          "name": "Edit",
+          "within": {
+            "role": "row",
+            "text": "TK-101"
+          }
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectText",
+          "text": "Edit TK-101",
+          "role": "heading",
+          "name": "Edit TK-101"
+        },
+        {
+          "op": "expectText",
+          "text": "Printer jam on floor 2",
+          "role": "textbox",
+          "name": "Title"
+        },
+        {
+          "op": "expectText",
+          "text": "Laser printer near reception jams on duplex jobs.",
+          "role": "textbox",
+          "name": "Description"
+        },
+        {
+          "op": "expectText",
+          "text": "Amina",
+          "role": "textbox",
+          "name": "Assignee"
+        },
+        {
+          "op": "expectUrl",
+          "path": "/tickets/TK-101/edit"
+        }
+      ],
+      "assertionCount": 5,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Edit TK-101\",\"role\":\"heading\",\"name\":\"Edit TK-101\"},{\"op\":\"expectText\",\"text\":\"Printer jam on floor 2\",\"role\":\"textbox\",\"name\":\"Title\"},{\"op\":\"expectText\",\"text\":\"Laser printer near reception jams on duplex jobs.\",\"role\":\"textbox\",\"name\":\"Description\"},{\"op\":\"expectText\",\"text\":\"Amina\",\"role\":\"textbox\",\"name\":\"Assignee\"},{\"op\":\"expectUrl\",\"path\":\"/tickets/TK-101/edit\"}]"
+    }
+  ],
+  "klinik": [
+    {
+      "index": 0,
+      "id": "T01",
+      "title": "Default Indonesian locale list",
+      "requirement": "R1",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Verify default language is Indonesian and seeded appointments KL-201, KL-202, KL-203 are listed chronologically.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectLang\",\"lang\":\"id\"},{\"op\":\"expectText\",\"text\":\"3 janji temu aktif\"},{\"op\":\"expectText\",\"text\":\"KL-201\"},{\"op\":\"expectText\",\"text\":\"KL-202\"},{\"op\":\"expectText\",\"text\":\"KL-203\"}]}",
+      "steps": [
+        {
+          "op": "expectLang",
+          "lang": "id"
+        },
+        {
+          "op": "expectText",
+          "text": "3 janji temu aktif"
+        },
+        {
+          "op": "expectText",
+          "text": "KL-201"
+        },
+        {
+          "op": "expectText",
+          "text": "KL-202"
+        },
+        {
+          "op": "expectText",
+          "text": "KL-203"
+        }
+      ],
+      "assertionCount": 5,
+      "assertionSignature": "[{\"op\":\"expectLang\",\"lang\":\"id\"},{\"op\":\"expectText\",\"text\":\"3 janji temu aktif\"},{\"op\":\"expectText\",\"text\":\"KL-201\"},{\"op\":\"expectText\",\"text\":\"KL-202\"},{\"op\":\"expectText\",\"text\":\"KL-203\"}]"
+    },
+    {
+      "index": 1,
+      "id": "T02",
+      "title": "Language switcher persistence",
+      "requirement": "R2",
+      "setup": "none",
+      "states": [
+        "S13",
+        "S03"
+      ],
+      "transition": "S13",
+      "goal": "Switching to English updates HTML lang and all localized labels, persisting across navigation.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectText\",\"text\":\"Appointments\"},{\"op\":\"expectText\",\"text\":\"Book Appointment\"},{\"op\":\"expectText\",\"text\":\"Patient Name\"},{\"op\":\"expectText\",\"text\":\"General Practice\"},{\"op\":\"expectText\",\"text\":\"Confirm Booking\"}]}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/book"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "English"
+        },
+        {
+          "op": "expectText",
+          "text": "Appointments"
+        },
+        {
+          "op": "expectText",
+          "text": "Book Appointment"
+        },
+        {
+          "op": "expectText",
+          "text": "Patient Name"
+        },
+        {
+          "op": "expectText",
+          "text": "General Practice"
+        },
+        {
+          "op": "expectText",
+          "text": "Confirm Booking"
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/book"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "English"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectText",
+          "text": "Appointments"
+        },
+        {
+          "op": "expectText",
+          "text": "Book Appointment"
+        },
+        {
+          "op": "expectText",
+          "text": "Patient Name"
+        },
+        {
+          "op": "expectText",
+          "text": "General Practice"
+        },
+        {
+          "op": "expectText",
+          "text": "Confirm Booking"
+        }
+      ],
+      "assertionCount": 5,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Appointments\"},{\"op\":\"expectText\",\"text\":\"Book Appointment\"},{\"op\":\"expectText\",\"text\":\"Patient Name\"},{\"op\":\"expectText\",\"text\":\"General Practice\"},{\"op\":\"expectText\",\"text\":\"Confirm Booking\"}]"
+    },
+    {
+      "index": 2,
+      "id": "T03",
+      "title": "Localized date formatting",
+      "requirement": "R3",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Verify dates render as 2 Desember 2026, 2 Disember 2026, or December 2, 2026 based on locale.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectText\",\"text\":\"2 Desember 2026\"},{\"op\":\"expectText\",\"text\":\"5 Desember 2026\"},{\"op\":\"expectText\",\"text\":\"10 Desember 2026\"},{\"op\":\"click\",\"target\":\"button: Bahasa Melayu\"},{\"op\":\"expectText\",\"text\":\"2 Disember 2026\"},{\"op\":\"expectText\",\"text\":\"5 Disember 2026\"},{\"op\":\"expectText\",\"text\":\"10 Disember 2026\"},{\"op\":\"click\",\"target\":\"button: English\"},{\"op\":\"expectText\",\"text\":\"December 2, 2026\"},{\"op\":\"expectText\",\"text\":\"December 5, 2026\"},{\"op\":\"expectText\",\"text\":\"December 10, 2026\"}]}",
+      "steps": [
+        {
+          "op": "expectText",
+          "text": "2 Desember 2026"
+        },
+        {
+          "op": "expectText",
+          "text": "5 Desember 2026"
+        },
+        {
+          "op": "expectText",
+          "text": "10 Desember 2026"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Bahasa Melayu"
+        },
+        {
+          "op": "expectText",
+          "text": "2 Disember 2026"
+        },
+        {
+          "op": "expectText",
+          "text": "5 Disember 2026"
+        },
+        {
+          "op": "expectText",
+          "text": "10 Disember 2026"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "English"
+        },
+        {
+          "op": "expectText",
+          "text": "December 2, 2026"
+        },
+        {
+          "op": "expectText",
+          "text": "December 5, 2026"
+        },
+        {
+          "op": "expectText",
+          "text": "December 10, 2026"
+        }
+      ],
+      "assertionCount": 9,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"2 Desember 2026\"},{\"op\":\"expectText\",\"text\":\"5 Desember 2026\"},{\"op\":\"expectText\",\"text\":\"10 Desember 2026\"},{\"op\":\"expectText\",\"text\":\"2 Disember 2026\"},{\"op\":\"expectText\",\"text\":\"5 Disember 2026\"},{\"op\":\"expectText\",\"text\":\"10 Disember 2026\"},{\"op\":\"expectText\",\"text\":\"December 2, 2026\"},{\"op\":\"expectText\",\"text\":\"December 5, 2026\"},{\"op\":\"expectText\",\"text\":\"December 10, 2026\"}]"
+    },
+    {
+      "index": 3,
+      "id": "T04",
+      "title": "Navigation between list and book",
+      "requirement": "R4",
+      "setup": "none",
+      "states": [
+        "S01",
+        "S02"
+      ],
+      "goal": "Clicking Book Appointment navigates to /book while keeping the selected language.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"click\",\"target\":\"button: Batalkan\",\"within\":{\"role\":\"row\",\"text\":\"KL-201\"}},{\"op\":\"expectVisible\",\"target\":\"dialog: Konfirmasi Pembatalan\"},{\"op\":\"click\",\"target\":\"button: Ya, Batalkan\"},{\"op\":\"expectUrl\",\"path\":\"/\"},{\"op\":\"expectCount\",\"role\":\"row\",\"count\":2},{\"op\":\"expectText\",\"text\":\"2 janji temu aktif\"}]\n}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Batalkan",
+          "within": {
+            "role": "row",
+            "text": "KL-201"
+          }
+        },
+        {
+          "op": "expectVisible",
+          "role": "dialog",
+          "name": "Konfirmasi Pembatalan"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Ya, Batalkan"
+        },
+        {
+          "op": "expectUrl",
+          "path": "/"
+        },
+        {
+          "op": "expectCount",
+          "role": "row",
+          "count": 2
+        },
+        {
+          "op": "expectText",
+          "text": "2 janji temu aktif"
+        }
+      ],
+      "assertionCount": 4,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"dialog\",\"name\":\"Konfirmasi Pembatalan\"},{\"op\":\"expectUrl\",\"path\":\"/\"},{\"op\":\"expectCount\",\"role\":\"row\",\"count\":2},{\"op\":\"expectText\",\"text\":\"2 janji temu aktif\"}]"
+    },
+    {
+      "index": 4,
+      "id": "T05",
+      "title": "Successful appointment booking",
+      "requirement": "R5",
+      "setup": "none",
+      "states": [
+        "S21",
+        "S02"
+      ],
+      "transition": "S21",
+      "goal": "Submitting a valid form creates KL-204, redirects to /, and displays confirmation message.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectText\",\"text\":\"Nomor telepon harus berisi 8 sampai 15 angka\"},{\"op\":\"expectText\",\"text\":\"Sample entry text\",\"target\":\"textbox: Nama Pasien\"},{\"op\":\"expectText\",\"text\":\"Sample entry text\",\"target\":\"textbox: Nomor Telepon\"},{\"op\":\"expectText\",\"text\":\"Sample description text\",\"target\":\"textbox: Keluhan\"}]}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/book"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nama Pasien",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nomor Telepon",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Poli",
+          "value": "dental"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Tanggal",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Jam Kunjungan",
+          "value": "10:00"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Keluhan",
+          "value": "Sample description text"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Simpan Janji Temu"
+        },
+        {
+          "op": "expectText",
+          "text": "Nomor telepon harus berisi 8 sampai 15 angka"
+        },
+        {
+          "op": "expectText",
+          "text": "Sample entry text",
+          "role": "textbox",
+          "name": "Nama Pasien"
+        },
+        {
+          "op": "expectText",
+          "text": "Sample entry text",
+          "role": "textbox",
+          "name": "Nomor Telepon"
+        },
+        {
+          "op": "expectText",
+          "text": "Sample description text",
+          "role": "textbox",
+          "name": "Keluhan"
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/book"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nama Pasien",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nomor Telepon",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Poli",
+          "value": "dental"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Tanggal",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Jam Kunjungan",
+          "value": "10:00"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Keluhan",
+          "value": "Sample description text"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Simpan Janji Temu"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectText",
+          "text": "Nomor telepon harus berisi 8 sampai 15 angka"
+        },
+        {
+          "op": "expectText",
+          "text": "Sample entry text",
+          "role": "textbox",
+          "name": "Nama Pasien"
+        },
+        {
+          "op": "expectText",
+          "text": "Sample entry text",
+          "role": "textbox",
+          "name": "Nomor Telepon"
+        },
+        {
+          "op": "expectText",
+          "text": "Sample description text",
+          "role": "textbox",
+          "name": "Keluhan"
+        }
+      ],
+      "assertionCount": 4,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Nomor telepon harus berisi 8 sampai 15 angka\"},{\"op\":\"expectText\",\"text\":\"Sample entry text\",\"role\":\"textbox\",\"name\":\"Nama Pasien\"},{\"op\":\"expectText\",\"text\":\"Sample entry text\",\"role\":\"textbox\",\"name\":\"Nomor Telepon\"},{\"op\":\"expectText\",\"text\":\"Sample description text\",\"role\":\"textbox\",\"name\":\"Keluhan\"}]"
+    },
+    {
+      "index": 5,
+      "id": "T06",
+      "title": "Name field validation",
+      "requirement": "R6",
+      "setup": "none",
+      "states": [
+        "S14",
+        "S02"
+      ],
+      "transition": "S14",
+      "goal": "Leaving name empty triggers alert and preserves inputs without creating an appointment.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectText\",\"text\":\"Nama pasien wajib diisi\"},{\"op\":\"expectValue\",\"target\":\"textbox: Nama Pasien\",\"value\":\"\"}]}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/book"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Simpan Janji Temu"
+        },
+        {
+          "op": "expectText",
+          "text": "Nama pasien wajib diisi"
+        },
+        {
+          "op": "expectValue",
+          "role": "textbox",
+          "name": "Nama Pasien",
+          "value": ""
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/book"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Simpan Janji Temu"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectText",
+          "text": "Nama pasien wajib diisi"
+        },
+        {
+          "op": "expectValue",
+          "role": "textbox",
+          "name": "Nama Pasien",
+          "value": ""
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Nama pasien wajib diisi\"},{\"op\":\"expectValue\",\"role\":\"textbox\",\"name\":\"Nama Pasien\",\"value\":\"\"}]"
+    },
+    {
+      "index": 6,
+      "id": "T07",
+      "title": "Phone number validation",
+      "requirement": "R7",
+      "setup": "none",
+      "states": [
+        "S02"
+      ],
+      "goal": "Entering an invalid phone number triggers the required digits error message.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"fill\",\"target\":\"textbox: Nomor Telepon\",\"value\":\"12345\"},{\"op\":\"click\",\"target\":\"button: Simpan Janji Temu\"},{\"op\":\"expectVisible\",\"target\":\"region: Filter Department\",\"text\":\"Nomor telepon harus berisi 8 sampai 15 angka\"}] }",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nomor Telepon",
+          "value": "12345"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Simpan Janji Temu"
+        },
+        {
+          "op": "expectVisible",
+          "role": "region",
+          "name": "Filter Department",
+          "text": "Nomor telepon harus berisi 8 sampai 15 angka"
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"region\",\"name\":\"Filter Department\",\"text\":\"Nomor telepon harus berisi 8 sampai 15 angka\"}]"
+    },
+    {
+      "index": 7,
+      "id": "T08",
+      "title": "Date boundary validation",
+      "requirement": "R8",
+      "setup": "none",
+      "states": [
+        "S02"
+      ],
+      "goal": "Entering a date outside the valid range triggers the specific error message.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"fill\",\"target\":\"combobox: Poli\",\"value\":\"Poli Umum\"},{\"op\":\"fill\",\"target\":\"textbox: Tanggal\",\"value\":\"2026-11-24\"},{\"op\":\"fill\",\"target\":\"textbox: Keluhan\",\"value\":\"Test\"},{\"op\":\"click\",\"target\":\"button: Simpan Janji Temu\"},{\"op\":\"expectVisible\",\"target\":\"button: Sahkan Tempahan\",\"text\":\"Simpan Janji Temu\"},{\"op\":\"expectVisible\",\"target\":\"button: Sahkan Tempahan\",\"text\":\"Simpan Janji Temu\"},{\"op\":\"expectText\",\"text\":\"Tanggal kunjungan tidak boleh sebelum 25 November 2026\"},{\"op\":\"expectVisible\",\"target\":\"textbox: Tanggal\",\"text\":\"2026-11-24\"},{\"op\":\"expectVisible\",\"target\":\"textbox: Keluhan\",\"text\":\"Test\"}]\n}",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "combobox",
+          "name": "Poli",
+          "value": "Poli Umum"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Tanggal",
+          "value": "2026-11-24"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Keluhan",
+          "value": "Test"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Simpan Janji Temu"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Sahkan Tempahan",
+          "text": "Simpan Janji Temu"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Sahkan Tempahan",
+          "text": "Simpan Janji Temu"
+        },
+        {
+          "op": "expectText",
+          "text": "Tanggal kunjungan tidak boleh sebelum 25 November 2026"
+        },
+        {
+          "op": "expectVisible",
+          "role": "textbox",
+          "name": "Tanggal",
+          "text": "2026-11-24"
+        },
+        {
+          "op": "expectVisible",
+          "role": "textbox",
+          "name": "Keluhan",
+          "text": "Test"
+        }
+      ],
+      "assertionCount": 5,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"Sahkan Tempahan\",\"text\":\"Simpan Janji Temu\"},{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"Sahkan Tempahan\",\"text\":\"Simpan Janji Temu\"},{\"op\":\"expectText\",\"text\":\"Tanggal kunjungan tidak boleh sebelum 25 November 2026\"},{\"op\":\"expectVisible\",\"role\":\"textbox\",\"name\":\"Tanggal\",\"text\":\"2026-11-24\"},{\"op\":\"expectVisible\",\"role\":\"textbox\",\"name\":\"Keluhan\",\"text\":\"Test\"}]"
+    },
+    {
+      "index": 8,
+      "id": "T09",
+      "title": "Double-booking prevention",
+      "requirement": "R9",
+      "setup": "none",
+      "states": [
+        "S02"
+      ],
+      "goal": "Booking a slot already occupied triggers the slot availability error message.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"goto\",\"path\":\"/book\"},{\"op\":\"fill\",\"target\":\"combobox: Poli\",\"value\":\"Poli Umum\"},{\"op\":\"fill\",\"target\":\"combobox: Jam Kunjungan\",\"value\":\"09:00\"},{\"op\":\"fill\",\"target\":\"textbox: Tanggal\",\"value\":\"2026-12-02\"},{\"op\":\"fill\",\"target\":\"textbox: Keluhan\",\"value\":\"Test\"},{\"op\":\"click\",\"target\":\"button: Simpan Janji Temu\"},{\"op\":\"expectText\",\"text\":\"Slot waktu pada poli tersebut sudah terisi\"}]\n}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/book"
+        },
+        {
+          "op": "fill",
+          "role": "combobox",
+          "name": "Poli",
+          "value": "Poli Umum"
+        },
+        {
+          "op": "fill",
+          "role": "combobox",
+          "name": "Jam Kunjungan",
+          "value": "09:00"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Tanggal",
+          "value": "2026-12-02"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Keluhan",
+          "value": "Test"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Simpan Janji Temu"
+        },
+        {
+          "op": "expectText",
+          "text": "Slot waktu pada poli tersebut sudah terisi"
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Slot waktu pada poli tersebut sudah terisi\"}]"
+    },
+    {
+      "index": 9,
+      "id": "T10",
+      "title": "Cancel appointment confirmation",
+      "requirement": "R11",
+      "setup": "none",
+      "states": [
+        "S06"
+      ],
+      "transition": "S06",
+      "goal": "Clicking Cancel opens the confirmation modal and marks the appointment as cancelled upon confirmation.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectVisible\",\"target\":\"dialog: Konfirmasi Pembatalan\",\"within\":{ \"role\": \"dialog\",\"text\": \"Konfirmasi Pembatalan\" }},{\"op\":\"expectText\",\"text\": \"Batalkan janji temu KL-201 atas nama Siti Rahayu?\",\"within\":{ \"role\": \"dialog\",\"text\": \"Konfirmasi Pembatalan\" }},{\"op\":\"expectVisible\",\"target\":\"button: Kembali\"},{\"op\":\"expectVisible\",\"target\":\"button: Ya, Batalkan\"},{\"op\":\"expectVisible\",\"target\":\"button: Batalkan\"},{\"op\":\"expectVisible\",\"target\":\"button: Batalkan\"}]\n}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Batalkan",
+          "within": {
+            "role": "row",
+            "text": "KL-201"
+          }
+        },
+        {
+          "op": "expectVisible",
+          "role": "dialog",
+          "name": "Konfirmasi Pembatalan",
+          "within": {
+            "role": "dialog",
+            "text": "Konfirmasi Pembatalan"
+          }
+        },
+        {
+          "op": "expectText",
+          "text": "Batalkan janji temu KL-201 atas nama Siti Rahayu?",
+          "within": {
+            "role": "dialog",
+            "text": "Konfirmasi Pembatalan"
+          }
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Kembali"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Ya, Batalkan"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Batalkan"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Batalkan"
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Batalkan",
+          "within": {
+            "role": "row",
+            "text": "KL-201"
+          }
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectVisible",
+          "role": "dialog",
+          "name": "Konfirmasi Pembatalan",
+          "within": {
+            "role": "dialog",
+            "text": "Konfirmasi Pembatalan"
+          }
+        },
+        {
+          "op": "expectText",
+          "text": "Batalkan janji temu KL-201 atas nama Siti Rahayu?",
+          "within": {
+            "role": "dialog",
+            "text": "Konfirmasi Pembatalan"
+          }
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Kembali"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Ya, Batalkan"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Batalkan"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Batalkan"
+        }
+      ],
+      "assertionCount": 6,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"dialog\",\"name\":\"Konfirmasi Pembatalan\",\"within\":{\"role\":\"dialog\",\"text\":\"Konfirmasi Pembatalan\"}},{\"op\":\"expectText\",\"text\":\"Batalkan janji temu KL-201 atas nama Siti Rahayu?\",\"within\":{\"role\":\"dialog\",\"text\":\"Konfirmasi Pembatalan\"}},{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"Kembali\"},{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"Ya, Batalkan\"},{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"Batalkan\"},{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"Batalkan\"}]"
+    }
+  ],
+  "kedai": [
+    {
+      "index": 0,
+      "id": "T01",
+      "title": "Verify product catalog listing",
+      "requirement": "R1",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Verify homepage displays 8 products, cart count 0, and navigation links Shop, Cart, Orders.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectCount\",\"role\":\"row\",\"count\":9},{\"op\":\"expectText\",\"text\":\"Cart items: 0\"},{\"op\":\"expectVisible\",\"target\":\"link: Shop\"},{\"op\":\"expectVisible\",\"target\":\"link: Cart\"},{\"op\":\"expectVisible\",\"target\":\"link: Orders\"}]}",
+      "steps": [
+        {
+          "op": "expectCount",
+          "role": "row",
+          "count": 9
+        },
+        {
+          "op": "expectText",
+          "text": "Cart items: 0"
+        },
+        {
+          "op": "expectVisible",
+          "role": "link",
+          "name": "Shop"
+        },
+        {
+          "op": "expectVisible",
+          "role": "link",
+          "name": "Cart"
+        },
+        {
+          "op": "expectVisible",
+          "role": "link",
+          "name": "Orders"
+        }
+      ],
+      "assertionCount": 5,
+      "assertionSignature": "[{\"op\":\"expectCount\",\"role\":\"row\",\"count\":9},{\"op\":\"expectText\",\"text\":\"Cart items: 0\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"name\":\"Shop\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"name\":\"Cart\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"name\":\"Orders\"}]"
+    },
+    {
+      "index": 1,
+      "id": "T02",
+      "title": "Filter by Drinks category",
+      "requirement": "R2",
+      "setup": "none",
+      "states": [
+        "S06"
+      ],
+      "transition": "S06",
+      "goal": "Verify selecting Drinks category and applying filters shows only Drink products.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"expectCount\",\n      \"role\": \"row\",\n      \"count\": 3,\n      \"within\": {\n        \"role\": \"table\",\n        \"text\": \"Products\"\n      }\n    },\n    {\n      \"op\": \"expectNoText\",\n      \"text\": \"Pandan\",\n      \"within\": {\n        \"role\": \"table\",\n        \"text\": \"Products\"\n      }\n    },\n    {\n      \"op\": \"expectNoText\",\n      \"text\": \"Artisan\",\n      \"within\": {\n        \"role\": \"table\",\n        \"text\": \"Products\"\n      }\n    },\n    {\n      \"op\": \"expectNoText\",\n      \"text\": \"Sambal\",\n      \"within\": {\n        \"role\": \"table\",\n        \"text\": \"Products\"\n      }\n    },\n    {\n      \"op\": \"expectNoText\",\n      \"text\": \"Ceramic\",\n      \"within\": {\n        \"role\": \"table\",\n        \"text\": \"Products\"\n      }\n    },\n    {\n      \"op\": \"expectNoText\",\n      \"text\": \"Bamboo\",\n      \"within\": {\n        \"role\": \"table\",\n        \"text\": \"Products\"\n      }\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Category",
+          "value": "Drinks"
+        },
+        {
+          "op": "expectCount",
+          "role": "row",
+          "count": 3,
+          "within": {
+            "role": "table",
+            "text": "Products"
+          }
+        },
+        {
+          "op": "expectNoText",
+          "text": "Pandan",
+          "within": {
+            "role": "table",
+            "text": "Products"
+          }
+        },
+        {
+          "op": "expectNoText",
+          "text": "Artisan",
+          "within": {
+            "role": "table",
+            "text": "Products"
+          }
+        },
+        {
+          "op": "expectNoText",
+          "text": "Sambal",
+          "within": {
+            "role": "table",
+            "text": "Products"
+          }
+        },
+        {
+          "op": "expectNoText",
+          "text": "Ceramic",
+          "within": {
+            "role": "table",
+            "text": "Products"
+          }
+        },
+        {
+          "op": "expectNoText",
+          "text": "Bamboo",
+          "within": {
+            "role": "table",
+            "text": "Products"
+          }
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Category",
+          "value": "Drinks"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectCount",
+          "role": "row",
+          "count": 3,
+          "within": {
+            "role": "table",
+            "text": "Products"
+          }
+        },
+        {
+          "op": "expectNoText",
+          "text": "Pandan",
+          "within": {
+            "role": "table",
+            "text": "Products"
+          }
+        },
+        {
+          "op": "expectNoText",
+          "text": "Artisan",
+          "within": {
+            "role": "table",
+            "text": "Products"
+          }
+        },
+        {
+          "op": "expectNoText",
+          "text": "Sambal",
+          "within": {
+            "role": "table",
+            "text": "Products"
+          }
+        },
+        {
+          "op": "expectNoText",
+          "text": "Ceramic",
+          "within": {
+            "role": "table",
+            "text": "Products"
+          }
+        },
+        {
+          "op": "expectNoText",
+          "text": "Bamboo",
+          "within": {
+            "role": "table",
+            "text": "Products"
+          }
+        }
+      ],
+      "assertionCount": 6,
+      "assertionSignature": "[{\"op\":\"expectCount\",\"role\":\"row\",\"count\":3,\"within\":{\"role\":\"table\",\"text\":\"Products\"}},{\"op\":\"expectNoText\",\"text\":\"Pandan\",\"within\":{\"role\":\"table\",\"text\":\"Products\"}},{\"op\":\"expectNoText\",\"text\":\"Artisan\",\"within\":{\"role\":\"table\",\"text\":\"Products\"}},{\"op\":\"expectNoText\",\"text\":\"Sambal\",\"within\":{\"role\":\"table\",\"text\":\"Products\"}},{\"op\":\"expectNoText\",\"text\":\"Ceramic\",\"within\":{\"role\":\"table\",\"text\":\"Products\"}},{\"op\":\"expectNoText\",\"text\":\"Bamboo\",\"within\":{\"role\":\"table\",\"text\":\"Products\"}}]"
+    },
+    {
+      "index": 2,
+      "id": "T03",
+      "title": "Add Kopi O Tin to cart",
+      "requirement": "R3",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Verify clicking Add to cart increments cart count and redirects to /cart with confirmation message.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"click\",\"target\":\"button: Add to cart\",\"within\":{\"role\":\"row\",\"text\":\"Kopi O Tin\"}},{\"op\":\"expectVisible\",\"target\":\"heading: Cart\",\"text\":\"Cart\"},{\"op\":\"expectVisible\",\"target\":\"cell: 1\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"target\":\"cell: RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"target\":\"cell: RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"target\":\"cell: RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"target\":\"cell: RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"target\":\"cell: RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"target\":\"cell: RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"target\":\"cell: RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"target\":\"cell: RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"target\":\"cell: RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"target\":\"cell: RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"target\":\"cell: RM 12.50\",\"text\":\"Kopi O Tin\"}]}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Add to cart",
+          "within": {
+            "role": "row",
+            "text": "Kopi O Tin"
+          }
+        },
+        {
+          "op": "expectVisible",
+          "role": "heading",
+          "name": "Cart",
+          "text": "Cart"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "1",
+          "text": "Kopi O Tin"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "RM 12.50",
+          "text": "Kopi O Tin"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "RM 12.50",
+          "text": "Kopi O Tin"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "RM 12.50",
+          "text": "Kopi O Tin"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "RM 12.50",
+          "text": "Kopi O Tin"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "RM 12.50",
+          "text": "Kopi O Tin"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "RM 12.50",
+          "text": "Kopi O Tin"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "RM 12.50",
+          "text": "Kopi O Tin"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "RM 12.50",
+          "text": "Kopi O Tin"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "RM 12.50",
+          "text": "Kopi O Tin"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "RM 12.50",
+          "text": "Kopi O Tin"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "RM 12.50",
+          "text": "Kopi O Tin"
+        }
+      ],
+      "assertionCount": 13,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"heading\",\"name\":\"Cart\",\"text\":\"Cart\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"1\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"RM 12.50\",\"text\":\"Kopi O Tin\"},{\"op\":\"expectVisible\",\"role\":\"cell\",\"name\":\"RM 12.50\",\"text\":\"Kopi O Tin\"}]"
+    },
+    {
+      "index": 3,
+      "id": "T04",
+      "title": "Update cart quantity to 2",
+      "requirement": "R4",
+      "setup": "withCart",
+      "states": [
+        "S21",
+        "S04"
+      ],
+      "transition": "S21",
+      "goal": "Verify updating quantity to 2 updates line total and displays Cart updated status.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Cart items: 2\",\n      \"target\": \"textbox: Full name\",\n      \"within\": { \"role\": \"textbox\", \"text\": \"Full name\" }\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Cart updated\",\n      \"target\": \"textbox: Full name\",\n      \"within\": { \"role\": \"status\", \"text\": \"Cart updated\" }\n    },\n    {\n      \"op\": \"expectValue\",\n      \"target\": \"spinbutton: Quantity for Kopi O Tin\",\n      \"value\": \"2\",\n      \"within\": { \"role\": \"spinbutton\", \"text\": \"Quantity for Kopi O Tin\" }\n    },\n    {\n      \"op\": \"expectValue\",\n      \"target\": \"cell: 2\",\n      \"value\": \"RM 25.00\",\n      \"within\": { \"role\": \"cell\", \"text\": \"RM 25.00\" }\n    },\n    {\n      \"op\": \"expectValue\",\n      \"target\": \"cell: 2026-11-20\",\n      \"value\": \"RM 33.00\",\n      \"within\": { \"role\": \"cell\", \"text\": \"RM 33.00\" }\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "spinbutton",
+          "name": "Quantity for Kopi O Tin",
+          "value": "2"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Update"
+        },
+        {
+          "op": "expectText",
+          "text": "Cart items: 2",
+          "role": "textbox",
+          "name": "Full name",
+          "within": {
+            "role": "textbox",
+            "text": "Full name"
+          }
+        },
+        {
+          "op": "expectText",
+          "text": "Cart updated",
+          "role": "textbox",
+          "name": "Full name",
+          "within": {
+            "role": "status",
+            "text": "Cart updated"
+          }
+        },
+        {
+          "op": "expectValue",
+          "role": "spinbutton",
+          "name": "Quantity for Kopi O Tin",
+          "value": "2",
+          "within": {
+            "role": "spinbutton",
+            "text": "Quantity for Kopi O Tin"
+          }
+        },
+        {
+          "op": "expectValue",
+          "role": "cell",
+          "name": "2",
+          "value": "RM 25.00",
+          "within": {
+            "role": "cell",
+            "text": "RM 25.00"
+          }
+        },
+        {
+          "op": "expectValue",
+          "role": "cell",
+          "name": "2026-11-20",
+          "value": "RM 33.00",
+          "within": {
+            "role": "cell",
+            "text": "RM 33.00"
+          }
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "fill",
+          "role": "spinbutton",
+          "name": "Quantity for Kopi O Tin",
+          "value": "2"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Update"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectText",
+          "text": "Cart items: 2",
+          "role": "textbox",
+          "name": "Full name",
+          "within": {
+            "role": "textbox",
+            "text": "Full name"
+          }
+        },
+        {
+          "op": "expectText",
+          "text": "Cart updated",
+          "role": "textbox",
+          "name": "Full name",
+          "within": {
+            "role": "status",
+            "text": "Cart updated"
+          }
+        },
+        {
+          "op": "expectValue",
+          "role": "spinbutton",
+          "name": "Quantity for Kopi O Tin",
+          "value": "2",
+          "within": {
+            "role": "spinbutton",
+            "text": "Quantity for Kopi O Tin"
+          }
+        },
+        {
+          "op": "expectValue",
+          "role": "cell",
+          "name": "2",
+          "value": "RM 25.00",
+          "within": {
+            "role": "cell",
+            "text": "RM 25.00"
+          }
+        },
+        {
+          "op": "expectValue",
+          "role": "cell",
+          "name": "2026-11-20",
+          "value": "RM 33.00",
+          "within": {
+            "role": "cell",
+            "text": "RM 33.00"
+          }
+        }
+      ],
+      "assertionCount": 5,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Cart items: 2\",\"role\":\"textbox\",\"name\":\"Full name\",\"within\":{\"role\":\"textbox\",\"text\":\"Full name\"}},{\"op\":\"expectText\",\"text\":\"Cart updated\",\"role\":\"textbox\",\"name\":\"Full name\",\"within\":{\"role\":\"status\",\"text\":\"Cart updated\"}},{\"op\":\"expectValue\",\"role\":\"spinbutton\",\"name\":\"Quantity for Kopi O Tin\",\"value\":\"2\",\"within\":{\"role\":\"spinbutton\",\"text\":\"Quantity for Kopi O Tin\"}},{\"op\":\"expectValue\",\"role\":\"cell\",\"name\":\"2\",\"value\":\"RM 25.00\",\"within\":{\"role\":\"cell\",\"text\":\"RM 25.00\"}},{\"op\":\"expectValue\",\"role\":\"cell\",\"name\":\"2026-11-20\",\"value\":\"RM 33.00\",\"within\":{\"role\":\"cell\",\"text\":\"RM 33.00\"}}]"
+    },
+    {
+      "index": 4,
+      "id": "T05",
+      "title": "Remove item with confirmation",
+      "requirement": "R5",
+      "setup": "withCart",
+      "states": [
+        "S15",
+        "S04"
+      ],
+      "transition": "S15",
+      "goal": "Verify clicking Remove opens confirmation modal and confirms removal upon confirmation.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectVisible\",\"target\":\"dialog: Confirm remove\"},{\"op\":\"expectText\",\"text\":\"Remove Kopi O Tin from your cart?\"},{\"op\":\"expectVisible\",\"target\":\"button: Cancel\"},{\"op\":\"expectVisible\",\"target\":\"button: Confirm\"}]}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Remove"
+        },
+        {
+          "op": "expectVisible",
+          "role": "dialog",
+          "name": "Confirm remove"
+        },
+        {
+          "op": "expectText",
+          "text": "Remove Kopi O Tin from your cart?"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Cancel"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Confirm"
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Remove"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectVisible",
+          "role": "dialog",
+          "name": "Confirm remove"
+        },
+        {
+          "op": "expectText",
+          "text": "Remove Kopi O Tin from your cart?"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Cancel"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Confirm"
+        }
+      ],
+      "assertionCount": 4,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"dialog\",\"name\":\"Confirm remove\"},{\"op\":\"expectText\",\"text\":\"Remove Kopi O Tin from your cart?\"},{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"Cancel\"},{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"Confirm\"}]"
+    },
+    {
+      "index": 5,
+      "id": "T06",
+      "title": "Apply valid SAVE10 coupon",
+      "requirement": "R6",
+      "setup": "withCart",
+      "states": [
+        "S22",
+        "S04"
+      ],
+      "transition": "S22",
+      "goal": "Verify applying SAVE10 coupon applies 10% discount and displays Coupon SAVE10 applied status.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Invalid coupon code\",\n      \"target\": \"region: Coupon\"\n    },\n    {\n      \"op\": \"expectValue\",\n      \"target\": \"textbox: Coupon code\",\n      \"value\": \"Sample entry text\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Coupon code",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Apply coupon"
+        },
+        {
+          "op": "expectText",
+          "text": "Invalid coupon code",
+          "role": "region",
+          "name": "Coupon"
+        },
+        {
+          "op": "expectValue",
+          "role": "textbox",
+          "name": "Coupon code",
+          "value": "Sample entry text"
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Coupon code",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Apply coupon"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectText",
+          "text": "Invalid coupon code",
+          "role": "region",
+          "name": "Coupon"
+        },
+        {
+          "op": "expectValue",
+          "role": "textbox",
+          "name": "Coupon code",
+          "value": "Sample entry text"
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Invalid coupon code\",\"role\":\"region\",\"name\":\"Coupon\"},{\"op\":\"expectValue\",\"role\":\"textbox\",\"name\":\"Coupon code\",\"value\":\"Sample entry text\"}]"
+    },
+    {
+      "index": 6,
+      "id": "T07",
+      "title": "Update shipping to Express",
+      "requirement": "R7",
+      "setup": "withCart",
+      "states": [
+        "S19",
+        "S04"
+      ],
+      "transition": "S19",
+      "goal": "Verify selecting Express shipping updates shipping cost to RM 18.00 and displays Shipping updated.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectText\",\"text\":\"RM 18.00\",\"target\":\"region: Order summary\"},{\"op\":\"expectText\",\"text\":\"Shipping updated\",\"target\":\"region: Shipping\"}]}",
+      "steps": [
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Shipping method",
+          "value": "express"
+        },
+        {
+          "op": "expectText",
+          "text": "RM 18.00",
+          "role": "region",
+          "name": "Order summary"
+        },
+        {
+          "op": "expectText",
+          "text": "Shipping updated",
+          "role": "region",
+          "name": "Shipping"
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Shipping method",
+          "value": "express"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectText",
+          "text": "RM 18.00",
+          "role": "region",
+          "name": "Order summary"
+        },
+        {
+          "op": "expectText",
+          "text": "Shipping updated",
+          "role": "region",
+          "name": "Shipping"
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"RM 18.00\",\"role\":\"region\",\"name\":\"Order summary\"},{\"op\":\"expectText\",\"text\":\"Shipping updated\",\"role\":\"region\",\"name\":\"Shipping\"}]"
+    },
+    {
+      "index": 7,
+      "id": "T08",
+      "title": "Validate order name length",
+      "requirement": "R9",
+      "setup": "withCart",
+      "states": [
+        "S18",
+        "S04"
+      ],
+      "transition": "S18",
+      "goal": "Verify submitting empty name displays Full name is required alert and preserves input.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectText\",\"text\":\"Full name is required\"},{\"op\":\"expectValue\",\"target\":\"textbox: Full name\",\"value\":\"\"}]}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Place order"
+        },
+        {
+          "op": "expectText",
+          "text": "Full name is required"
+        },
+        {
+          "op": "expectValue",
+          "role": "textbox",
+          "name": "Full name",
+          "value": ""
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Place order"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectText",
+          "text": "Full name is required"
+        },
+        {
+          "op": "expectValue",
+          "role": "textbox",
+          "name": "Full name",
+          "value": ""
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Full name is required\"},{\"op\":\"expectValue\",\"role\":\"textbox\",\"name\":\"Full name\",\"value\":\"\"}]"
+    },
+    {
+      "index": 8,
+      "id": "T09",
+      "title": "View seeded order history",
+      "requirement": "R11",
+      "setup": "none",
+      "states": [
+        "S10",
+        "S03"
+      ],
+      "transition": "S10",
+      "goal": "Verify /orders page lists ORD-1001 and clicking link displays order details.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectText\",\"text\":\"Order ORD-1001\"},{\"op\":\"expectText\",\"text\":\"ORD-1001\"},{\"op\":\"expectText\",\"text\":\"Nadia Rahman\"},{\"op\":\"expectText\",\"text\":\"RM 57.00\"},{\"op\":\"expectVisible\",\"target\":\"heading: Order ORD-1001\"},{\"op\":\"expectVisible\",\"target\":\"link: View order history\"}]}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/orders"
+        },
+        {
+          "op": "click",
+          "role": "link",
+          "name": "ORD-1001"
+        },
+        {
+          "op": "expectText",
+          "text": "Order ORD-1001"
+        },
+        {
+          "op": "expectText",
+          "text": "ORD-1001"
+        },
+        {
+          "op": "expectText",
+          "text": "Nadia Rahman"
+        },
+        {
+          "op": "expectText",
+          "text": "RM 57.00"
+        },
+        {
+          "op": "expectVisible",
+          "role": "heading",
+          "name": "Order ORD-1001"
+        },
+        {
+          "op": "expectVisible",
+          "role": "link",
+          "name": "View order history"
+        }
+      ],
+      "prefixSteps": [
+        {
+          "op": "goto",
+          "path": "/orders"
+        },
+        {
+          "op": "click",
+          "role": "link",
+          "name": "ORD-1001"
+        }
+      ],
+      "modelSteps": [
+        {
+          "op": "expectText",
+          "text": "Order ORD-1001"
+        },
+        {
+          "op": "expectText",
+          "text": "ORD-1001"
+        },
+        {
+          "op": "expectText",
+          "text": "Nadia Rahman"
+        },
+        {
+          "op": "expectText",
+          "text": "RM 57.00"
+        },
+        {
+          "op": "expectVisible",
+          "role": "heading",
+          "name": "Order ORD-1001"
+        },
+        {
+          "op": "expectVisible",
+          "role": "link",
+          "name": "View order history"
+        }
+      ],
+      "assertionCount": 6,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Order ORD-1001\"},{\"op\":\"expectText\",\"text\":\"ORD-1001\"},{\"op\":\"expectText\",\"text\":\"Nadia Rahman\"},{\"op\":\"expectText\",\"text\":\"RM 57.00\"},{\"op\":\"expectVisible\",\"role\":\"heading\",\"name\":\"Order ORD-1001\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"name\":\"View order history\"}]"
+    },
+    {
+      "index": 9,
+      "id": "T10",
+      "title": "Navigate to unknown order",
+      "requirement": "R11",
+      "setup": "none",
+      "states": [
+        "S03"
+      ],
+      "goal": "Verify visiting unknown order ID returns HTTP 404 with Order not found heading and Back to shop link.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"goto\",\"path\":\"/orders/ORD-9999\"},{\"op\":\"expectText\",\"text\":\"Order not found\"},{\"op\":\"expectVisible\",\"target\":\"link: Back to shop\"}]}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/orders/ORD-9999"
+        },
+        {
+          "op": "expectText",
+          "text": "Order not found"
+        },
+        {
+          "op": "expectVisible",
+          "role": "link",
+          "name": "Back to shop"
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Order not found\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"name\":\"Back to shop\"}]"
+    }
   ]
 }

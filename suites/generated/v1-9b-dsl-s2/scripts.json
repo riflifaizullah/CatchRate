@@ -1,0 +1,501 @@
+{
+  "kedai": [
+    {
+      "index": 0,
+      "id": "T01",
+      "title": "Verify product catalog and navigation",
+      "requirement": "R1",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Verify homepage displays 8 products, cart count, and navigation links (Shop, Cart, Orders).",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectText\",\"text\":\"Kopi O Tin\",\"role\":\"cell\",\"name\":\"Product\"},{\"op\":\"expectText\",\"text\":\"Teh Tarik Pack\",\"role\":\"cell\",\"name\":\"Product\"},{\"op\":\"expectText\",\"text\":\"Matcha Whisk Set\",\"role\":\"cell\",\"name\":\"Product\"},{\"op\":\"expectText\",\"text\":\"Pandan Kaya Jar\",\"role\":\"cell\",\"name\":\"Product\"},{\"op\":\"expectText\",\"text\":\"Artisan Honey\",\"role\":\"cell\",\"name\":\"Product\"},{\"op\":\"expectText\",\"text\":\"Sambal Chili Paste\",\"role\":\"cell\",\"name\":\"Product\"},{\"op\":\"expectText\",\"text\":\"Ceramic Mug\",\"role\":\"cell\",\"name\":\"Product\"},{\"op\":\"expectText\",\"text\":\"Bamboo Cutting Board\",\"role\":\"cell\",\"name\":\"Product\"},{\"op\":\"expectText\",\"text\":\"Cart items: 0\"},{\"op\":\"expectUrl\",\"path\":\"/\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"name\":\"Shop\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"name\":\"Cart\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"name\":\"Orders\"}]}",
+      "steps": [
+        {
+          "op": "expectText",
+          "text": "Kopi O Tin",
+          "role": "cell",
+          "name": "Product"
+        },
+        {
+          "op": "expectText",
+          "text": "Teh Tarik Pack",
+          "role": "cell",
+          "name": "Product"
+        },
+        {
+          "op": "expectText",
+          "text": "Matcha Whisk Set",
+          "role": "cell",
+          "name": "Product"
+        },
+        {
+          "op": "expectText",
+          "text": "Pandan Kaya Jar",
+          "role": "cell",
+          "name": "Product"
+        },
+        {
+          "op": "expectText",
+          "text": "Artisan Honey",
+          "role": "cell",
+          "name": "Product"
+        },
+        {
+          "op": "expectText",
+          "text": "Sambal Chili Paste",
+          "role": "cell",
+          "name": "Product"
+        },
+        {
+          "op": "expectText",
+          "text": "Ceramic Mug",
+          "role": "cell",
+          "name": "Product"
+        },
+        {
+          "op": "expectText",
+          "text": "Bamboo Cutting Board",
+          "role": "cell",
+          "name": "Product"
+        },
+        {
+          "op": "expectText",
+          "text": "Cart items: 0"
+        },
+        {
+          "op": "expectUrl",
+          "path": "/"
+        },
+        {
+          "op": "expectVisible",
+          "role": "link",
+          "name": "Shop"
+        },
+        {
+          "op": "expectVisible",
+          "role": "link",
+          "name": "Cart"
+        },
+        {
+          "op": "expectVisible",
+          "role": "link",
+          "name": "Orders"
+        }
+      ],
+      "assertionCount": 13,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Kopi O Tin\",\"role\":\"cell\",\"name\":\"Product\"},{\"op\":\"expectText\",\"text\":\"Teh Tarik Pack\",\"role\":\"cell\",\"name\":\"Product\"},{\"op\":\"expectText\",\"text\":\"Matcha Whisk Set\",\"role\":\"cell\",\"name\":\"Product\"},{\"op\":\"expectText\",\"text\":\"Pandan Kaya Jar\",\"role\":\"cell\",\"name\":\"Product\"},{\"op\":\"expectText\",\"text\":\"Artisan Honey\",\"role\":\"cell\",\"name\":\"Product\"},{\"op\":\"expectText\",\"text\":\"Sambal Chili Paste\",\"role\":\"cell\",\"name\":\"Product\"},{\"op\":\"expectText\",\"text\":\"Ceramic Mug\",\"role\":\"cell\",\"name\":\"Product\"},{\"op\":\"expectText\",\"text\":\"Bamboo Cutting Board\",\"role\":\"cell\",\"name\":\"Product\"},{\"op\":\"expectText\",\"text\":\"Cart items: 0\"},{\"op\":\"expectUrl\",\"path\":\"/\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"name\":\"Shop\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"name\":\"Cart\"},{\"op\":\"expectVisible\",\"role\":\"link\",\"name\":\"Orders\"}]"
+    },
+    {
+      "index": 1,
+      "id": "T02",
+      "title": "Verify search and category filter application",
+      "requirement": "R2",
+      "setup": "none",
+      "states": [
+        "S09"
+      ],
+      "goal": "Verify applying filters for search text and category updates product list or shows No products found.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"goto\",\n      \"path\": \"/\"\n    },\n    {\n      \"op\": \"fill\",\n      \"role\": \"textbox\",\n      \"name\": \"Search\",\n      \"value\": \"Sample entry text\"\n    },\n    {\n      \"op\": \"select\",\n      \"role\": \"combobox\",\n      \"name\": \"Category\",\n      \"value\": \"Drinks\"\n    },\n    {\n      \"op\": \"click\",\n      \"role\": \"button\",\n      \"name\": \"Apply filters\"\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"No products found\",\n      \"role\": \"status\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Search",
+          "value": "Sample entry text"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Category",
+          "value": "Drinks"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Apply filters"
+        },
+        {
+          "op": "expectText",
+          "text": "No products found",
+          "role": "status"
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"No products found\",\"role\":\"status\"}]"
+    },
+    {
+      "index": 2,
+      "id": "T03",
+      "title": "Add item to cart and verify redirect",
+      "requirement": "R3",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Verify clicking Add to cart increments quantity and redirects to /cart with success message.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"click\",\"role\":\"button\",\"name\":\"Add to cart\",\"within\":{\"role\":\"row\",\"text\":\"Kopi O Tin\"}},{\"op\":\"expectUrl\",\"path\":\"/cart\"},{\"op\":\"expectText\",\"text\":\"Added Kopi O Tin to cart\"}]}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Add to cart",
+          "within": {
+            "role": "row",
+            "text": "Kopi O Tin"
+          }
+        },
+        {
+          "op": "expectUrl",
+          "path": "/cart"
+        },
+        {
+          "op": "expectText",
+          "text": "Added Kopi O Tin to cart"
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectUrl\",\"path\":\"/cart\"},{\"op\":\"expectText\",\"text\":\"Added Kopi O Tin to cart\"}]"
+    },
+    {
+      "index": 3,
+      "id": "T04",
+      "title": "Update cart quantity with valid integer",
+      "requirement": "R4",
+      "setup": "withCart",
+      "states": [
+        "S04"
+      ],
+      "goal": "Verify submitting valid quantity 1-20 updates line total and displays Cart updated status.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"fill\",\"role\":\"spinbutton\",\"name\":\"Quantity for Kopi O Tin\",\"value\":\"5\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Update\"},{\"op\":\"expectText\",\"text\":\"Cart updated\",\"role\":\"status\"}]}",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "spinbutton",
+          "name": "Quantity for Kopi O Tin",
+          "value": "5"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Update"
+        },
+        {
+          "op": "expectText",
+          "text": "Cart updated",
+          "role": "status"
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Cart updated\",\"role\":\"status\"}]"
+    },
+    {
+      "index": 4,
+      "id": "T05",
+      "title": "Remove cart item via confirmation modal",
+      "requirement": "R5",
+      "setup": "withCart",
+      "states": [
+        "S15"
+      ],
+      "goal": "Verify clicking Remove opens modal, Confirm removes item and redirects with Removed status.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"click\",\"role\":\"button\",\"name\":\"Remove\",\"within\":{\"role\":\"row\",\"text\":\"Kopi O Tin\"}},{\"op\":\"expectVisible\",\"role\":\"dialog\",\"name\":\"Confirm remove\"},{\"op\":\"expectText\",\"text\":\"Remove Kopi O Tin from your cart?\",\"role\":\"dialog\",\"name\":\"Confirm remove\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Confirm\",\"within\":{\"role\":\"dialog\",\"text\":\"Confirm remove\"}},{\"op\":\"expectUrl\",\"path\":\"/cart\"},{\"op\":\"expectText\",\"text\":\"Removed Kopi O Tin from cart\",\"role\":\"status\"}]}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Remove",
+          "within": {
+            "role": "row",
+            "text": "Kopi O Tin"
+          }
+        },
+        {
+          "op": "expectVisible",
+          "role": "dialog",
+          "name": "Confirm remove"
+        },
+        {
+          "op": "expectText",
+          "text": "Remove Kopi O Tin from your cart?",
+          "role": "dialog",
+          "name": "Confirm remove"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Confirm",
+          "within": {
+            "role": "dialog",
+            "text": "Confirm remove"
+          }
+        },
+        {
+          "op": "expectUrl",
+          "path": "/cart"
+        },
+        {
+          "op": "expectText",
+          "text": "Removed Kopi O Tin from cart",
+          "role": "status"
+        }
+      ],
+      "assertionCount": 4,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"dialog\",\"name\":\"Confirm remove\"},{\"op\":\"expectText\",\"text\":\"Remove Kopi O Tin from your cart?\",\"role\":\"dialog\",\"name\":\"Confirm remove\"},{\"op\":\"expectUrl\",\"path\":\"/cart\"},{\"op\":\"expectText\",\"text\":\"Removed Kopi O Tin from cart\",\"role\":\"status\"}]"
+    },
+    {
+      "index": 5,
+      "id": "T06",
+      "title": "Apply valid coupon SAVE10",
+      "requirement": "R6",
+      "setup": "withCart",
+      "states": [
+        "S16"
+      ],
+      "goal": "Verify applying SAVE10 coupon shows applied status and discounts subtotal by 10%.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Coupon code\",\"value\":\"SAVE10\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Apply coupon\"},{\"op\":\"expectVisible\",\"role\":\"status\",\"text\":\"Coupon SAVE10 applied\"}]}",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Coupon code",
+          "value": "SAVE10"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Apply coupon"
+        },
+        {
+          "op": "expectVisible",
+          "role": "status",
+          "text": "Coupon SAVE10 applied"
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"status\",\"text\":\"Coupon SAVE10 applied\"}]"
+    },
+    {
+      "index": 6,
+      "id": "T07",
+      "title": "Change shipping method to Express",
+      "requirement": "R7",
+      "setup": "withCart",
+      "states": [
+        "S19"
+      ],
+      "goal": "Verify selecting Express shipping updates cost to RM 18.00 and displays Shipping updated.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"click\",\"role\":\"combobox\",\"name\":\"Shipping method\",\"within\":{\"role\":\"region\",\"text\":\"Shipping\"}},{\"op\":\"expectValue\",\"role\":\"combobox\",\"name\":\"Shipping method\",\"value\":\"Express (RM 18.00)\",\"within\":{\"role\":\"region\",\"text\":\"Shipping\"}},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Update shipping\",\"within\":{\"role\":\"region\",\"text\":\"Shipping\"}},{\"op\":\"expectText\",\"text\":\"Shipping updated\",\"role\":\"status\"}]}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "combobox",
+          "name": "Shipping method",
+          "within": {
+            "role": "region",
+            "text": "Shipping"
+          }
+        },
+        {
+          "op": "expectValue",
+          "role": "combobox",
+          "name": "Shipping method",
+          "value": "Express (RM 18.00)",
+          "within": {
+            "role": "region",
+            "text": "Shipping"
+          }
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Update shipping",
+          "within": {
+            "role": "region",
+            "text": "Shipping"
+          }
+        },
+        {
+          "op": "expectText",
+          "text": "Shipping updated",
+          "role": "status"
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectValue\",\"role\":\"combobox\",\"name\":\"Shipping method\",\"value\":\"Express (RM 18.00)\",\"within\":{\"role\":\"region\",\"text\":\"Shipping\"}},{\"op\":\"expectText\",\"text\":\"Shipping updated\",\"role\":\"status\"}]"
+    },
+    {
+      "index": 7,
+      "id": "T08",
+      "title": "Verify subtotal rounding for SAVE10 discount",
+      "requirement": "R8",
+      "setup": "withCart",
+      "states": [
+        "S04"
+      ],
+      "goal": "Verify SAVE10 discount is calculated as 10% of subtotal rounded half up to nearest sen.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"fill\",\"role\":\"spinbutton\",\"name\":\"Quantity for Kopi O Tin\",\"value\":\"2\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Update\"},{\"op\":\"expectText\",\"text\":\"RM 25.00\",\"role\":\"cell\"},{\"op\":\"select\",\"role\":\"combobox\",\"name\":\"Shipping method\",\"value\":\"Store pickup (RM 0.00)\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Update shipping\"},{\"op\":\"expectText\",\"text\":\"RM 0.00\",\"role\":\"cell\",\"name\":\"Shipping\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Coupon code\",\"value\":\"SAVE10\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Apply coupon\"},{\"op\":\"expectText\",\"text\":\"Coupon SAVE10 applied\",\"role\":\"status\"},{\"op\":\"expectValue\",\"role\":\"cell\",\"name\":\"Discount\",\"value\":\"-RM 2.53\"}]}",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "spinbutton",
+          "name": "Quantity for Kopi O Tin",
+          "value": "2"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Update"
+        },
+        {
+          "op": "expectText",
+          "text": "RM 25.00",
+          "role": "cell"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Shipping method",
+          "value": "Store pickup (RM 0.00)"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Update shipping"
+        },
+        {
+          "op": "expectText",
+          "text": "RM 0.00",
+          "role": "cell",
+          "name": "Shipping"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Coupon code",
+          "value": "SAVE10"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Apply coupon"
+        },
+        {
+          "op": "expectText",
+          "text": "Coupon SAVE10 applied",
+          "role": "status"
+        },
+        {
+          "op": "expectValue",
+          "role": "cell",
+          "name": "Discount",
+          "value": "-RM 2.53"
+        }
+      ],
+      "assertionCount": 4,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"RM 25.00\",\"role\":\"cell\"},{\"op\":\"expectText\",\"text\":\"RM 0.00\",\"role\":\"cell\",\"name\":\"Shipping\"},{\"op\":\"expectText\",\"text\":\"Coupon SAVE10 applied\",\"role\":\"status\"},{\"op\":\"expectValue\",\"role\":\"cell\",\"name\":\"Discount\",\"value\":\"-RM 2.53\"}]"
+    },
+    {
+      "index": 8,
+      "id": "T09",
+      "title": "Validate checkout form with short name error",
+      "requirement": "R9",
+      "setup": "withCart",
+      "states": [
+        "S18"
+      ],
+      "goal": "Verify submitting checkout with empty name displays Full name is required alert.",
+      "compiled": false,
+      "rejectReason": "no_assertion_after_last_action",
+      "rejectMessage": "Script must include at least one assertion after its last action",
+      "rawOutput": "{\"steps\":[{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Full name\",\"value\":\"\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Delivery address\",\"value\":\"123 Main St\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Place order\",\"within\":{\"role\":\"dialog\",\"text\":\"Confirm remove\"}}]\n}",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Full name",
+          "value": ""
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Delivery address",
+          "value": "123 Main St"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Place order",
+          "within": {
+            "role": "dialog",
+            "text": "Confirm remove"
+          }
+        }
+      ],
+      "assertionCount": 0,
+      "assertionSignature": "[]"
+    },
+    {
+      "index": 9,
+      "id": "T10",
+      "title": "Verify order history list and link",
+      "requirement": "R10",
+      "setup": "none",
+      "states": [
+        "S03"
+      ],
+      "goal": "Verify /orders page lists ORD-1001 and links to its detail page.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectText\",\"text\":\"Order history\",\"role\":\"heading\"},{\"op\":\"expectText\",\"text\":\"ORD-1001\",\"role\":\"link\"},{\"op\":\"expectUrl\",\"path\":\"/orders/ORD-1001\"}]}",
+      "steps": [
+        {
+          "op": "expectText",
+          "text": "Order history",
+          "role": "heading"
+        },
+        {
+          "op": "expectText",
+          "text": "ORD-1001",
+          "role": "link"
+        },
+        {
+          "op": "expectUrl",
+          "path": "/orders/ORD-1001"
+        }
+      ],
+      "assertionCount": 3,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Order history\",\"role\":\"heading\"},{\"op\":\"expectText\",\"text\":\"ORD-1001\",\"role\":\"link\"},{\"op\":\"expectUrl\",\"path\":\"/orders/ORD-1001\"}]"
+    }
+  ]
+}
