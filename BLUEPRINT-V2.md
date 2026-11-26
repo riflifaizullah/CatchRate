@@ -78,3 +78,9 @@ indicative only.
 ## 7. Change log
 
 - 26 Nov 2026: written by Opus after the v1 results; approved by Rifli the same day.
+- 26 Nov 2026: phase 1 gate passed (35a27b4). Phase 2: 8 D mutants written by Opus from SPEC.md and server.ts, baseline D not opened,
+  sealed in `../CatchRate-sealed/v2/`. edits.mjs sha256 e9f4f62268ea024af506f70d4db1e0662f65c091c194b8ebc4034e14b4089ac5, mutant files
+  (hashMutantFiles) 51f1a8a32944060cd6ca905f215bd6c35c696915587a9d5e072b0d6fe68d7711. Witnesses 8 of 8. D-08's first witness had one
+  step (DSL minimum is 2); a leading `expectText` was added to the witness, the edit was not changed.
+- 27 Nov 2026: phase 3 gate passed (523a4e2): 90 of 90 tests, offline replay identical for the 4 tasklist v2 suites, clean-run numbers
+  reproduced. All failing v2 tests on tasklist fail on a model-written assertion, none on a generated action prefix.
