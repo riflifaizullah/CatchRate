@@ -1,0 +1,46 @@
+{
+  "id": "A-02",
+  "app": "tasklist",
+  "class": "validation",
+  "requirement": "R3",
+  "author": "claude-opus-5-5",
+  "description": "A name of exactly 40 characters is rejected",
+  "edits": [
+    {
+      "file": "public/app.js",
+      "find": "if (name.length > 40) {",
+      "replace": "if (name.length >= 40) {"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "A-02",
+      "title": "Witness for A-02",
+      "requirement": "R3",
+      "setup": "none",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Item name",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Add item"
+        },
+        {
+          "op": "expectVisible",
+          "role": "checkbox",
+          "name": "Mark AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA as bought"
+        }
+      ]
+    }
+  }
+}

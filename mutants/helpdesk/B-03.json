@@ -1,0 +1,49 @@
+{
+  "id": "B-03",
+  "app": "helpdesk",
+  "class": "validation",
+  "requirement": "R9",
+  "author": "claude-opus-5-5",
+  "description": "A ticket can be resolved without a resolution note",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "values.status === 'Resolved' && !resolutionNote) {",
+      "replace": "values.status === 'Resolved' && !resolutionNote && !assignee) {"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "B-03",
+      "title": "Witness for B-03",
+      "requirement": "R9",
+      "setup": "login",
+      "steps": [
+        {
+          "op": "expectText",
+          "text": "Showing 1-5 of 8 tickets"
+        },
+        {
+          "op": "goto",
+          "path": "/tickets/TK-101/edit"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Status",
+          "value": "Resolved"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Save changes"
+        },
+        {
+          "op": "expectText",
+          "text": "Resolution note is required when resolving a ticket"
+        }
+      ]
+    }
+  }
+}

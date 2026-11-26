@@ -1,0 +1,41 @@
+{
+  "id": "B-02",
+  "app": "helpdesk",
+  "class": "logic",
+  "requirement": "R5",
+  "author": "claude-opus-5-5",
+  "description": "Search ignores the ticket ID",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "if (needle && !t.id.toLowerCase().includes(needle) && !t.title",
+      "replace": "if (needle && !t.title"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "B-02",
+      "title": "Witness for B-02",
+      "requirement": "R5",
+      "setup": "login",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Search",
+          "value": "TK-104"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Apply filters"
+        },
+        {
+          "op": "expectText",
+          "text": "Showing 1-1 of 1 tickets"
+        }
+      ]
+    }
+  }
+}

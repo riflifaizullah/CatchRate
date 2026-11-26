@@ -1,0 +1,35 @@
+{
+  "id": "A-03",
+  "app": "tasklist",
+  "class": "logic",
+  "requirement": "R10",
+  "author": "claude-opus-5-5",
+  "description": "Summary remaining units include bought items",
+  "edits": [
+    {
+      "file": "public/app.js",
+      "find": "const remUnits = toBuy.reduce(",
+      "replace": "const remUnits = catItems.reduce("
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "A-03",
+      "title": "Witness for A-03",
+      "requirement": "R10",
+      "setup": "none",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/summary"
+        },
+        {
+          "op": "expectVisible",
+          "role": "row",
+          "name": "Produce 0 1 0"
+        }
+      ]
+    }
+  }
+}

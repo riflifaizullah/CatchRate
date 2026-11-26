@@ -1,0 +1,45 @@
+{
+  "id": "C-03",
+  "app": "klinik",
+  "class": "localization",
+  "requirement": "R2",
+  "author": "claude-opus-5-5",
+  "description": "English page shows the cancelled status in Indonesian",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "cancelled: 'Cancelled',",
+      "replace": "cancelled: 'Dibatalkan',"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "C-03",
+      "title": "Witness for C-03",
+      "requirement": "R2",
+      "setup": "langEn",
+      "steps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Cancel",
+          "within": {
+            "role": "row",
+            "text": "KL-201"
+          }
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Yes, Cancel"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "Cancelled"
+        }
+      ]
+    }
+  }
+}

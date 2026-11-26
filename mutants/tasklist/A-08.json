@@ -1,0 +1,35 @@
+{
+  "id": "A-08",
+  "app": "tasklist",
+  "class": "a11y",
+  "requirement": "R12",
+  "author": "claude-opus-5-5",
+  "description": "Search box is not tied to its label",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "<label for=\"search-items\">",
+      "replace": "<label for=\"search-item\">"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "A-08",
+      "title": "Witness for A-08",
+      "requirement": "R12",
+      "setup": "none",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "expectVisible",
+          "role": "textbox",
+          "name": "Search items"
+        }
+      ]
+    }
+  }
+}

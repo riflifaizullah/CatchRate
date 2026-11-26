@@ -1,0 +1,73 @@
+{
+  "id": "C-06",
+  "app": "klinik",
+  "class": "logic",
+  "requirement": "R1",
+  "author": "claude-opus-5-5",
+  "description": "Appointments on the same day are listed latest first",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "const timeCmp = a.time.localeCompare(b.time);",
+      "replace": "const timeCmp = b.time.localeCompare(a.time);"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "C-06",
+      "title": "Witness for C-06",
+      "requirement": "R1",
+      "setup": "none",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/book"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nama Pasien",
+          "value": "Rina Dewi"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nomor Telepon",
+          "value": "+628111222333"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Tanggal",
+          "value": "2026-12-02"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Keluhan",
+          "value": "Kontrol"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Jam Kunjungan",
+          "value": "11:00"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Simpan Janji Temu"
+        },
+        {
+          "op": "expectOrder",
+          "role": "row",
+          "texts": [
+            "KL-201",
+            "KL-204"
+          ]
+        }
+      ]
+    }
+  }
+}

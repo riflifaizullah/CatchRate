@@ -1,0 +1,45 @@
+{
+  "id": "B-01",
+  "app": "helpdesk",
+  "class": "logic",
+  "requirement": "R6",
+  "author": "claude-opus-5-5",
+  "description": "Priority sort breaks ties by ID descending",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "PRIORITY_RANK[a.priority];\n      return diff !== 0 ? diff : a.num - b.num;",
+      "replace": "PRIORITY_RANK[a.priority];\n      return diff !== 0 ? diff : b.num - a.num;"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "B-01",
+      "title": "Witness for B-01",
+      "requirement": "R6",
+      "setup": "login",
+      "steps": [
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Sort",
+          "value": "Priority (highest first)"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Apply filters"
+        },
+        {
+          "op": "expectOrder",
+          "role": "row",
+          "texts": [
+            "TK-102",
+            "TK-105"
+          ]
+        }
+      ]
+    }
+  }
+}

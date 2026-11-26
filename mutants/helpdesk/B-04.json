@@ -1,0 +1,61 @@
+{
+  "id": "B-04",
+  "app": "helpdesk",
+  "class": "validation",
+  "requirement": "R8",
+  "author": "claude-opus-5-5",
+  "description": "Descriptions longer than 500 characters are accepted",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "if (description.length > 500)",
+      "replace": "if (description.length > 5000)"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "B-04",
+      "title": "Witness for B-04",
+      "requirement": "R8",
+      "setup": "login",
+      "steps": [
+        {
+          "op": "expectText",
+          "text": "Showing 1-5 of 8 tickets"
+        },
+        {
+          "op": "goto",
+          "path": "/tickets/new"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Title",
+          "value": "Laptop fan noise"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Description",
+          "value": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Assignee",
+          "value": "Amina"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Create ticket"
+        },
+        {
+          "op": "expectText",
+          "text": "Description must be 500 characters or fewer"
+        }
+      ]
+    }
+  }
+}

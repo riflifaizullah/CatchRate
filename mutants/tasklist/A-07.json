@@ -1,0 +1,39 @@
+{
+  "id": "A-07",
+  "app": "tasklist",
+  "class": "navigation",
+  "requirement": "R10",
+  "author": "claude-opus-5-5",
+  "description": "Shopping List link in the top navigation points to Summary",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "<a href=\"/\"${active === 'list'",
+      "replace": "<a href=\"/summary\"${active === 'list'"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "A-07",
+      "title": "Witness for A-07",
+      "requirement": "R10",
+      "setup": "none",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/summary"
+        },
+        {
+          "op": "click",
+          "role": "link",
+          "name": "Shopping List"
+        },
+        {
+          "op": "expectUrl",
+          "path": "/"
+        }
+      ]
+    }
+  }
+}

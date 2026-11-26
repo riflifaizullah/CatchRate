@@ -1,0 +1,55 @@
+{
+  "id": "C-01",
+  "app": "klinik",
+  "class": "localization",
+  "requirement": "R6",
+  "author": "claude-opus-5-5",
+  "description": "Malay page shows the Indonesian error for an empty reason",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "errReasonRequired: 'Sila nyatakan aduan anda'",
+      "replace": "errReasonRequired: 'Keluhan wajib diisi'"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "C-01",
+      "title": "Witness for C-01",
+      "requirement": "R6",
+      "setup": "langMs",
+      "steps": [
+        {
+          "op": "expectLang",
+          "lang": "ms"
+        },
+        {
+          "op": "goto",
+          "path": "/book"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nama Pesakit",
+          "value": "Rina"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nombor Telefon",
+          "value": "+60111222333"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Sahkan Tempahan"
+        },
+        {
+          "op": "expectText",
+          "text": "Sila nyatakan aduan anda"
+        }
+      ]
+    }
+  }
+}

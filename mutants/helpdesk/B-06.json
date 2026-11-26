@@ -1,0 +1,54 @@
+{
+  "id": "B-06",
+  "app": "helpdesk",
+  "class": "navigation",
+  "requirement": "R4",
+  "author": "claude-opus-5-5",
+  "description": "Paging forgets the chosen sort order",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "<input type=\"hidden\" name=\"sort\" value=\"${esc(sort)}\">",
+      "replace": "<input type=\"hidden\" name=\"sort\" value=\"newest\">"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "B-06",
+      "title": "Witness for B-06",
+      "requirement": "R4",
+      "setup": "login",
+      "steps": [
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Sort",
+          "value": "Title (A-Z)"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Apply filters"
+        },
+        {
+          "op": "expectUrl",
+          "path": "/tickets?status=All&priority=All&search=&sort=title"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Next"
+        },
+        {
+          "op": "expectText",
+          "text": "Page 2 of 2"
+        },
+        {
+          "op": "expectText",
+          "text": "VPN drops every hour"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "B-05",
+  "app": "helpdesk",
+  "class": "ui-state",
+  "requirement": "R8",
+  "author": "claude-opus-5-5",
+  "description": "Edit form drops the typed values after a validation error",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "renderTicketFormPage('edit', values, error, ticket.id)",
+      "replace": "renderTicketFormPage('edit', ticket, error, ticket.id)"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "B-05",
+      "title": "Witness for B-05",
+      "requirement": "R8",
+      "setup": "login",
+      "steps": [
+        {
+          "op": "expectText",
+          "text": "Showing 1-5 of 8 tickets"
+        },
+        {
+          "op": "goto",
+          "path": "/tickets/TK-101/edit"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Title",
+          "value": "abc"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Save changes"
+        },
+        {
+          "op": "expectText",
+          "text": "Title must be at least 5 characters"
+        },
+        {
+          "op": "expectValue",
+          "role": "textbox",
+          "name": "Title",
+          "value": "abc"
+        }
+      ]
+    }
+  }
+}

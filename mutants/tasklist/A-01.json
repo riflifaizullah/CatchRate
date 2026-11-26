@@ -1,0 +1,44 @@
+{
+  "id": "A-01",
+  "app": "tasklist",
+  "class": "logic",
+  "requirement": "R7",
+  "author": "claude-opus-5-5",
+  "description": "Quantity sort breaks ties by name Z-A instead of A-Z",
+  "edits": [
+    {
+      "file": "public/app.js",
+      "find": "if (b.qty !== a.qty) return b.qty - a.qty;\n          return a.name.toLowerCase().localeCompare(b.name.toLowerCase());",
+      "replace": "if (b.qty !== a.qty) return b.qty - a.qty;\n          return b.name.toLowerCase().localeCompare(a.name.toLowerCase());"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "A-01",
+      "title": "Witness for A-01",
+      "requirement": "R7",
+      "setup": "none",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Sort by",
+          "value": "Quantity (high-low)"
+        },
+        {
+          "op": "expectOrder",
+          "role": "row",
+          "texts": [
+            "Dish Soap",
+            "Sourdough Bread"
+          ]
+        }
+      ]
+    }
+  }
+}

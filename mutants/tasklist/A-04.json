@@ -1,0 +1,44 @@
+{
+  "id": "A-04",
+  "app": "tasklist",
+  "class": "ui-state",
+  "requirement": "R4",
+  "author": "claude-opus-5-5",
+  "description": "Toggling bought is lost on reload",
+  "edits": [
+    {
+      "file": "public/app.js",
+      "find": "item.bought = cb.checked;\n          saveState(state);",
+      "replace": "item.bought = cb.checked;"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "A-04",
+      "title": "Witness for A-04",
+      "requirement": "R4",
+      "setup": "none",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "checkbox",
+          "name": "Mark Whole Milk as bought"
+        },
+        {
+          "op": "reload"
+        },
+        {
+          "op": "expectChecked",
+          "role": "checkbox",
+          "name": "Mark Whole Milk as bought",
+          "checked": true
+        }
+      ]
+    }
+  }
+}

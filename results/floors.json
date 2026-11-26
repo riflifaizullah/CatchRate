@@ -1,6 +1,6 @@
 {
-  "storedRunId": "TBD",
-  "injectRunId": "TBD",
+  "storedRunId": "phase3-grid",
+  "injectRunId": "phase3-inject",
   "tolerance": {
     "maxCaughtDrop": 1,
     "maxKeptDrop": 1

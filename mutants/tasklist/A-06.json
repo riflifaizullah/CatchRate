@@ -1,0 +1,44 @@
+{
+  "id": "A-06",
+  "app": "tasklist",
+  "class": "label",
+  "requirement": "R4",
+  "author": "claude-opus-5-5",
+  "description": "Counter says \"1 units\" instead of \"1 unit\"",
+  "edits": [
+    {
+      "file": "public/app.js",
+      "find": "const unitWord = remUnits === 1 ? 'unit' : 'units';",
+      "replace": "const unitWord = 'units';"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "A-06",
+      "title": "Witness for A-06",
+      "requirement": "R4",
+      "setup": "none",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "checkbox",
+          "name": "Mark Whole Milk as bought"
+        },
+        {
+          "op": "click",
+          "role": "checkbox",
+          "name": "Mark Sourdough Bread as bought"
+        },
+        {
+          "op": "expectText",
+          "text": "1 item remaining (1 unit)"
+        }
+      ]
+    }
+  }
+}

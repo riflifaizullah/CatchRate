@@ -1,0 +1,49 @@
+{
+  "id": "C-08",
+  "app": "klinik",
+  "class": "ui-state",
+  "requirement": "R11",
+  "author": "claude-opus-5-5",
+  "description": "Active counter still counts cancelled appointments",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "session.appointments.filter((a) => a.status === 'scheduled').length;",
+      "replace": "session.appointments.length;"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "C-08",
+      "title": "Witness for C-08",
+      "requirement": "R11",
+      "setup": "none",
+      "steps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Batalkan",
+          "within": {
+            "role": "row",
+            "text": "KL-201"
+          }
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Ya, Batalkan"
+        },
+        {
+          "op": "expectVisible",
+          "role": "cell",
+          "name": "Dibatalkan"
+        },
+        {
+          "op": "expectText",
+          "text": "2 janji temu aktif"
+        }
+      ]
+    }
+  }
+}

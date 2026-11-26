@@ -1,0 +1,34 @@
+{
+  "id": "C-02",
+  "app": "klinik",
+  "class": "localization",
+  "requirement": "R3",
+  "author": "claude-opus-5-5",
+  "description": "Malay dates use the Indonesian month name Desember",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "'Disember',",
+      "replace": "'Desember',"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "C-02",
+      "title": "Witness for C-02",
+      "requirement": "R3",
+      "setup": "langMs",
+      "steps": [
+        {
+          "op": "expectText",
+          "text": "2 Disember 2026"
+        },
+        {
+          "op": "expectLang",
+          "lang": "ms"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "B-08",
+  "app": "helpdesk",
+  "class": "a11y",
+  "requirement": "R12",
+  "author": "claude-opus-5-5",
+  "description": "Confirm dialog has no accessible name",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "aria-labelledby=\"dialog-title\"",
+      "replace": "aria-labelledby=\"dialog-heading\""
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "B-08",
+      "title": "Witness for B-08",
+      "requirement": "R12",
+      "setup": "login",
+      "steps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Delete",
+          "within": {
+            "role": "row",
+            "text": "TK-101"
+          }
+        },
+        {
+          "op": "expectVisible",
+          "role": "dialog",
+          "name": "Confirm delete"
+        }
+      ]
+    }
+  }
+}

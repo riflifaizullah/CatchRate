@@ -1,0 +1,61 @@
+{
+  "id": "B-07",
+  "app": "helpdesk",
+  "class": "label",
+  "requirement": "R7",
+  "author": "claude-opus-5-5",
+  "description": "Creating a ticket shows \"Ticket updated\"",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "session.flash = 'Ticket created';",
+      "replace": "session.flash = 'Ticket updated';"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "B-07",
+      "title": "Witness for B-07",
+      "requirement": "R7",
+      "setup": "login",
+      "steps": [
+        {
+          "op": "expectText",
+          "text": "Showing 1-5 of 8 tickets"
+        },
+        {
+          "op": "goto",
+          "path": "/tickets/new"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Title",
+          "value": "Laptop fan noise"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Description",
+          "value": "Loud"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Assignee",
+          "value": "Amina"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Create ticket"
+        },
+        {
+          "op": "expectText",
+          "text": "Ticket created"
+        }
+      ]
+    }
+  }
+}

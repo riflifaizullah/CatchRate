@@ -1,0 +1,34 @@
+{
+  "id": "C-07",
+  "app": "klinik",
+  "class": "a11y",
+  "requirement": "R12",
+  "author": "claude-opus-5-5",
+  "description": "Page language attribute stays Indonesian after switching",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "<html lang=\"${lang}\">",
+      "replace": "<html lang=\"id\">"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "C-07",
+      "title": "Witness for C-07",
+      "requirement": "R12",
+      "setup": "langEn",
+      "steps": [
+        {
+          "op": "expectText",
+          "text": "3 active appointments"
+        },
+        {
+          "op": "expectLang",
+          "lang": "en"
+        }
+      ]
+    }
+  }
+}

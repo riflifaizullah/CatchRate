@@ -1,0 +1,45 @@
+{
+  "id": "A-05",
+  "app": "tasklist",
+  "class": "ui-state",
+  "requirement": "R9",
+  "author": "claude-opus-5-5",
+  "description": "Clear bought stays enabled when nothing is bought",
+  "edits": [
+    {
+      "file": "public/app.js",
+      "find": "clearBoughtBtn.disabled = boughtCount === 0;",
+      "replace": "clearBoughtBtn.disabled = state.items.length === 0;"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "A-05",
+      "title": "Witness for A-05",
+      "requirement": "R9",
+      "setup": "none",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/"
+        },
+        {
+          "op": "click",
+          "role": "checkbox",
+          "name": "Mark Bananas as bought"
+        },
+        {
+          "op": "press",
+          "key": "Enter",
+          "role": "button",
+          "name": "Clear bought"
+        },
+        {
+          "op": "expectHidden",
+          "role": "dialog"
+        }
+      ]
+    }
+  }
+}
