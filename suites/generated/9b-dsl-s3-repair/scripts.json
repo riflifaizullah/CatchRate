@@ -1,0 +1,1414 @@
+{
+  "tasklist": [
+    {
+      "index": 0,
+      "id": "T01",
+      "title": "Verify seeded items and initial counter",
+      "requirement": "R1",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Visiting / displays four seeded items and the status bar shows '3 items remaining (4 units)'.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"expectVisible\",\n      \"role\": \"status\",\n      \"text\": \"3 items remaining (4 units)\"\n    },\n    {\n      \"op\": \"expectCount\",\n      \"role\": \"row\",\n      \"count\": 5\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "expectVisible",
+          "role": "status",
+          "text": "3 items remaining (4 units)"
+        },
+        {
+          "op": "expectCount",
+          "role": "row",
+          "count": 5
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"status\",\"text\":\"3 items remaining (4 units)\"},{\"op\":\"expectCount\",\"role\":\"row\",\"count\":5}]"
+    },
+    {
+      "index": 1,
+      "id": "T02",
+      "title": "Add new item and verify persistence",
+      "requirement": "R2",
+      "setup": "none",
+      "states": [
+        "S01",
+        "S23"
+      ],
+      "goal": "Submitting a valid item adds it to the list, clears the name field, and persists after reload.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Item name\",\"value\":\"Eggs\"},{\"op\":\"click\",\"role\":\"combobox\",\"name\":\"Category\",\"within\":{\"role\":\"combobox\",\"text\":\"Category filter\"}},{\"op\":\"select\",\"role\":\"combobox\",\"name\":\"Category\",\"value\":\"Dairy\",\"within\":{\"role\":\"combobox\",\"text\":\"Category filter\"}},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Add item\"},{\"op\":\"expectVisible\",\"role\":\"textbox\",\"name\":\"Item name\"},{\"op\":\"expectHidden\",\"role\":\"textbox\",\"name\":\"Item name\"},{\"op\":\"reload\"},{\"op\":\"expectVisible\",\"role\":\"checkbox\",\"name\":\"Mark Eggs as bought\"}]}",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Item name",
+          "value": "Eggs"
+        },
+        {
+          "op": "click",
+          "role": "combobox",
+          "name": "Category",
+          "within": {
+            "role": "combobox",
+            "text": "Category filter"
+          }
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Category",
+          "value": "Dairy",
+          "within": {
+            "role": "combobox",
+            "text": "Category filter"
+          }
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Add item"
+        },
+        {
+          "op": "expectVisible",
+          "role": "textbox",
+          "name": "Item name"
+        },
+        {
+          "op": "expectHidden",
+          "role": "textbox",
+          "name": "Item name"
+        },
+        {
+          "op": "reload"
+        },
+        {
+          "op": "expectVisible",
+          "role": "checkbox",
+          "name": "Mark Eggs as bought"
+        }
+      ],
+      "assertionCount": 3,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"textbox\",\"name\":\"Item name\"},{\"op\":\"expectHidden\",\"role\":\"textbox\",\"name\":\"Item name\"},{\"op\":\"expectVisible\",\"role\":\"checkbox\",\"name\":\"Mark Eggs as bought\"}]"
+    },
+    {
+      "index": 2,
+      "id": "T03",
+      "title": "Validate empty item name input",
+      "requirement": "R3",
+      "setup": "none",
+      "states": [
+        "S01",
+        "S03"
+      ],
+      "goal": "Entering an empty name and submitting triggers an alert with the message 'Item name is required'.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"fill\",\n      \"role\": \"textbox\",\n      \"name\": \"Item name\",\n      \"value\": \"\"\n    },\n    {\n      \"op\": \"click\",\n      \"role\": \"button\",\n      \"name\": \"Add item\"\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Item name is required\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Item name",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Add item"
+        },
+        {
+          "op": "expectText",
+          "text": "Item name is required"
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Item name is required\"}]"
+    },
+    {
+      "index": 3,
+      "id": "T04",
+      "title": "Toggle item bought state and counter",
+      "requirement": "R4",
+      "setup": "none",
+      "states": [
+        "S01",
+        "S04"
+      ],
+      "goal": "Checking the 'Mark as bought' checkbox updates the item status and updates the counter grammar.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"click\",\"role\":\"checkbox\",\"name\":\"Mark Whole Milk as bought\",\"within\":{\"role\":\"row\",\"text\":\"Whole Milk\"}},{\"op\":\"expectVisible\",\"role\":\"status\",\"text\":\"2 items remaining\"},{\"op\":\"expectVisible\",\"role\":\"status\",\"text\":\"3 units\"}]}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "checkbox",
+          "name": "Mark Whole Milk as bought",
+          "within": {
+            "role": "row",
+            "text": "Whole Milk"
+          }
+        },
+        {
+          "op": "expectVisible",
+          "role": "status",
+          "text": "2 items remaining"
+        },
+        {
+          "op": "expectVisible",
+          "role": "status",
+          "text": "3 units"
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"status\",\"text\":\"2 items remaining\"},{\"op\":\"expectVisible\",\"role\":\"status\",\"text\":\"3 units\"}]"
+    },
+    {
+      "index": 4,
+      "id": "T05",
+      "title": "Verify quantity bounds and button states",
+      "requirement": "R5",
+      "setup": "none",
+      "states": [
+        "S01",
+        "S10"
+      ],
+      "goal": "Increasing quantity to 99 disables the increase button, and decreasing to 1 disables the decrease button.",
+      "compiled": false,
+      "rejectReason": "no_assertion_after_last_action",
+      "rejectMessage": "Script must include at least one assertion after its last action",
+      "rawOutput": "{\"steps\":[{\"op\":\"click\",\"role\":\"link\",\"name\":\"Shopping List\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Increase quantity for Whole Milk\"},{\"op\":\"expectValue\",\"role\":\"spinbutton\",\"name\":\"Quantity\",\"value\":\"2\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Increase quantity for Whole Milk\"},{\"op\":\"expectValue\",\"role\":\"spinbutton\",\"name\":\"Quantity\",\"value\":\"3\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Increase quantity for Whole Milk\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Increase quantity for Whole Milk\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Increase quantity for Whole Milk\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Increase quantity for Whole Milk\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Increase quantity for Whole Milk\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Increase quantity for Whole Milk\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Increase quantity for Whole Milk\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Increase quantity for Whole Milk\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Increase quantity for Whole Milk\"}]\n}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "link",
+          "name": "Shopping List"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Increase quantity for Whole Milk"
+        },
+        {
+          "op": "expectValue",
+          "role": "spinbutton",
+          "name": "Quantity",
+          "value": "2"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Increase quantity for Whole Milk"
+        },
+        {
+          "op": "expectValue",
+          "role": "spinbutton",
+          "name": "Quantity",
+          "value": "3"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Increase quantity for Whole Milk"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Increase quantity for Whole Milk"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Increase quantity for Whole Milk"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Increase quantity for Whole Milk"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Increase quantity for Whole Milk"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Increase quantity for Whole Milk"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Increase quantity for Whole Milk"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Increase quantity for Whole Milk"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Increase quantity for Whole Milk"
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectValue\",\"role\":\"spinbutton\",\"name\":\"Quantity\",\"value\":\"2\"},{\"op\":\"expectValue\",\"role\":\"spinbutton\",\"name\":\"Quantity\",\"value\":\"3\"}]"
+    },
+    {
+      "index": 5,
+      "id": "T06",
+      "title": "Apply category filter to list",
+      "requirement": "R6",
+      "setup": "none",
+      "states": [
+        "S01",
+        "S17"
+      ],
+      "goal": "Selecting a category filter shows only items matching that category while other filters are active.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"click\",\"role\":\"combobox\",\"name\":\"Category filter\",\"within\":{\"role\":\"combobox\",\"text\":\"All categories\"}},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"Bananas\"}]}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "combobox",
+          "name": "Category filter",
+          "within": {
+            "role": "combobox",
+            "text": "All categories"
+          }
+        },
+        {
+          "op": "expectVisible",
+          "role": "row",
+          "text": "Bananas"
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"Bananas\"}]"
+    },
+    {
+      "index": 6,
+      "id": "T07",
+      "title": "Sort items by name alphabetically",
+      "requirement": "R7",
+      "setup": "none",
+      "states": [
+        "S01",
+        "S21"
+      ],
+      "goal": "Changing the sort selector to 'Name (A-Z)' reorders the visible item rows immediately.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"click\",\"role\":\"combobox\",\"name\":\"Sort by\"},{\"op\":\"select\",\"role\":\"combobox\",\"name\":\"Sort by\",\"value\":\"Name (A-Z)\"},{\"op\":\"expectOrder\",\"role\":\"row\",\"texts\":[\"Bananas\",\"Dish Soap\",\"Sourdough Bread\",\"Whole Milk\"]}]}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "combobox",
+          "name": "Sort by"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Sort by",
+          "value": "Name (A-Z)"
+        },
+        {
+          "op": "expectOrder",
+          "role": "row",
+          "texts": [
+            "Bananas",
+            "Dish Soap",
+            "Sourdough Bread",
+            "Whole Milk"
+          ]
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectOrder\",\"role\":\"row\",\"texts\":[\"Bananas\",\"Dish Soap\",\"Sourdough Bread\",\"Whole Milk\"]}]"
+    },
+    {
+      "index": 7,
+      "id": "T08",
+      "title": "Delete single item with confirmation",
+      "requirement": "R8",
+      "setup": "none",
+      "states": [
+        "S01",
+        "S09"
+      ],
+      "goal": "Clicking Delete opens a confirmation dialog, and clicking Confirm removes the item from the list.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"click\",\"role\":\"button\",\"name\":\"Delete\",\"within\":{\"role\":\"row\",\"text\":\"Mark Sourdough Bread as bought\"}},{\"op\":\"expectVisible\",\"role\":\"dialog\",\"name\":\"Confirm delete\"},{\"op\":\"expectText\",\"text\":\"Remove \\\"Sourdough Bread\\\" from your shopping list?\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Confirm\",\"within\":{\"role\":\"dialog\",\"text\":\"Confirm delete\"}},{\"op\":\"expectHidden\",\"role\":\"dialog\",\"name\":\"Confirm delete\"},{\"op\":\"expectNoText\",\"text\":\"Sourdough Bread\"}]}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Delete",
+          "within": {
+            "role": "row",
+            "text": "Mark Sourdough Bread as bought"
+          }
+        },
+        {
+          "op": "expectVisible",
+          "role": "dialog",
+          "name": "Confirm delete"
+        },
+        {
+          "op": "expectText",
+          "text": "Remove \"Sourdough Bread\" from your shopping list?"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Confirm",
+          "within": {
+            "role": "dialog",
+            "text": "Confirm delete"
+          }
+        },
+        {
+          "op": "expectHidden",
+          "role": "dialog",
+          "name": "Confirm delete"
+        },
+        {
+          "op": "expectNoText",
+          "text": "Sourdough Bread"
+        }
+      ],
+      "assertionCount": 4,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"dialog\",\"name\":\"Confirm delete\"},{\"op\":\"expectText\",\"text\":\"Remove \\\"Sourdough Bread\\\" from your shopping list?\"},{\"op\":\"expectHidden\",\"role\":\"dialog\",\"name\":\"Confirm delete\"},{\"op\":\"expectNoText\",\"text\":\"Sourdough Bread\"}]"
+    },
+    {
+      "index": 8,
+      "id": "T09",
+      "title": "Clear all bought items",
+      "requirement": "R9",
+      "setup": "none",
+      "states": [
+        "S01",
+        "S06"
+      ],
+      "goal": "Clicking 'Clear bought' when items are bought opens a modal to confirm removal of bought items.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"Clear bought\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Clear bought\"},{\"op\":\"expectVisible\",\"role\":\"dialog\",\"name\":\"Confirm clear bought\"}]}",
+      "steps": [
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "Clear bought"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Clear bought"
+        },
+        {
+          "op": "expectVisible",
+          "role": "dialog",
+          "name": "Confirm clear bought"
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"Clear bought\"},{\"op\":\"expectVisible\",\"role\":\"dialog\",\"name\":\"Confirm clear bought\"}]"
+    },
+    {
+      "index": 9,
+      "id": "T10",
+      "title": "Navigate to summary page",
+      "requirement": "R10",
+      "setup": "none",
+      "states": [
+        "S01",
+        "S02"
+      ],
+      "goal": "Navigating to /summary displays a table with counts for each category and remaining units.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"goto\",\"path\":\"/summary\"},{\"op\":\"expectVisible\",\"role\":\"table\",\"name\":\"Category summary\"},{\"op\":\"expectText\",\"text\":\"Produce\"},{\"op\":\"expectText\",\"text\":\"Dairy\"},{\"op\":\"expectText\",\"text\":\"Bakery\"},{\"op\":\"expectText\",\"text\":\"Household\"},{\"op\":\"expectText\",\"text\":\"To buy\"},{\"op\":\"expectText\",\"text\":\"Bought\"},{\"op\":\"expectText\",\"text\":\"Remaining units\"}]}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/summary"
+        },
+        {
+          "op": "expectVisible",
+          "role": "table",
+          "name": "Category summary"
+        },
+        {
+          "op": "expectText",
+          "text": "Produce"
+        },
+        {
+          "op": "expectText",
+          "text": "Dairy"
+        },
+        {
+          "op": "expectText",
+          "text": "Bakery"
+        },
+        {
+          "op": "expectText",
+          "text": "Household"
+        },
+        {
+          "op": "expectText",
+          "text": "To buy"
+        },
+        {
+          "op": "expectText",
+          "text": "Bought"
+        },
+        {
+          "op": "expectText",
+          "text": "Remaining units"
+        }
+      ],
+      "assertionCount": 8,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"table\",\"name\":\"Category summary\"},{\"op\":\"expectText\",\"text\":\"Produce\"},{\"op\":\"expectText\",\"text\":\"Dairy\"},{\"op\":\"expectText\",\"text\":\"Bakery\"},{\"op\":\"expectText\",\"text\":\"Household\"},{\"op\":\"expectText\",\"text\":\"To buy\"},{\"op\":\"expectText\",\"text\":\"Bought\"},{\"op\":\"expectText\",\"text\":\"Remaining units\"}]"
+    }
+  ],
+  "helpdesk": [
+    {
+      "index": 0,
+      "id": "T01",
+      "title": "Login with valid credentials",
+      "requirement": "R1",
+      "setup": "none",
+      "states": [
+        "S01",
+        "S02"
+      ],
+      "goal": "Submit valid credentials to redirect from /login to /tickets.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"fill\",\n      \"role\": \"textbox\",\n      \"name\": \"Email\",\n      \"value\": \"agent@desklite.local\"\n    },\n    {\n      \"op\": \"fill\",\n      \"role\": \"textbox\",\n      \"name\": \"Password\",\n      \"value\": \"desk-pass-2026\"\n    },\n    {\n      \"op\": \"click\",\n      \"role\": \"button\",\n      \"name\": \"Sign in\"\n    },\n    {\n      \"op\": \"expectUrl\",\n      \"path\": \"/tickets\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Email",
+          "value": "agent@desklite.local"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Password",
+          "value": "desk-pass-2026"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Sign in"
+        },
+        {
+          "op": "expectUrl",
+          "path": "/tickets"
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectUrl\",\"path\":\"/tickets\"}]"
+    },
+    {
+      "index": 1,
+      "id": "T02",
+      "title": "Sign out and redirect to login",
+      "requirement": "R2",
+      "setup": "login",
+      "states": [
+        "S02"
+      ],
+      "goal": "Click Sign out to end session and redirect to /login.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"click\",\"role\":\"button\",\"name\":\"Sign out\"},{\"op\":\"expectUrl\",\"path\":\"/login\"}]}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Sign out"
+        },
+        {
+          "op": "expectUrl",
+          "path": "/login"
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectUrl\",\"path\":\"/login\"}]"
+    },
+    {
+      "index": 2,
+      "id": "T03",
+      "title": "View global status counters",
+      "requirement": "R3",
+      "setup": "login",
+      "states": [
+        "S02"
+      ],
+      "goal": "Observe global status counts (Open, In Progress, Resolved) on /tickets.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectText\",\"text\":\"Open: 4 In Progress: 2 Resolved: 2\"},{\"op\":\"expectText\",\"text\":\"Showing 1-5 of 8 tickets\"}]}",
+      "steps": [
+        {
+          "op": "expectText",
+          "text": "Open: 4 In Progress: 2 Resolved: 2"
+        },
+        {
+          "op": "expectText",
+          "text": "Showing 1-5 of 8 tickets"
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Open: 4 In Progress: 2 Resolved: 2\"},{\"op\":\"expectText\",\"text\":\"Showing 1-5 of 8 tickets\"}]"
+    },
+    {
+      "index": 3,
+      "id": "T04",
+      "title": "Navigate to second page",
+      "requirement": "R4",
+      "setup": "login",
+      "states": [
+        "S02",
+        "S18"
+      ],
+      "goal": "Click Next to navigate to page 2 while preserving filters.",
+      "compiled": false,
+      "rejectReason": "no_assertion_after_last_action",
+      "rejectMessage": "Script must include at least one assertion after its last action",
+      "rawOutput": "{\"steps\":[{\"op\":\"expectText\",\"text\":\"Showing 1-5 of 8 tickets\",\"role\":\"status\",\"name\":\"summary\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Next\",\"within\":{\"role\":\"table\",\"text\":\"Tickets\"}}]}",
+      "steps": [
+        {
+          "op": "expectText",
+          "text": "Showing 1-5 of 8 tickets",
+          "role": "status",
+          "name": "summary"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Next",
+          "within": {
+            "role": "table",
+            "text": "Tickets"
+          }
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Showing 1-5 of 8 tickets\",\"role\":\"status\",\"name\":\"summary\"}]"
+    },
+    {
+      "index": 4,
+      "id": "T05",
+      "title": "Filter by Open status",
+      "requirement": "R5",
+      "setup": "login",
+      "states": [
+        "S02",
+        "S19"
+      ],
+      "goal": "Select Open status and click Apply filters to show only open tickets.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"click\",\"role\":\"combobox\",\"name\":\"Status\",\"within\":{\"role\":\"region\",\"text\":\"Filter tickets\"}},{\"op\":\"select\",\"role\":\"combobox\",\"name\":\"Status\",\"value\":\"Open\",\"within\":{\"role\":\"region\",\"text\":\"Filter tickets\"}},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Apply filters\",\"within\":{\"role\":\"region\",\"text\":\"Filter tickets\"}},{\"op\":\"expectCount\",\"role\":\"row\",\"count\":5,\"within\":{\"role\":\"table\",\"text\":\"Tickets\"}}]}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "combobox",
+          "name": "Status",
+          "within": {
+            "role": "region",
+            "text": "Filter tickets"
+          }
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Status",
+          "value": "Open",
+          "within": {
+            "role": "region",
+            "text": "Filter tickets"
+          }
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Apply filters",
+          "within": {
+            "role": "region",
+            "text": "Filter tickets"
+          }
+        },
+        {
+          "op": "expectCount",
+          "role": "row",
+          "count": 5,
+          "within": {
+            "role": "table",
+            "text": "Tickets"
+          }
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectCount\",\"role\":\"row\",\"count\":5,\"within\":{\"role\":\"table\",\"text\":\"Tickets\"}}]"
+    },
+    {
+      "index": 5,
+      "id": "T06",
+      "title": "Sort by priority descending",
+      "requirement": "R6",
+      "setup": "login",
+      "states": [
+        "S02",
+        "S22"
+      ],
+      "goal": "Select Urgent priority to verify sorting by priority (highest first).",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"click\",\n      \"role\": \"combobox\",\n      \"name\": \"Sort\"\n    },\n    {\n      \"op\": \"select\",\n      \"role\": \"combobox\",\n      \"name\": \"Sort\",\n      \"value\": \"Priority (highest first)\"\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Urgent\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "combobox",
+          "name": "Sort"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Sort",
+          "value": "Priority (highest first)"
+        },
+        {
+          "op": "expectText",
+          "text": "Urgent"
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Urgent\"}]"
+    },
+    {
+      "index": 6,
+      "id": "T07",
+      "title": "Create new ticket with valid data",
+      "requirement": "R7",
+      "setup": "login",
+      "states": [
+        "S02",
+        "S05"
+      ],
+      "goal": "Submit new ticket form to create TK-109 and redirect to detail page.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"click\",\"role\":\"link\",\"name\":\"New ticket\",\"within\":{\"role\":\"main\",\"text\":\"Tickets\"}},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Title\",\"value\":\"New monitor request\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Description\",\"value\":\"Wifi is slow in meeting room B\"},{\"op\":\"select\",\"role\":\"combobox\",\"name\":\"Priority\",\"value\":\"High\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Assignee\",\"value\":\"Amina\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Create ticket\"},{\"op\":\"expectText\",\"text\":\"Ticket created\"}]}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "link",
+          "name": "New ticket",
+          "within": {
+            "role": "main",
+            "text": "Tickets"
+          }
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Title",
+          "value": "New monitor request"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Description",
+          "value": "Wifi is slow in meeting room B"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Priority",
+          "value": "High"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Assignee",
+          "value": "Amina"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Create ticket"
+        },
+        {
+          "op": "expectText",
+          "text": "Ticket created"
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Ticket created\"}]"
+    },
+    {
+      "index": 7,
+      "id": "T08",
+      "title": "Validate empty title on edit",
+      "requirement": "R8",
+      "setup": "login",
+      "states": [
+        "S07"
+      ],
+      "goal": "Submit edit form with empty title to see 'Title is required' error.",
+      "compiled": false,
+      "rejectReason": "no_assertion_after_last_action",
+      "rejectMessage": "Script must include at least one assertion after its last action",
+      "rawOutput": "{\"steps\":[{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Title\",\"value\":\"\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Save changes\"}]}",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Title",
+          "value": ""
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Save changes"
+        }
+      ],
+      "assertionCount": 0,
+      "assertionSignature": "[]"
+    },
+    {
+      "index": 8,
+      "id": "T09",
+      "title": "Resolve ticket without note",
+      "requirement": "R9",
+      "setup": "login",
+      "states": [
+        "S07"
+      ],
+      "goal": "Change status to Resolved without note to see 'Resolution note is required' error.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"click\",\n      \"role\": \"link\",\n      \"name\": \"Edit\",\n      \"within\": {\n        \"role\": \"row\",\n        \"text\": \"TK-101\"\n      }\n    },\n    {\n      \"op\": \"select\",\n      \"role\": \"combobox\",\n      \"name\": \"Status\",\n      \"value\": \"Resolved\"\n    },\n    {\n      \"op\": \"click\",\n      \"role\": \"button\",\n      \"name\": \"Save changes\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"role\": \"alert\",\n      \"text\": \"Resolution note is required when resolving a ticket\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "link",
+          "name": "Edit",
+          "within": {
+            "role": "row",
+            "text": "TK-101"
+          }
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Status",
+          "value": "Resolved"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Save changes"
+        },
+        {
+          "op": "expectVisible",
+          "role": "alert",
+          "text": "Resolution note is required when resolving a ticket"
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"alert\",\"text\":\"Resolution note is required when resolving a ticket\"}]"
+    },
+    {
+      "index": 9,
+      "id": "T10",
+      "title": "Delete ticket and confirm",
+      "requirement": "R10",
+      "setup": "login",
+      "states": [
+        "S06",
+        "S17"
+      ],
+      "goal": "Click Delete, confirm in modal, and verify ticket is removed.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"click\",\n      \"role\": \"button\",\n      \"name\": \"Delete\",\n      \"within\": {\n        \"role\": \"cell\",\n        \"text\": \"TK-101\"\n      }\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"role\": \"dialog\",\n      \"name\": \"Confirm\",\n      \"text\": \"Confirm delete\"\n    },\n    {\n      \"op\": \"click\",\n      \"role\": \"button\",\n      \"name\": \"Confirm\"\n    },\n    {\n      \"op\": \"expectUrl\",\n      \"path\": \"/tickets\"\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Ticket deleted\"\n    },\n    {\n      \"op\": \"expectCount\",\n      \"role\": \"row\",\n      \"count\": 7,\n      \"text\": \"TK\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Delete",
+          "within": {
+            "role": "cell",
+            "text": "TK-101"
+          }
+        },
+        {
+          "op": "expectVisible",
+          "role": "dialog",
+          "name": "Confirm",
+          "text": "Confirm delete"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Confirm"
+        },
+        {
+          "op": "expectUrl",
+          "path": "/tickets"
+        },
+        {
+          "op": "expectText",
+          "text": "Ticket deleted"
+        },
+        {
+          "op": "expectCount",
+          "role": "row",
+          "text": "TK",
+          "count": 7
+        }
+      ],
+      "assertionCount": 4,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"dialog\",\"name\":\"Confirm\",\"text\":\"Confirm delete\"},{\"op\":\"expectUrl\",\"path\":\"/tickets\"},{\"op\":\"expectText\",\"text\":\"Ticket deleted\"},{\"op\":\"expectCount\",\"role\":\"row\",\"text\":\"TK\",\"count\":7}]"
+    }
+  ],
+  "klinik": [
+    {
+      "index": 0,
+      "id": "T01",
+      "title": "Default Indonesian Locale",
+      "requirement": "R1",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Verify page loads with Indonesian language, lists seeded appointments, and shows 3 active appointments.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectLang\",\"lang\":\"id\"},{\"op\":\"expectText\",\"text\":\"Daftar Janji Temu\"},{\"op\":\"expectText\",\"text\":\"3 janji temu aktif\"},{\"op\":\"expectText\",\"text\":\"KL-201\"},{\"op\":\"expectText\",\"text\":\"Siti Rahayu\"},{\"op\":\"expectText\",\"text\":\"Poli Umum\"},{\"op\":\"expectText\",\"text\":\"2 Desember 2026\"},{\"op\":\"expectText\",\"text\":\"KL-202\"},{\"op\":\"expectText\",\"text\":\"Ahmad Faizal\"},{\"op\":\"expectText\",\"text\":\"Poli Gigi\"},{\"op\":\"expectText\",\"text\":\"5 Desember 2026\"},{\"op\":\"expectText\",\"text\":\"KL-203\"},{\"op\":\"expectText\",\"text\":\"Mei Ling Tan\"},{\"op\":\"expectText\",\"text\":\"Poli Anak\"}]}",
+      "steps": [
+        {
+          "op": "expectLang",
+          "lang": "id"
+        },
+        {
+          "op": "expectText",
+          "text": "Daftar Janji Temu"
+        },
+        {
+          "op": "expectText",
+          "text": "3 janji temu aktif"
+        },
+        {
+          "op": "expectText",
+          "text": "KL-201"
+        },
+        {
+          "op": "expectText",
+          "text": "Siti Rahayu"
+        },
+        {
+          "op": "expectText",
+          "text": "Poli Umum"
+        },
+        {
+          "op": "expectText",
+          "text": "2 Desember 2026"
+        },
+        {
+          "op": "expectText",
+          "text": "KL-202"
+        },
+        {
+          "op": "expectText",
+          "text": "Ahmad Faizal"
+        },
+        {
+          "op": "expectText",
+          "text": "Poli Gigi"
+        },
+        {
+          "op": "expectText",
+          "text": "5 Desember 2026"
+        },
+        {
+          "op": "expectText",
+          "text": "KL-203"
+        },
+        {
+          "op": "expectText",
+          "text": "Mei Ling Tan"
+        },
+        {
+          "op": "expectText",
+          "text": "Poli Anak"
+        }
+      ],
+      "assertionCount": 14,
+      "assertionSignature": "[{\"op\":\"expectLang\",\"lang\":\"id\"},{\"op\":\"expectText\",\"text\":\"Daftar Janji Temu\"},{\"op\":\"expectText\",\"text\":\"3 janji temu aktif\"},{\"op\":\"expectText\",\"text\":\"KL-201\"},{\"op\":\"expectText\",\"text\":\"Siti Rahayu\"},{\"op\":\"expectText\",\"text\":\"Poli Umum\"},{\"op\":\"expectText\",\"text\":\"2 Desember 2026\"},{\"op\":\"expectText\",\"text\":\"KL-202\"},{\"op\":\"expectText\",\"text\":\"Ahmad Faizal\"},{\"op\":\"expectText\",\"text\":\"Poli Gigi\"},{\"op\":\"expectText\",\"text\":\"5 Desember 2026\"},{\"op\":\"expectText\",\"text\":\"KL-203\"},{\"op\":\"expectText\",\"text\":\"Mei Ling Tan\"},{\"op\":\"expectText\",\"text\":\"Poli Anak\"}]"
+    },
+    {
+      "index": 1,
+      "id": "T02",
+      "title": "Language Switcher Persistence",
+      "requirement": "R2",
+      "setup": "none",
+      "states": [
+        "S03"
+      ],
+      "goal": "Switch to English and confirm labels, language attribute, and UI text update and persist.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectLang\",\"lang\":\"en\"},{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"English\",\"text\":\"English\"},{\"op\":\"expectText\",\"text\":\"Appointments\"},{\"op\":\"expectText\",\"text\":\"Book Appointment\"},{\"op\":\"expectText\",\"text\":\"General Practice\"},{\"op\":\"expectText\",\"text\":\"Dental\"},{\"op\":\"expectText\",\"text\":\"Pediatrics\"},{\"op\":\"expectText\",\"text\":\"1 active appointment\"}]\n}",
+      "steps": [
+        {
+          "op": "expectLang",
+          "lang": "en"
+        },
+        {
+          "op": "expectVisible",
+          "role": "button",
+          "name": "English",
+          "text": "English"
+        },
+        {
+          "op": "expectText",
+          "text": "Appointments"
+        },
+        {
+          "op": "expectText",
+          "text": "Book Appointment"
+        },
+        {
+          "op": "expectText",
+          "text": "General Practice"
+        },
+        {
+          "op": "expectText",
+          "text": "Dental"
+        },
+        {
+          "op": "expectText",
+          "text": "Pediatrics"
+        },
+        {
+          "op": "expectText",
+          "text": "1 active appointment"
+        }
+      ],
+      "assertionCount": 8,
+      "assertionSignature": "[{\"op\":\"expectLang\",\"lang\":\"en\"},{\"op\":\"expectVisible\",\"role\":\"button\",\"name\":\"English\",\"text\":\"English\"},{\"op\":\"expectText\",\"text\":\"Appointments\"},{\"op\":\"expectText\",\"text\":\"Book Appointment\"},{\"op\":\"expectText\",\"text\":\"General Practice\"},{\"op\":\"expectText\",\"text\":\"Dental\"},{\"op\":\"expectText\",\"text\":\"Pediatrics\"},{\"op\":\"expectText\",\"text\":\"1 active appointment\"}]"
+    },
+    {
+      "index": 2,
+      "id": "T03",
+      "title": "Localized Date Formatting",
+      "requirement": "R3",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Verify appointment dates display correctly formatted for the current Indonesian locale.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"expectText\",\"text\":\"2 Desember 2026\"},{\"op\":\"expectText\",\"text\":\"5 Desember 2026\"},{\"op\":\"expectText\",\"text\":\"10 Desember 2026\"}]}",
+      "steps": [
+        {
+          "op": "expectText",
+          "text": "2 Desember 2026"
+        },
+        {
+          "op": "expectText",
+          "text": "5 Desember 2026"
+        },
+        {
+          "op": "expectText",
+          "text": "10 Desember 2026"
+        }
+      ],
+      "assertionCount": 3,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"2 Desember 2026\"},{\"op\":\"expectText\",\"text\":\"5 Desember 2026\"},{\"op\":\"expectText\",\"text\":\"10 Desember 2026\"}]"
+    },
+    {
+      "index": 3,
+      "id": "T04",
+      "title": "Navigation Between Views",
+      "requirement": "R4",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Navigate to Book Appointment page and confirm the localized navigation link text.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"click\",\"role\":\"link\",\"name\":\"Buat Janji Temu\"},{\"op\":\"expectUrl\",\"path\":\"/book\"},{\"op\":\"expectText\",\"text\":\"Buat Janji Temu\"}]}",
+      "steps": [
+        {
+          "op": "click",
+          "role": "link",
+          "name": "Buat Janji Temu"
+        },
+        {
+          "op": "expectUrl",
+          "path": "/book"
+        },
+        {
+          "op": "expectText",
+          "text": "Buat Janji Temu"
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectUrl\",\"path\":\"/book\"},{\"op\":\"expectText\",\"text\":\"Buat Janji Temu\"}]"
+    },
+    {
+      "index": 4,
+      "id": "T05",
+      "title": "Valid Booking Confirmation",
+      "requirement": "R5",
+      "setup": "none",
+      "states": [
+        "S14"
+      ],
+      "goal": "Submit a valid booking and verify redirection to list page with success message and updated counter.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"fill\",\n      \"role\": \"textbox\",\n      \"name\": \"Nama Pasien\",\n      \"value\": \"Budi Santoso\"\n    },\n    {\n      \"op\": \"fill\",\n      \"role\": \"textbox\",\n      \"name\": \"Nomor Telepon\",\n      \"value\": \"+628123456789\"\n    },\n    {\n      \"op\": \"fill\",\n      \"role\": \"textbox\",\n      \"name\": \"Tanggal\",\n      \"value\": \"2026-12-25\"\n    },\n    {\n      \"op\": \"fill\",\n      \"role\": \"textbox\",\n      \"name\": \"Keluhan\",\n      \"value\": \"Demam\"\n    },\n    {\n      \"op\": \"click\",\n      \"role\": \"button\",\n      \"name\": \"Simpan Janji Temu\"\n    },\n    {\n      \"op\": \"expectUrl\",\n      \"path\": \"/\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"role\": \"alert\",\n      \"text\": \"Janji temu berhasil dibuat: KL-204\"\n    },\n    {\n      \"op\": \"expectCount\",\n      \"role\": \"status\",\n      \"count\": 4\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nama Pasien",
+          "value": "Budi Santoso"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nomor Telepon",
+          "value": "+628123456789"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Tanggal",
+          "value": "2026-12-25"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Keluhan",
+          "value": "Demam"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Simpan Janji Temu"
+        },
+        {
+          "op": "expectUrl",
+          "path": "/"
+        },
+        {
+          "op": "expectVisible",
+          "role": "alert",
+          "text": "Janji temu berhasil dibuat: KL-204"
+        },
+        {
+          "op": "expectCount",
+          "role": "status",
+          "count": 4
+        }
+      ],
+      "assertionCount": 3,
+      "assertionSignature": "[{\"op\":\"expectUrl\",\"path\":\"/\"},{\"op\":\"expectVisible\",\"role\":\"alert\",\"text\":\"Janji temu berhasil dibuat: KL-204\"},{\"op\":\"expectCount\",\"role\":\"status\",\"count\":4}]"
+    },
+    {
+      "index": 5,
+      "id": "T06",
+      "title": "Name Field Validation",
+      "requirement": "R6",
+      "setup": "none",
+      "states": [
+        "S14"
+      ],
+      "goal": "Submit with empty name and verify the required field alert message appears.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"goto\",\n      \"path\": \"/book\"\n    },\n    {\n      \"op\": \"fill\",\n      \"role\": \"textbox\",\n      \"name\": \"Nama Pasien\",\n      \"value\": \"\"\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Nama pasien wajib diisi\",\n      \"role\": \"alert\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/book"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nama Pasien",
+          "value": ""
+        },
+        {
+          "op": "expectText",
+          "text": "Nama pasien wajib diisi",
+          "role": "alert"
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Nama pasien wajib diisi\",\"role\":\"alert\"}]"
+    },
+    {
+      "index": 6,
+      "id": "T07",
+      "title": "Phone Number Validation",
+      "requirement": "R7",
+      "setup": "none",
+      "states": [
+        "S14"
+      ],
+      "goal": "Submit with invalid phone number and verify the digit count error message.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\"steps\":[{\"op\":\"goto\",\"path\":\"/book\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Nomor Telepon\",\"value\":\"123\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Nama Pasien\",\"value\":\"Test\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Keluhan\",\"value\":\"Test\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Tanggal\",\"value\":\"2026-12-03\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Simpan Janji Temu\"},{\"op\":\"expectVisible\",\"role\":\"alert\",\"text\":\"Nomor telepon harus berisi 8 sampai 15 angka\"}]}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/book"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nomor Telepon",
+          "value": "123"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nama Pasien",
+          "value": "Test"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Keluhan",
+          "value": "Test"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Tanggal",
+          "value": "2026-12-03"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Simpan Janji Temu"
+        },
+        {
+          "op": "expectVisible",
+          "role": "alert",
+          "text": "Nomor telepon harus berisi 8 sampai 15 angka"
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"alert\",\"text\":\"Nomor telepon harus berisi 8 sampai 15 angka\"}]"
+    },
+    {
+      "index": 7,
+      "id": "T08",
+      "title": "Date Boundary Validation",
+      "requirement": "R8",
+      "setup": "none",
+      "states": [
+        "S14"
+      ],
+      "goal": "Submit with a date outside the valid range and verify the specific error message.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"goto\",\n      \"path\": \"/book\"\n    },\n    {\n      \"op\": \"fill\",\n      \"role\": \"textbox\",\n      \"name\": \"Nama Pasien\",\n      \"value\": \"John Doe\"\n    },\n    {\n      \"op\": \"fill\",\n      \"role\": \"textbox\",\n      \"name\": \"Nomor Telepon\",\n      \"value\": \"+628123456789\"\n    },\n    {\n      \"op\": \"fill\",\n      \"role\": \"textbox\",\n      \"name\": \"Tanggal\",\n      \"value\": \"2025-01-01\"\n    },\n    {\n      \"op\": \"fill\",\n      \"role\": \"textbox\",\n      \"name\": \"Keluhan\",\n      \"value\": \"Pusing\"\n    },\n    {\n      \"op\": \"click\",\n      \"role\": \"button\",\n      \"name\": \"Simpan Janji Temu\"\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Tanggal kunjungan tidak boleh sebelum 25 November 2026\",\n      \"role\": \"alert\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/book"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nama Pasien",
+          "value": "John Doe"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Nomor Telepon",
+          "value": "+628123456789"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Tanggal",
+          "value": "2025-01-01"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Keluhan",
+          "value": "Pusing"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Simpan Janji Temu"
+        },
+        {
+          "op": "expectText",
+          "text": "Tanggal kunjungan tidak boleh sebelum 25 November 2026",
+          "role": "alert"
+        }
+      ],
+      "assertionCount": 1,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Tanggal kunjungan tidak boleh sebelum 25 November 2026\",\"role\":\"alert\"}]"
+    },
+    {
+      "index": 8,
+      "id": "T09",
+      "title": "Department and Status Filtering",
+      "requirement": "R10",
+      "setup": "none",
+      "states": [
+        "S07"
+      ],
+      "goal": "Filter by department and verify the list updates or shows no matches.",
+      "compiled": false,
+      "rejectReason": "no_assertion_after_last_action",
+      "rejectMessage": "Script must include at least one assertion after its last action",
+      "rawOutput": "{\"steps\":[{\"op\":\"expectText\",\"text\":\"Poli Umum\"},{\"op\":\"select\",\"role\":\"combobox\",\"name\":\"Filter Poli\",\"value\":\"Poli Gigi\"},{\"op\":\"expectText\",\"text\":\"Poli Gigi\"},{\"op\":\"expectCount\",\"role\":\"cell\",\"count\":1,\"text\":\"Poli Gigi\"},{\"op\":\"select\",\"role\":\"combobox\",\"name\":\"Filter Poli\",\"value\":\"Semua Poli\"},{\"op\":\"expectCount\",\"role\":\"cell\",\"count\":3,\"text\":\"Poli Umum\"},{\"op\":\"select\",\"role\":\"combobox\",\"name\":\"Filter Status\",\"value\":\"Dibatalkan\"},{\"op\":\"expectText\",\"text\":\"Tidak ada janji temu yang cocok\"},{\"op\":\"select\",\"role\":\"combobox\",\"name\":\"Filter Status\",\"value\":\"Semua Status\"}]}",
+      "steps": [
+        {
+          "op": "expectText",
+          "text": "Poli Umum"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Filter Poli",
+          "value": "Poli Gigi"
+        },
+        {
+          "op": "expectText",
+          "text": "Poli Gigi"
+        },
+        {
+          "op": "expectCount",
+          "role": "cell",
+          "text": "Poli Gigi",
+          "count": 1
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Filter Poli",
+          "value": "Semua Poli"
+        },
+        {
+          "op": "expectCount",
+          "role": "cell",
+          "text": "Poli Umum",
+          "count": 3
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Filter Status",
+          "value": "Dibatalkan"
+        },
+        {
+          "op": "expectText",
+          "text": "Tidak ada janji temu yang cocok"
+        },
+        {
+          "op": "select",
+          "role": "combobox",
+          "name": "Filter Status",
+          "value": "Semua Status"
+        }
+      ],
+      "assertionCount": 5,
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Poli Umum\"},{\"op\":\"expectText\",\"text\":\"Poli Gigi\"},{\"op\":\"expectCount\",\"role\":\"cell\",\"text\":\"Poli Gigi\",\"count\":1},{\"op\":\"expectCount\",\"role\":\"cell\",\"text\":\"Poli Umum\",\"count\":3},{\"op\":\"expectText\",\"text\":\"Tidak ada janji temu yang cocok\"}]"
+    },
+    {
+      "index": 9,
+      "id": "T10",
+      "title": "Cancel Appointment Confirmation",
+      "requirement": "R11",
+      "setup": "none",
+      "states": [
+        "S06"
+      ],
+      "goal": "Click cancel on an appointment and verify the confirmation modal appears.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"expectCount\",\n      \"role\": \"button\",\n      \"count\": 3,\n      \"text\": \"Batalkan\"\n    },\n    {\n      \"op\": \"click\",\n      \"role\": \"button\",\n      \"name\": \"Batalkan\",\n      \"within\": {\n        \"role\": \"row\",\n        \"text\": \"KL-201\"\n      }\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"role\": \"dialog\",\n      \"name\": \"Konfirmasi Pembatalan\"\n    }\n  ]\n}",
+      "steps": [
+        {
+          "op": "expectCount",
+          "role": "button",
+          "text": "Batalkan",
+          "count": 3
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Batalkan",
+          "within": {
+            "role": "row",
+            "text": "KL-201"
+          }
+        },
+        {
+          "op": "expectVisible",
+          "role": "dialog",
+          "name": "Konfirmasi Pembatalan"
+        }
+      ],
+      "assertionCount": 2,
+      "assertionSignature": "[{\"op\":\"expectCount\",\"role\":\"button\",\"text\":\"Batalkan\",\"count\":3},{\"op\":\"expectVisible\",\"role\":\"dialog\",\"name\":\"Konfirmasi Pembatalan\"}]"
+    }
+  ]
+}

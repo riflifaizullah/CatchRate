@@ -1,0 +1,328 @@
+{
+  "tasklist": {
+    "app": "tasklist",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Verify seeded items and counter",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Visiting / shows four seeded items with correct categories/quantities and status bar reading 3 items remaining (4 units)."
+      },
+      {
+        "id": "T02",
+        "title": "Add valid item and persist",
+        "requirement": "R2",
+        "setup": "none",
+        "states": [
+          "S03",
+          "S23"
+        ],
+        "goal": "Submitting a valid item adds it to the list, clears the name, resets quantity, and persists across reloads."
+      },
+      {
+        "id": "T03",
+        "title": "Validate empty name error",
+        "requirement": "R3",
+        "setup": "none",
+        "states": [
+          "S03",
+          "S23"
+        ],
+        "goal": "Submitting an empty name triggers an alert displaying the exact message Item name is required."
+      },
+      {
+        "id": "T04",
+        "title": "Toggle bought state and counter",
+        "requirement": "R4",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Checking a row updates its bought state and changes the status bar to singular/plural grammar or All items bought."
+      },
+      {
+        "id": "T05",
+        "title": "Increase quantity and disable button",
+        "requirement": "R5",
+        "setup": "none",
+        "states": [
+          "S10"
+        ],
+        "goal": "Clicking increase raises quantity and disables the button when quantity reaches 99."
+      },
+      {
+        "id": "T06",
+        "title": "Filter by category",
+        "requirement": "R6",
+        "setup": "none",
+        "states": [
+          "S17"
+        ],
+        "goal": "Selecting a category filter hides items not in that category while keeping other filters active."
+      },
+      {
+        "id": "T07",
+        "title": "Sort by name",
+        "requirement": "R7",
+        "setup": "none",
+        "states": [
+          "S21"
+        ],
+        "goal": "Selecting Name (A-Z) reorders the visible item rows immediately."
+      },
+      {
+        "id": "T08",
+        "title": "Delete item with confirmation",
+        "requirement": "R8",
+        "setup": "none",
+        "states": [
+          "S09"
+        ],
+        "goal": "Clicking Delete opens a confirmation modal; confirming removes the item and updates the counter."
+      },
+      {
+        "id": "T09",
+        "title": "Clear bought items",
+        "requirement": "R9",
+        "setup": "none",
+        "states": [
+          "S06"
+        ],
+        "goal": "Clicking Clear bought opens a modal to remove all bought items, which updates the list and counter."
+      },
+      {
+        "id": "T10",
+        "title": "Navigate to summary page",
+        "requirement": "R10",
+        "setup": "none",
+        "states": [
+          "S02"
+        ],
+        "goal": "Navigating to /summary displays a table with counts per category and remaining units."
+      }
+    ]
+  },
+  "helpdesk": {
+    "app": "helpdesk",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Login with valid credentials",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S01",
+          "S02"
+        ],
+        "goal": "Submit valid email and password to sign in and redirect to /tickets."
+      },
+      {
+        "id": "T02",
+        "title": "Sign out ends session",
+        "requirement": "R2",
+        "setup": "login",
+        "states": [
+          "S02"
+        ],
+        "goal": "Click Sign out to end session and redirect to /login."
+      },
+      {
+        "id": "T03",
+        "title": "View global status counters",
+        "requirement": "R3",
+        "setup": "login",
+        "states": [
+          "S02"
+        ],
+        "goal": "Observe the page displays global counts: Open 4, In Progress 2, Resolved 2."
+      },
+      {
+        "id": "T04",
+        "title": "Navigate to next page",
+        "requirement": "R4",
+        "setup": "login",
+        "states": [
+          "S02",
+          "S18"
+        ],
+        "goal": "Click Next button to navigate to page 2 while preserving filters."
+      },
+      {
+        "id": "T05",
+        "title": "Filter by status Open",
+        "requirement": "R5",
+        "setup": "login",
+        "states": [
+          "S02",
+          "S19"
+        ],
+        "goal": "Select Status=Open and Apply filters to show only open tickets."
+      },
+      {
+        "id": "T06",
+        "title": "Sort by priority highest",
+        "requirement": "R6",
+        "setup": "login",
+        "states": [
+          "S02",
+          "S22"
+        ],
+        "goal": "Select Sort=Priority (highest first) and Apply filters to sort by priority."
+      },
+      {
+        "id": "T07",
+        "title": "Create new ticket successfully",
+        "requirement": "R7",
+        "setup": "login",
+        "states": [
+          "S02",
+          "S05"
+        ],
+        "goal": "Submit a new ticket with valid data to create TK-109 and redirect to detail."
+      },
+      {
+        "id": "T08",
+        "title": "Edit title too short",
+        "requirement": "R8",
+        "setup": "login",
+        "states": [
+          "S07"
+        ],
+        "goal": "Submit edit with a title shorter than 5 characters to see validation error."
+      },
+      {
+        "id": "T09",
+        "title": "Resolve without note",
+        "requirement": "R9",
+        "setup": "login",
+        "states": [
+          "S07"
+        ],
+        "goal": "Change status to Resolved without entering a resolution note to see required error."
+      },
+      {
+        "id": "T10",
+        "title": "Confirm delete ticket",
+        "requirement": "R10",
+        "setup": "login",
+        "states": [
+          "S06",
+          "S17"
+        ],
+        "goal": "Click Delete, confirm in the modal, and verify the ticket is removed."
+      }
+    ]
+  },
+  "klinik": {
+    "app": "klinik",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Default locale and seeded list",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Verify default Indonesian locale shows KL-201 to KL-203 in chronological order with counter 3."
+      },
+      {
+        "id": "T02",
+        "title": "Language switcher persistence",
+        "requirement": "R2",
+        "setup": "none",
+        "states": [
+          "S03"
+        ],
+        "goal": "Switch language to English and confirm UI labels and html lang update persisting across navigation."
+      },
+      {
+        "id": "T03",
+        "title": "Localized date formatting",
+        "requirement": "R3",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Verify date renders as December 2, 2026 in English locale."
+      },
+      {
+        "id": "T04",
+        "title": "Navigation between home and book",
+        "requirement": "R4",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Click Book Appointment link to navigate to /book and verify localized link names."
+      },
+      {
+        "id": "T05",
+        "title": "Book valid appointment",
+        "requirement": "R5",
+        "setup": "none",
+        "states": [
+          "S14"
+        ],
+        "goal": "Submit valid form to create KL-204 and confirm redirect with success message."
+      },
+      {
+        "id": "T06",
+        "title": "Name required field validation",
+        "requirement": "R6",
+        "setup": "none",
+        "states": [
+          "S14"
+        ],
+        "goal": "Submit empty name and verify alert message stating name is required."
+      },
+      {
+        "id": "T07",
+        "title": "Phone number validation",
+        "requirement": "R7",
+        "setup": "none",
+        "states": [
+          "S14"
+        ],
+        "goal": "Submit phone with 7 digits and verify error message about 8 to 15 digits."
+      },
+      {
+        "id": "T08",
+        "title": "Date boundary validation",
+        "requirement": "R8",
+        "setup": "none",
+        "states": [
+          "S14"
+        ],
+        "goal": "Submit date before 2026-11-25 and verify error message about valid date range."
+      },
+      {
+        "id": "T09",
+        "title": "Department filtering",
+        "requirement": "R10",
+        "setup": "none",
+        "states": [
+          "S07"
+        ],
+        "goal": "Filter by general department and verify only KL-201 appears in the list."
+      },
+      {
+        "id": "T10",
+        "title": "Cancel appointment confirmation",
+        "requirement": "R11",
+        "setup": "none",
+        "states": [
+          "S06"
+        ],
+        "goal": "Click cancel button on KL-201 row and verify modal appears with confirm action."
+      }
+    ]
+  }
+}

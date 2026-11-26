@@ -1,0 +1,53 @@
+{
+  "id": "2b-dsl-s2",
+  "arm": "dsl",
+  "author": "qwen3.5:2b",
+  "model": "qwen3.5:2b",
+  "modelDigest": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+  "ollamaVersion": "0.40.18",
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "repair": false,
+  "seed": 2,
+  "perApp": {
+    "tasklist": {
+      "requested": 10,
+      "generated": 8,
+      "rejected": {
+        "no_assertion_after_last_action": 2
+      },
+      "ungroundedTargets": 1,
+      "planFailures": 0
+    },
+    "helpdesk": {
+      "requested": 10,
+      "generated": 6,
+      "rejected": {
+        "destructive_target": 1,
+        "no_assertion_after_last_action": 3
+      },
+      "ungroundedTargets": 4,
+      "planFailures": 0
+    },
+    "klinik": {
+      "requested": 10,
+      "generated": 7,
+      "rejected": {
+        "no_assertion_after_last_action": 3
+      },
+      "ungroundedTargets": 0,
+      "planFailures": 0
+    }
+  },
+  "repairStats": {
+    "attempted": 0,
+    "accepted": 0,
+    "assertionsChanged": 0,
+    "unreliable": 0
+  },
+  "llm": {
+    "calls": 33,
+    "promptTokens": 115870,
+    "outputTokens": 10619,
+    "wallMs": 118056
+  }
+}

@@ -247,6 +247,7 @@ canary; model-level vs compiler-level injection counts; CI checks kept counts, h
 - 25 Nov 2026 (before any LLM run): in both arms the plan decides id, title, requirement and setup, and the scripter only writes the steps or the body. Keeps the arms paired. Free-form roots are `page` and `expect`.
 - 25 Nov 2026: all three apps' mutants stay sealed through phase 2, not only B and C. Sealed set sha256: edits 423dcee67544231cf84bc629dfecfc3abe7e9f5b1a789361b708b277b4d21ccd, mutant files 1d5c174399ce6886a7a21f054faa76e06c7a9ca15568ad50dd75521600843d2e.
 - 25 Nov 2026: the DSL ceiling is biased. The mutant author knew the DSL when choosing the edits, and one witness needs a trick (press Enter on a disabled button). The DSL has no disabled or pressed assertion.
+- 26 Nov 2026: Rifli approved phase 3, the qwen3.5:4b and 2b downloads, and a GitHub repo on their account (private until the numbers are real and Rifli says to publish). Phase 3 code (`inject.ts`, `report.ts`, CI check) lives in `tools/`, not `src/`, so the frozen hashes stay valid. The grid reads the sealed mutants in place with `--dir`; they are copied into `mutants/` only after every LLM suite has run.
 
 ## 13. Decisions for Rifli
 

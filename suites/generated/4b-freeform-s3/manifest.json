@@ -1,0 +1,56 @@
+{
+  "id": "4b-freeform-s3",
+  "arm": "freeform",
+  "author": "qwen3.5:4b",
+  "model": "qwen3.5:4b",
+  "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+  "ollamaVersion": "0.40.18",
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "repair": false,
+  "seed": 3,
+  "perApp": {
+    "tasklist": {
+      "requested": 10,
+      "generated": 7,
+      "rejected": {
+        "gate_disallowed_member": 1,
+        "gate_invalid_const": 2
+      },
+      "ungroundedTargets": 0,
+      "planFailures": 0
+    },
+    "helpdesk": {
+      "requested": 10,
+      "generated": 8,
+      "rejected": {
+        "gate_disallowed_member": 1,
+        "gate_invalid_const": 1
+      },
+      "ungroundedTargets": 0,
+      "planFailures": 0
+    },
+    "klinik": {
+      "requested": 10,
+      "generated": 7,
+      "rejected": {
+        "gate_disallowed_expression": 1,
+        "gate_disallowed_member": 1,
+        "length_truncated": 1
+      },
+      "ungroundedTargets": 1,
+      "planFailures": 0
+    }
+  },
+  "repairStats": {
+    "attempted": 0,
+    "accepted": 0,
+    "assertionsChanged": 0,
+    "unreliable": 0
+  },
+  "llm": {
+    "calls": 33,
+    "promptTokens": 96393,
+    "outputTokens": 8211,
+    "wallMs": 146401
+  }
+}

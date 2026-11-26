@@ -1,0 +1,322 @@
+{
+  "tasklist": {
+    "app": "tasklist",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Verify seeded list and counter",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Confirm four specific items exist with correct initial counts and status bar display."
+      },
+      {
+        "id": "T02",
+        "title": "Test empty name validation",
+        "requirement": "R3",
+        "setup": "none",
+        "states": [
+          "S03"
+        ],
+        "goal": "Submit empty name and verify alert displays required item name error."
+      },
+      {
+        "id": "T03",
+        "title": "Test duplicate item validation",
+        "requirement": "R3",
+        "setup": "none",
+        "states": [
+          "S03"
+        ],
+        "goal": "Submit duplicate name and verify alert displays item already exists error."
+      },
+      {
+        "id": "T04",
+        "title": "Toggle item bought state",
+        "requirement": "R4",
+        "setup": "none",
+        "states": [
+          "S04"
+        ],
+        "goal": "Click mark as bought checkbox and verify status bar updates grammar and persistence."
+      },
+      {
+        "id": "T05",
+        "title": "Decrease quantity at minimum",
+        "requirement": "R5",
+        "setup": "none",
+        "states": [
+          "S07"
+        ],
+        "goal": "Attempt decrease at 1 and verify button remains disabled while counter persists."
+      },
+      {
+        "id": "T06",
+        "title": "Filter items by status",
+        "requirement": "R6",
+        "setup": "none",
+        "states": [
+          "S04"
+        ],
+        "goal": "Click To buy filter and verify only unbought items are displayed."
+      },
+      {
+        "id": "T07",
+        "title": "Sort items by name",
+        "requirement": "R7",
+        "setup": "none",
+        "states": [
+          "S21"
+        ],
+        "goal": "Select name sort and verify item rows reorder alphabetically."
+      },
+      {
+        "id": "T08",
+        "title": "Delete item with confirmation",
+        "requirement": "R8",
+        "setup": "none",
+        "states": [
+          "S09"
+        ],
+        "goal": "Click delete and verify modal appears with correct message and remove on confirm."
+      },
+      {
+        "id": "T09",
+        "title": "Clear bought items with modal",
+        "requirement": "R9",
+        "setup": "none",
+        "states": [
+          "S06"
+        ],
+        "goal": "Click clear bought and verify modal appears with correct message and removes items on confirm."
+      },
+      {
+        "id": "T10",
+        "title": "View summary page data",
+        "requirement": "R10",
+        "setup": "none",
+        "states": [
+          "S02"
+        ],
+        "goal": "Navigate to summary and verify table displays counts and remaining units per category."
+      }
+    ]
+  },
+  "helpdesk": {
+    "app": "helpdesk",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Test invalid login credentials",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S04"
+        ],
+        "goal": "Submit wrong credentials to see Invalid email or password alert"
+      },
+      {
+        "id": "T02",
+        "title": "Test successful authentication",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S03"
+        ],
+        "goal": "Submit valid credentials to redirect to tickets page"
+      },
+      {
+        "id": "T03",
+        "title": "Test ticket list global counts",
+        "requirement": "R3",
+        "setup": "login",
+        "states": [
+          "S02"
+        ],
+        "goal": "Verify ticket list displays global status counts and pagination info"
+      },
+      {
+        "id": "T04",
+        "title": "Test pagination navigation",
+        "requirement": "R4",
+        "setup": "login",
+        "states": [
+          "S18"
+        ],
+        "goal": "Click Next button to navigate to page 2 while preserving filters"
+      },
+      {
+        "id": "T05",
+        "title": "Test filter combination logic",
+        "requirement": "R5",
+        "setup": "login",
+        "states": [
+          "S16"
+        ],
+        "goal": "Select multiple filters and click Apply to see combined results"
+      },
+      {
+        "id": "T06",
+        "title": "Test ticket creation flow",
+        "requirement": "R7",
+        "setup": "login",
+        "states": [
+          "S05"
+        ],
+        "goal": "Submit valid form data to create TK-109 and see Ticket created message"
+      },
+      {
+        "id": "T07",
+        "title": "Test title length validation",
+        "requirement": "R8",
+        "setup": "login",
+        "states": [
+          "S05"
+        ],
+        "goal": "Submit title shorter than 5 chars to see Title must be at least 5 characters alert"
+      },
+      {
+        "id": "T08",
+        "title": "Test resolution note requirement",
+        "requirement": "R9",
+        "setup": "login",
+        "states": [
+          "S07"
+        ],
+        "goal": "Change status to Resolved without note to see Resolution note is required alert"
+      },
+      {
+        "id": "T09",
+        "title": "Test delete ticket confirmation",
+        "requirement": "R10",
+        "setup": "login",
+        "states": [
+          "S17"
+        ],
+        "goal": "Click Delete to open Confirm delete modal dialog"
+      },
+      {
+        "id": "T10",
+        "title": "Test 404 handling for unknown ticket",
+        "requirement": "R11",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Visit unknown ID to see Ticket not found heading and Back to tickets link"
+      }
+    ]
+  },
+  "klinik": {
+    "app": "klinik",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Verify default Indonesian list",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Confirm HTML lang is id, list shows KL-201 to KL-203 chronologically, and counter reads 3 active appointments"
+      },
+      {
+        "id": "T02",
+        "title": "Verify language persistence",
+        "requirement": "R2",
+        "setup": "none",
+        "states": [
+          "S02",
+          "S12"
+        ],
+        "goal": "Switch to Malay and verify labels and controls update while maintaining state across navigation"
+      },
+      {
+        "id": "T03",
+        "title": "Verify date formatting",
+        "requirement": "R3",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Check that dates render correctly in Indonesian with month name 'Desember' instead of 'Disember'"
+      },
+      {
+        "id": "T04",
+        "title": "Verify navigation links",
+        "requirement": "R4",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Confirm top nav links change text based on locale while keeping functionality active"
+      },
+      {
+        "id": "T05",
+        "title": "Verify booking creation",
+        "requirement": "R5",
+        "setup": "none",
+        "states": [
+          "S02",
+          "S14"
+        ],
+        "goal": "Submit a valid form and verify KL-204 is created, counter updates, and success message appears"
+      },
+      {
+        "id": "T06",
+        "title": "Verify name validation",
+        "requirement": "R6",
+        "setup": "none",
+        "states": [
+          "S02"
+        ],
+        "goal": "Attempt submit with empty name and verify specific alert message appears preserving inputs"
+      },
+      {
+        "id": "T07",
+        "title": "Verify phone validation",
+        "requirement": "R7",
+        "setup": "none",
+        "states": [
+          "S02"
+        ],
+        "goal": "Submit with invalid phone length and verify specific alert message appears preserving inputs"
+      },
+      {
+        "id": "T08",
+        "title": "Verify date boundary validation",
+        "requirement": "R8",
+        "setup": "none",
+        "states": [
+          "S02"
+        ],
+        "goal": "Submit with date before Nov 25 and verify specific alert message appears preserving inputs"
+      },
+      {
+        "id": "T09",
+        "title": "Verify double-booking prevention",
+        "requirement": "R9",
+        "setup": "none",
+        "states": [
+          "S19"
+        ],
+        "goal": "Attempt booking same slot as KL-201 and verify specific alert message appears preserving inputs"
+      },
+      {
+        "id": "T10",
+        "title": "Verify department filtering",
+        "requirement": "R10",
+        "setup": "none",
+        "states": [
+          "S07"
+        ],
+        "goal": "Select general department filter and verify only KL-201 is displayed in the list"
+      }
+    ]
+  }
+}

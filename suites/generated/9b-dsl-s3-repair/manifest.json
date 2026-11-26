@@ -1,0 +1,52 @@
+{
+  "id": "9b-dsl-s3-repair",
+  "arm": "dsl",
+  "author": "qwen3.5:9b",
+  "model": "qwen3.5:9b",
+  "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "ollamaVersion": "0.40.18",
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "repair": true,
+  "seed": 3,
+  "perApp": {
+    "tasklist": {
+      "requested": 10,
+      "generated": 9,
+      "rejected": {
+        "no_assertion_after_last_action": 1
+      },
+      "ungroundedTargets": 0,
+      "planFailures": 0
+    },
+    "helpdesk": {
+      "requested": 10,
+      "generated": 8,
+      "rejected": {
+        "no_assertion_after_last_action": 2
+      },
+      "ungroundedTargets": 0,
+      "planFailures": 0
+    },
+    "klinik": {
+      "requested": 10,
+      "generated": 9,
+      "rejected": {
+        "no_assertion_after_last_action": 1
+      },
+      "ungroundedTargets": 0,
+      "planFailures": 0
+    }
+  },
+  "repairStats": {
+    "attempted": 22,
+    "accepted": 9,
+    "assertionsChanged": 2,
+    "unreliable": 13
+  },
+  "llm": {
+    "calls": 72,
+    "promptTokens": 221681,
+    "outputTokens": 10420,
+    "wallMs": 364942
+  }
+}

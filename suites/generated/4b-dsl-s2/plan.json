@@ -1,0 +1,325 @@
+{
+  "tasklist": {
+    "app": "tasklist",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Verify seeded list and counter",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Confirm four specific items are seeded and the status bar shows 3 remaining items with 4 units."
+      },
+      {
+        "id": "T02",
+        "title": "Test add item validation",
+        "requirement": "R3",
+        "setup": "none",
+        "states": [
+          "S03"
+        ],
+        "goal": "Ensure empty name triggers an alert stating Item name is required."
+      },
+      {
+        "id": "T03",
+        "title": "Test duplicate item detection",
+        "requirement": "R3",
+        "setup": "none",
+        "states": [
+          "S03"
+        ],
+        "goal": "Submitting Whole Milk again triggers an alert stating Item already exists."
+      },
+      {
+        "id": "T04",
+        "title": "Verify toggle bought state",
+        "requirement": "R4",
+        "setup": "none",
+        "states": [
+          "S24"
+        ],
+        "goal": "Clicking Mark as bought updates the item state and changes the counter to 1 item remaining."
+      },
+      {
+        "id": "T05",
+        "title": "Verify quantity bounds",
+        "requirement": "R5",
+        "setup": "none",
+        "states": [
+          "S07"
+        ],
+        "goal": "Confirm the decrease button is disabled when quantity is at 1."
+      },
+      {
+        "id": "T06",
+        "title": "Verify category filter",
+        "requirement": "R6",
+        "setup": "none",
+        "states": [
+          "S14"
+        ],
+        "goal": "Selecting Produce category filters the list to show only Produce items."
+      },
+      {
+        "id": "T07",
+        "title": "Verify sort by name",
+        "requirement": "R7",
+        "setup": "none",
+        "states": [
+          "S21"
+        ],
+        "goal": "Changing sort to Name A-Z reorders item rows alphabetically."
+      },
+      {
+        "id": "T08",
+        "title": "Verify delete confirmation modal",
+        "requirement": "R8",
+        "setup": "none",
+        "states": [
+          "S09"
+        ],
+        "goal": "Clicking Delete opens a dialog asking to remove the item before deleting."
+      },
+      {
+        "id": "T09",
+        "title": "Verify clear bought modal",
+        "requirement": "R9",
+        "setup": "none",
+        "states": [
+          "S25"
+        ],
+        "goal": "Clicking Clear bought opens a dialog asking to remove all bought items."
+      },
+      {
+        "id": "T10",
+        "title": "Verify summary page display",
+        "requirement": "R10",
+        "setup": "none",
+        "states": [
+          "S02"
+        ],
+        "goal": "Navigating to /summary displays a table with counts and remaining units per category."
+      }
+    ]
+  },
+  "helpdesk": {
+    "app": "helpdesk",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Test login redirect",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Verify unauthenticated access to protected routes redirects to /login"
+      },
+      {
+        "id": "T02",
+        "title": "Test login success",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S03"
+        ],
+        "goal": "Confirm valid credentials sign in and redirect to /tickets"
+      },
+      {
+        "id": "T03",
+        "title": "Test login failure",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S04"
+        ],
+        "goal": "Ensure invalid credentials display error alert and prevent sign-in"
+      },
+      {
+        "id": "T04",
+        "title": "Test logout redirect",
+        "requirement": "R2",
+        "setup": "login",
+        "states": [
+          "S02"
+        ],
+        "goal": "Verify clicking Sign out ends session and redirects to /login"
+      },
+      {
+        "id": "T05",
+        "title": "Test global status counts",
+        "requirement": "R3",
+        "setup": "login",
+        "states": [
+          "S02"
+        ],
+        "goal": "Confirm ticket list displays correct global status counts and pagination info"
+      },
+      {
+        "id": "T06",
+        "title": "Test pagination navigation",
+        "requirement": "R4",
+        "setup": "login",
+        "states": [
+          "S18"
+        ],
+        "goal": "Ensure Previous and Next buttons navigate pages while preserving filters and sort"
+      },
+      {
+        "id": "T07",
+        "title": "Test filter application",
+        "requirement": "R5",
+        "setup": "login",
+        "states": [
+          "S16"
+        ],
+        "goal": "Verify clicking Apply filters updates URL parameters and resets to page 1"
+      },
+      {
+        "id": "T08",
+        "title": "Test filter clear",
+        "requirement": "R5",
+        "setup": "login",
+        "states": [
+          "S02"
+        ],
+        "goal": "Confirm Clear filters button restores default URL parameters and resets to page 1"
+      },
+      {
+        "id": "T09",
+        "title": "Test form validation",
+        "requirement": "R8",
+        "setup": "login",
+        "states": [
+          "S05"
+        ],
+        "goal": "Ensure invalid title or description inputs display specific error alerts"
+      },
+      {
+        "id": "T10",
+        "title": "Test ticket creation",
+        "requirement": "R7",
+        "setup": "login",
+        "states": [
+          "S05"
+        ],
+        "goal": "Verify submitting valid new ticket form creates TK-109 with Open status and redirects to detail page"
+      }
+    ]
+  },
+  "klinik": {
+    "app": "klinik",
+    "planFailures": 0,
+    "cases": [
+      {
+        "id": "T01",
+        "title": "Default Indonesian locale and seeded list",
+        "requirement": "R1",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Verify HTML lang is id and list shows KL-201, KL-202, KL-203 with counter 3 janji temu aktif"
+      },
+      {
+        "id": "T02",
+        "title": "Language switcher updates content and persists",
+        "requirement": "R2",
+        "setup": "none",
+        "states": [
+          "S01",
+          "S13"
+        ],
+        "goal": "Click English button and verify labels change to English and persist on reload"
+      },
+      {
+        "id": "T03",
+        "title": "Dates render correctly in selected language",
+        "requirement": "R3",
+        "setup": "none",
+        "states": [
+          "S01",
+          "S13"
+        ],
+        "goal": "Verify dates display as 2 Desember 2026, 2 Disember 2026, and December 2, 2026 respectively"
+      },
+      {
+        "id": "T04",
+        "title": "Top navigation links are localized",
+        "requirement": "R4",
+        "setup": "none",
+        "states": [
+          "S01"
+        ],
+        "goal": "Verify nav links show Daftar Janji Temu and Buat Janji Temu in Indonesian"
+      },
+      {
+        "id": "T05",
+        "title": "Valid booking creates new ID and redirects",
+        "requirement": "R5",
+        "setup": "none",
+        "states": [
+          "S02",
+          "S14"
+        ],
+        "goal": "Fill form and submit to create KL-204 and see confirmation message"
+      },
+      {
+        "id": "T06",
+        "title": "Empty name or reason triggers validation alert",
+        "requirement": "R6",
+        "setup": "none",
+        "states": [
+          "S02"
+        ],
+        "goal": "Submit empty form and verify role alert shows required field messages"
+      },
+      {
+        "id": "T07",
+        "title": "Invalid phone number fails validation",
+        "requirement": "R7",
+        "setup": "none",
+        "states": [
+          "S02"
+        ],
+        "goal": "Submit phone with invalid digits and verify alert about 8 to 15 digits"
+      },
+      {
+        "id": "T08",
+        "title": "Date outside valid range fails validation",
+        "requirement": "R8",
+        "setup": "none",
+        "states": [
+          "S02"
+        ],
+        "goal": "Submit date before Nov 25 and verify alert about appointment date range"
+      },
+      {
+        "id": "T09",
+        "title": "Double booking same slot fails",
+        "requirement": "R9",
+        "setup": "none",
+        "states": [
+          "S02",
+          "S15"
+        ],
+        "goal": "Submit booking for same dental 10:00 slot and verify slot is already booked message"
+      },
+      {
+        "id": "T10",
+        "title": "Filtering by department and status updates rows",
+        "requirement": "R10",
+        "setup": "none",
+        "states": [
+          "S07",
+          "S08"
+        ],
+        "goal": "Select dental filter and verify only KL-202 is shown in the list"
+      }
+    ]
+  }
+}

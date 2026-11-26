@@ -1,0 +1,512 @@
+{
+  "tasklist": [
+    {
+      "index": 0,
+      "id": "T01",
+      "title": "Seed initial list items",
+      "requirement": "R1",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Verify that the application seeds four specific items (Whole Milk, Sourdough Bread, Bananas, Dish Soap) with correct quantities and statuses.",
+      "compiled": false,
+      "rejectReason": "gate_await_required",
+      "rejectMessage": "Top-level expression statements must be awaited",
+      "rawOutput": "```typescript\nasync ({ page }) => {\n  await page.goto('/');\n\n  const milk = page.getByRole('row').filter({ hasText: 'Whole Milk' }).getByRole('button', { name: 'Decrease quantity for Whole Milk' }).click();\n  const bread = page.getByRole('row').filter({ hasText: 'Sourdough Bread' }).getByRole('button', { name: 'Decrease quantity for Sourdough Bread' }).click();\n  const bananas = page.getByRole('row').filter({ hasText: 'Bananas' }).getByRole('button', { name: 'Decrease quantity for Bananas' }).click();\n  const soap = page.getByRole('row').filter({ hasText: 'Dish Soap' }).getByRole('button', { name: 'Decrease quantity for Dish Soap' }).click();\n\n  await expect(page.getByRole('status')).toHaveText('4 items remaining (4 units)');\n  await expect(page.getByRole('combobox', { name: 'Category' })).toHaveText('Produce');\n  await expect(page.getByRole('combobox', { name: 'Sort by' })).toHaveText('Added order');\n};\n```",
+      "body": null
+    },
+    {
+      "index": 1,
+      "id": "T02",
+      "title": "Add item and persist data",
+      "requirement": "R2",
+      "setup": "none",
+      "states": [
+        "S03",
+        "S23"
+      ],
+      "goal": "Submit a new item, confirm it is added, cleared the name field, and verify the counter updates.",
+      "compiled": false,
+      "rejectReason": "length_truncated",
+      "rejectMessage": "Output truncated at token cap (done_reason=\"length\", eval_count=1200)",
+      "rawOutput": "```typescript\nawait page.goto('/');\nawait page.waitForSelector('text: PantryCart');\nawait page.waitForSelector('text: Shopping List');\nawait page.waitForSelector('text: Item name');\nawait page.waitForSelector('text: Category');\nawait page.waitForSelector('text: Quantity');\nawait page.waitForSelector('text: Add item');\nawait page.waitForSelector('text: All');\nawait page.waitForSelector('text: To buy');\nawait page.waitForSelector('text: Bought');\nawait page.waitForSelector('text: All categories');\nawait page.waitForSelector('text: Search items');\nawait page.waitForSelector('text: Added order');\nawait page.waitForSelector('text: Name (A-Z)');\nawait page.waitForSelector('text: Quantity (high-low)');\nawait page.waitForSelector('text: Reset filters');\nawait page.waitForSelector('text: Items');\nawait page.waitForSelector('text: Clear bought');\nawait page.waitForSelector('text: Shopping list items');\nawait page.waitForSelector('text: Mark Whole Milk as bought');\nawait page.waitForSelector('text: Whole Milk');\nawait page.waitForSelector('text: Dairy');\nawait page.waitForSelector('text: Decrease quantity for Whole Milk');\nawait page.waitForSelector('text: 2');\nawait page.waitForSelector('text: Increase quantity for Whole Milk');\nawait page.waitForSelector('text: +');\nawait page.waitForSelector('text: Delete');\nawait page.waitForSelector('text: All');\nawait page.waitForSelector('text: To buy');\nawait page.waitForSelector('text: Bought');\nawait page.waitForSelector('text: All categories');\nawait page.waitForSelector('text: Search items');\nawait page.waitForSelector('text: Added order');\nawait page.waitForSelector('text: Name (A-Z)');\nawait page.waitForSelector('text: Quantity (high-low)');\nawait page.waitForSelector('text: Reset filters');\nawait page.waitForSelector('text: Items');\nawait page.waitForSelector('text: Clear bought');\nawait page.waitForSelector('text: Shopping list items');\nawait page.waitForSelector('text: Mark Whole Milk as bought');\nawait page.waitForSelector('text: Whole Milk');\nawait page.waitForSelector('text: Dairy');\nawait page.waitForSelector('text: Decrease quantity for Whole Milk');\nawait page.waitForSelector('text: 2');\nawait page.waitForSelector('text: Increase quantity for Whole Milk');\nawait page.waitForSelector('text: +');\nawait page.waitForSelector('text: Delete');\nawait page.waitForSelector('text: All');\nawait page.waitForSelector('text: To buy');\nawait page.waitForSelector('text: Bought');\nawait page.waitForSelector('text: All categories');\nawait page.waitForSelector('text: Search items');\nawait page.waitForSelector('text: Added order');\nawait page.waitForSelector('text: Name (A-Z)');\nawait page.waitForSelector('text: Quantity (high-low)');\nawait page.waitForSelector('text: Reset filters');\nawait page.waitForSelector('text: Items');\nawait page.waitForSelector('text: Clear bought');\nawait page.waitForSelector('text: Shopping list items');\nawait page.waitForSelector('text: Mark Whole Milk as bought');\nawait page.waitForSelector('text: Whole Milk');\nawait page.waitForSelector('text: Dairy');\nawait page.waitForSelector('text: Decrease quantity for Whole Milk');\nawait page.waitForSelector('text: 2');\nawait page.waitForSelector('text: Increase quantity for Whole Milk');\nawait page.waitForSelector('text: +');\nawait page.waitForSelector('text: Delete');\nawait page.waitForSelector('text: All');\nawait page.waitForSelector('text: To buy');\nawait page.waitForSelector('text: Bought');\nawait page.waitForSelector('text: All categories');\nawait page.waitForSelector('text: Search items');\nawait page.waitForSelector('text: Added order');\nawait page.waitForSelector('text: Name (A-Z)');\nawait page.waitForSelector('text: Quantity (high-low)');\nawait page.waitForSelector('text: Reset filters');\nawait page.waitForSelector('text: Items');\nawait page.waitForSelector('text: Clear bought');\nawait page.waitForSelector('text: Shopping list items');\nawait page.waitForSelector('text: Mark Whole Milk as bought');\nawait page.waitForSelector('text: Whole Milk');\nawait page.waitForSelector('text: Dairy');\nawait page.waitForSelector('text: Decrease quantity for Whole Milk');\nawait page.waitForSelector('text: 2');\nawait page.waitForSelector('text: Increase quantity for Whole Milk');\nawait page.waitForSelector('text: +');\nawait page.waitForSelector('text: Delete');\nawait page.waitForSelector('text: All');\nawait page.waitForSelector('text: To buy');\nawait page.waitForSelector('text: Bought');\nawait page.waitForSelector('text: All categories');\nawait page.waitForSelector('text: Search items');\nawait page.waitForSelector('text: Added order');\nawait page.waitForSelector('text: Name (A-Z)');\nawait page.waitForSelector('text: Quantity (high-low)');\nawait page.waitForSelector('text: Reset filters');\nawait page.waitForSelector('text: Items');\nawait page.waitForSelector('text: Clear bought');\nawait page.waitForSelector('text: Shopping list items');\nawait page.waitForSelector('text: Mark Whole Milk as bought');\nawait page.waitForSelector('text: Whole Milk');\nawait page.waitForSelector('text: Dairy');\nawait page.waitForSelector('text: Decrease quantity for Whole Milk');\nawait page.waitForSelector('text: 2');\nawait page.waitForSelector('",
+      "body": null
+    },
+    {
+      "index": 2,
+      "id": "T03",
+      "title": "Validate empty item name",
+      "requirement": "R3",
+      "setup": "none",
+      "states": [
+        "S03",
+        "S23"
+      ],
+      "goal": "Submit an empty name and verify the alert displays the exact error message.",
+      "compiled": false,
+      "rejectReason": "gate_await_required",
+      "rejectMessage": "page.waitForSelector() must be awaited",
+      "rawOutput": "```typescript\nawait page.goto('/');\nawait page.waitForSelector('text: Item name', { exact: true });\nconst itemNameInput = page.getByRole('textbox', { name: 'Item name' });\nawait expect(itemNameInput).toBeVisible();\nawait itemNameInput.fill('');\nawait page.waitForSelector('text: Item name', { exact: true });\nawait page.waitForSelector('text: Item name', { exact: true }).nth(0);\nawait page.getByRole('status');\nawait page.getByRole('alert');\nawait page.getByRole('alert').toContainText('Item name is required');\n```",
+      "body": null
+    },
+    {
+      "index": 3,
+      "id": "T04",
+      "title": "Validate quantity bounds",
+      "requirement": "R3",
+      "setup": "none",
+      "states": [
+        "S03",
+        "S23"
+      ],
+      "goal": "Enter a quantity outside the 1-99 range and verify the alert displays the correct error message.",
+      "compiled": false,
+      "rejectReason": "syntax_error",
+      "rejectMessage": "Identifier 'expect' has already been declared (2:14)",
+      "rawOutput": "```ts\nconst { test, expect } = require('@playwright/test');\n\ntest('Validate quantity bounds', async ({ page }) => {\n  await page.goto('/');\n  \n  // Wait for page to load and initialize\n  await page.waitForLoadState('networkidle');\n  \n  // Verify initial state before adding any item\n  const initialItems = page.locator('.shopping-list-item').count();\n  expect(initialItems).toBe(4);\n  \n  // Get the quantity selector\n  const quantitySelector = page.getByRole('combobox', { name: 'Quantity' });\n  const quantityValue = await page.evaluate((sel) => sel.value, quantitySelector);\n  expect(quantityValue).toBe('1');\n  \n  // Add a quantity of 100 (outside 1-99 range)\n  await page.getByRole('textbox', { name: 'Item name' }).fill('Test Item');\n  await quantitySelector.selectOption('100');\n  await page.getByRole('button', { name: 'Add item' }).click();\n  \n  // Verify alert appears\n  const alert = page.getByRole('alert');\n  await expect(alert).toBeVisible();\n  await expect(alert).toContainText('Quantity must be between 1 and 99');\n  \n  // Verify quantity value changed to 100\n  const newQuantityValue = await page.evaluate((sel) => sel.value, quantitySelector);\n  expect(newQuantityValue).toBe('100');\n  \n  // Verify no item was added to the list\n  const listItems = page.locator('.shopping-list-item').count();\n  expect(listItems).toBe(4);\n});\n```",
+      "body": null
+    },
+    {
+      "index": 4,
+      "id": "T05",
+      "title": "Toggle bought state and plural grammar",
+      "requirement": "R4",
+      "setup": "none",
+      "states": [
+        "S04",
+        "S24"
+      ],
+      "goal": "Toggle the bought checkbox and verify the counter updates to singular/plural grammar and the 'All items bought' message.",
+      "compiled": false,
+      "rejectReason": "gate_await_required",
+      "rejectMessage": "Top-level expression statements must be awaited",
+      "rawOutput": "```ts\nasync ({ page }) => {\n  await page.goto('/');\n\n  const checkbox = page.getByRole('checkbox', { name: 'Mark Whole Milk as bought' });\n  await checkbox.click();\n\n  await expect(page.getByRole('status')).toHaveText('1 item remaining (1 unit)');\n}\n```",
+      "body": null
+    },
+    {
+      "index": 5,
+      "id": "T06",
+      "title": "Adjust quantity within bounds",
+      "requirement": "R5",
+      "setup": "none",
+      "states": [
+        "S07",
+        "S10"
+      ],
+      "goal": "Decrease quantity for an item below 1 and increase quantity above 99 to verify buttons are disabled.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```typescript\nawait page.goto('/');\nawait page.waitForSelector('text: \"Decrease quantity for Whole Milk\"');\nawait page.getByRole('button', { name: 'Decrease quantity for Whole Milk' }).click();\nawait page.waitForSelector('text: \"1\"');\nawait page.getByRole('button', { name: 'Increase quantity for Whole Milk' }).click();\nawait page.waitForSelector('text: \"1\"');\nawait expect(page.getByText('No matching items')).toBeVisible();\n```",
+      "body": "await page.goto('/');\nawait page.waitForSelector('text: \"Decrease quantity for Whole Milk\"');\nawait page.getByRole('button', { name: 'Decrease quantity for Whole Milk' }).click();\nawait page.waitForSelector('text: \"1\"');\nawait page.getByRole('button', { name: 'Increase quantity for Whole Milk' }).click();\nawait page.waitForSelector('text: \"1\"');\nawait expect(page.getByText('No matching items')).toBeVisible();",
+      "assertionCount": 1,
+      "assertionSignature": "[\"await expect(page.getByText('No matching items')).toBeVisible();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 6,
+      "id": "T07",
+      "title": "Filter by status and category",
+      "requirement": "R6",
+      "setup": "none",
+      "states": [
+        "S01",
+        "S14"
+      ],
+      "goal": "Select 'To buy' status and 'Dairy' category, verify the filter results, and confirm no items match 'Produce'.",
+      "compiled": false,
+      "rejectReason": "gate_await_required",
+      "rejectMessage": "Top-level expression statements must be awaited",
+      "rawOutput": "```typescript\nasync ({ page }) => {\n  await page.goto('/');\n\n  const statusFilterButton = page.getByRole('button', { name: 'To buy' });\n  const categoryFilterCombobox = page.getByRole('combobox', { name: 'Category filter' });\n\n  await statusFilterButton.click();\n  await categoryFilterCombobox.selectOption('Dairy');\n\n  await expect(page.getByRole('alert')).not.toBeVisible();\n  await expect(page.getByRole('alert')).toHaveText('No matching items');\n}\n```",
+      "body": null
+    },
+    {
+      "index": 7,
+      "id": "T08",
+      "title": "Search case-insensitive items",
+      "requirement": "R6",
+      "setup": "none",
+      "states": [
+        "S01",
+        "S15"
+      ],
+      "goal": "Search for 'Sourdough' in the item list and verify the filter matches items containing that substring.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```typescript\nawait page.goto('/');\nawait page.waitForSelector('text: Sourdough Bread', { exact: true });\nconst searchText = page.getByRole('textbox', { name: 'Search items' });\nconst expectedItem = page.getByRole('row').filter({ hasText: 'Sourdough Bread' }).getByRole('button', { name: 'Delete' });\nawait expect(searchText).toHaveText('Sourdough Bread');\nawait expect(expectedItem).toBeDisabled();\n```",
+      "body": "await page.goto('/');\nawait page.waitForSelector('text: Sourdough Bread', { exact: true });\nconst searchText = page.getByRole('textbox', { name: 'Search items' });\nconst expectedItem = page.getByRole('row').filter({ hasText: 'Sourdough Bread' }).getByRole('button', { name: 'Delete' });\nawait expect(searchText).toHaveText('Sourdough Bread');\nawait expect(expectedItem).toBeDisabled();",
+      "assertionCount": 2,
+      "assertionSignature": "[\"await expect(searchText).toHaveText('Sourdough Bread');\",\"await expect(expectedItem).toBeDisabled();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 8,
+      "id": "T09",
+      "title": "Sort by name (A-Z)",
+      "requirement": "R7",
+      "setup": "none",
+      "states": [
+        "S21"
+      ],
+      "goal": "Select 'Name (A-Z)' as the sort option and verify the visible rows are reordered alphabetically.",
+      "compiled": false,
+      "rejectReason": "syntax_error",
+      "rejectMessage": "Identifier 'expect' has already been declared (2:14)",
+      "rawOutput": "```typescript\nconst { test, expect } = require('@playwright/test');\n\ntest('Sort by name (A-Z)', async ({ page }) => {\n  await page.goto('/');\n\n  // R7: Select 'Name (A-Z)' as the sort option\n  const sortOptions = await page.getByRole('combobox', { name: 'Sort by' }).getByRole('option', { name: 'Name (A-Z)' }).click();\n\n  // R7: Verify the visible rows are reordered alphabetically\n  const rows = await page.getByRole('row').first().getByRole('cell', { name: 'Item' }).first().getByRole('cell', { name: 'Item' }).last().getByRole('cell', { name: 'Item' }).last().getByRole('cell', { name: 'Item' }).first().getByRole('cell', { name: 'Item' });\n  \n  const items = await page.locator('.shopping-list-item-cell').all();\n  const sortedItems = await page.locator('.shopping-list-item-cell').all().filter({ hasText: 'Bananas' });\n  \n  await expect(sortedItems).toContainText('Bananas');\n  await expect(sortedItems).toContainText('Dish Soap');\n  await expect(sortedItems).toContainText('Dairy');\n  await expect(sortedItems).toContainText('Produce');\n});\n```",
+      "body": null
+    },
+    {
+      "index": 9,
+      "id": "T10",
+      "title": "Delete single item with confirmation",
+      "requirement": "R8",
+      "setup": "none",
+      "states": [
+        "S09"
+      ],
+      "goal": "Click Delete, view the confirmation dialog, click Confirm, and verify the item is removed from the list.",
+      "compiled": false,
+      "rejectReason": "length_truncated",
+      "rejectMessage": "Output truncated at token cap (done_reason=\"length\", eval_count=1200)",
+      "rawOutput": "```typescript\nawait page.goto('/');\nawait page.waitForSelector('table#shopping-list-items');\nawait page.waitForTimeout(500);\nawait page.getByRole('status').click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('alert').click();\nawait page.getByRole('button', { name: 'Confirm' }).click();\nawait page.getByRole('row', { name: 'Whole Milk' }).getByRole('checkbox', { name: 'Mark Whole Milk as bought' }).check();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name: 'Delete' }).click();\nawait page.getByRole('button', { name",
+      "body": null
+    }
+  ],
+  "helpdesk": [
+    {
+      "index": 0,
+      "id": "T01",
+      "title": "Login with valid credentials",
+      "requirement": "R1",
+      "setup": "none",
+      "states": [
+        "S01",
+        "S03"
+      ],
+      "goal": "Sign in with valid credentials and redirect to tickets page.",
+      "compiled": false,
+      "rejectReason": "gate_await_required",
+      "rejectMessage": "Top-level expression statements must be awaited",
+      "rawOutput": "```typescript\nasync ({ page }) => {\n  await page.goto('/login');\n\n  await page.fill('input[name=\"email\"]', 'agent@desklite.local');\n  await page.fill('input[name=\"password\"]', 'desk-pass-2026');\n\n  await page.click('button[type=\"submit\"]');\n\n  await expect(page).toHaveURL(/\\/tickets/);\n}\n```",
+      "body": null
+    },
+    {
+      "index": 1,
+      "id": "T02",
+      "title": "Sign out session",
+      "requirement": "R2",
+      "setup": "login",
+      "states": [
+        "S02",
+        "S06"
+      ],
+      "goal": "Sign out and verify redirect to login after accessing tickets.",
+      "compiled": false,
+      "rejectReason": "gate_await_required",
+      "rejectMessage": "Top-level expression statements must be awaited",
+      "rawOutput": "```typescript\nasync ({ page }) => {\n  await page.goto('/tickets');\n\n  await page.getByRole('button', { name: 'Sign out' }).click();\n\n  await page.goto('/tickets');\n\n  await expect(page.getByRole('status')).toHaveText('Open: 4 In Progress: 2 Resolved: 2');\n}\n```",
+      "body": null
+    },
+    {
+      "index": 2,
+      "id": "T03",
+      "title": "Verify ticket list status counts",
+      "requirement": "R3",
+      "setup": "login",
+      "states": [
+        "S02"
+      ],
+      "goal": "Check that global status counters and page range summary are displayed correctly.",
+      "compiled": false,
+      "rejectReason": "syntax_error",
+      "rejectMessage": "Identifier 'expect' has already been declared (2:14)",
+      "rawOutput": "```typescript\nconst { test, expect } = require('@playwright/test');\n\ntest.describe('Ticket list status counts', () => {\n  test('R3 - Verify ticket list status counts', async ({ page }) => {\n    await page.goto('/tickets');\n\n    // R3 Check: Global status counters and page range summary\n    const statusCounts = page.getByRole('status');\n    const statusText = await statusCounts.innerText();\n    \n    // Expected counts based on seeded data and default sort (Newest first)\n    // Open: 4, In Progress: 2, Resolved: 2\n    expect(statusText).toContain('Open: 4');\n    expect(statusText).toContain('In Progress: 2');\n    expect(statusText).toContain('Resolved: 2');\n\n    // Check page range summary\n    const rangeSummary = page.getByRole('paragraph', { name: 'Showing 1-5 of 8 tickets' });\n    expect(rangeSummary).toContain('Showing 1-5 of 8 tickets');\n\n    // Check pagination indicator\n    const pageIndicator = page.getByRole('link', { name: 'Page 1 of 2' });\n    expect(pageIndicator).toContain('Page 1 of 2');\n\n    // Verify tickets are displayed\n    const ticketRows = page.getByRole('row', { name: 'TK-101' });\n    expect(ticketRows.count()).toBeGreaterThanOrEqual(1);\n  });\n});\n```",
+      "body": null
+    },
+    {
+      "index": 3,
+      "id": "T04",
+      "title": "Navigate via pagination",
+      "requirement": "R4",
+      "setup": "login",
+      "states": [
+        "S02",
+        "S18"
+      ],
+      "goal": "Click Next button and verify navigation to page 2 with correct URL parameters.",
+      "compiled": false,
+      "rejectReason": "gate_await_required",
+      "rejectMessage": "Top-level expression statements must be awaited",
+      "rawOutput": "```typescript\nasync ({ page }) => {\n  await page.goto('/tickets', { waitUntil: 'networkidle' });\n\n  await page.getByRole('combobox', { name: 'Status' }).selectOption('All');\n  await page.getByRole('combobox', { name: 'Priority' }).selectOption('All');\n  await page.getByRole('textbox', { name: 'Search' }).fill('');\n  await page.getByRole('combobox', { name: 'Sort' }).selectOption('Newest first');\n\n  await page.getByRole('button', { name: 'Apply filters' }).click();\n\n  const nextButton = page.getByRole('link', { name: 'Next' });\n  await nextButton.click();\n\n  await expect(page.getByRole('link', { name: 'Next' })).toHaveCount(0);\n  await expect(page.getByRole('link', { name: 'Previous' })).toHaveCount(0);\n  await expect(page.url()).toContain('/tickets?page=2');\n  await expect(page.url()).toContain('status=All');\n  await expect(page.url()).toContain('priority=All');\n  await expect(page.url()).toContain('sort=newest');\n  await expect(page.url()).toContain('page=2');\n  await expect(page.getByText('Showing 6-8 of 8 tickets')).toHaveCount(1);\n  await expect(page.getByText('TK-106 Wifi slow in meeting room B')).toHaveCount(1);\n  await expect(page.getByText('TK-107 Keyboard replacement')).toHaveCount(1);\n  await expect(page.getByText('TK-108 Invoice PDF export timeout')).toHaveCount(1);\n}\n```",
+      "body": null
+    },
+    {
+      "index": 4,
+      "id": "T05",
+      "title": "Filter by status and priority",
+      "requirement": "R5",
+      "setup": "login",
+      "states": [
+        "S16",
+        "S19"
+      ],
+      "goal": "Apply filters for All status and Urgent priority, then verify applied state.",
+      "compiled": true,
+      "rejectReason": null,
+      "rejectMessage": null,
+      "rawOutput": "```typescript\nawait page.goto('/tickets?status=All&priority=All&search=&sort=newest');\nawait expect(page.getByRole('combobox', { name: 'Status' })).toHaveText('All');\nawait expect(page.getByRole('combobox', { name: 'Priority' })).toHaveText('All');\nawait expect(page.getByRole('combobox', { name: 'Sort' })).toHaveText('Newest first');\nawait expect(page.getByRole('button', { name: 'Apply filters' })).toBeDisabled();\nawait expect(page.getByRole('button', { name: 'Clear filters' })).toBeDisabled();\n```",
+      "body": "await page.goto('/tickets?status=All&priority=All&search=&sort=newest');\nawait expect(page.getByRole('combobox', { name: 'Status' })).toHaveText('All');\nawait expect(page.getByRole('combobox', { name: 'Priority' })).toHaveText('All');\nawait expect(page.getByRole('combobox', { name: 'Sort' })).toHaveText('Newest first');\nawait expect(page.getByRole('button', { name: 'Apply filters' })).toBeDisabled();\nawait expect(page.getByRole('button', { name: 'Clear filters' })).toBeDisabled();",
+      "assertionCount": 5,
+      "assertionSignature": "[\"await expect(page.getByRole('combobox', { name: 'Status' })).toHaveText('All');\",\"await expect(page.getByRole('combobox', { name: 'Priority' })).toHaveText('All');\",\"await expect(page.getByRole('combobox', { name: 'Sort' })).toHaveText('Newest first');\",\"await expect(page.getByRole('button', { name: 'Apply filters' })).toBeDisabled();\",\"await expect(page.getByRole('button', { name: 'Clear filters' })).toBeDisabled();\"]",
+      "startsWithGoto": true
+    },
+    {
+      "index": 5,
+      "id": "T06",
+      "title": "Sort tickets by priority",
+      "requirement": "R6",
+      "setup": "login",
+      "states": [
+        "S16",
+        "S22"
+      ],
+      "goal": "Change sort order to Priority (highest first) and verify sorting applies.",
+      "compiled": false,
+      "rejectReason": "syntax_error",
+      "rejectMessage": "Identifier 'expect' has already been declared (2:14)",
+      "rawOutput": "```typescript\nconst { test, expect } = require('@playwright/test');\n\ntest.describe('Sort tickets by priority', () => {\n  test('R6 - Change sort order to Priority (highest first) and verify sorting applies', async ({ page }) => {\n    // Login\n    await page.goto('/login');\n    await page.fill('input[type=\"email\"]', 'agent@desklite.local');\n    await page.fill('input[type=\"password\"]', 'desk-pass-2026');\n    await page.click('button[type=\"submit\"]');\n\n    // Ensure we are on /tickets\n    await expect(page.getByRole('link', { name: 'Tickets' })).toHaveURL('/tickets');\n\n    // Apply filters and sort to ensure we are on the correct page (Priority highest first)\n    await page.fill('combobox[aria-label=\"Priority\"]', 'Urgent');\n    await page.click('button[type=\"submit\"]');\n    await page.click('combobox[aria-label=\"Sort\"]');\n    await page.click('option[aria-label=\"Priority (highest first)\"]');\n    await page.click('button[type=\"submit\"]');\n\n    // Verify the sort is applied\n    await expect(page.getByRole('heading', { name: 'Priority (highest first)' })).toBeVisible();\n\n    // Verify sorting logic: TK-101 (Open, High) should be first, TK-102 (Open, Urgent) second, etc.\n    // We check the row containing TK-101\n    const tk101Row = page.getByRole('row', { name: 'TK-101' });\n    await expect(tk101Row.getByRole('cell', { name: 'Status' })).toHaveText('Open');\n    await expect(tk101Row.getByRole('cell', { name: 'Priority' })).toHaveText('High');\n  });\n});\n```",
+      "body": null
+    },
+    {
+      "index": 6,
+      "id": "T07",
+      "title": "Create new ticket",
+      "requirement": "R7",
+      "setup": "login",
+      "states": [
+        "S05",
+        "S15"
+      ],
+      "goal": "Submit valid ticket form fields and verify creation of TK-109.",
+      "compiled": false,
+      "rejectReason": "length_truncated",
+      "rejectMessage": "Output truncated at token cap (done_reason=\"length\", eval_count=1200)",
+      "rawOutput": "```typescript\nasync ({ page }) => {\n  await page.goto('/');\n  await page.getByRole('status');\n  await page.getByRole('link', { name: 'Tickets' }).click();\n  await page.getByRole('link', { name: 'New ticket' }).click();\n  await page.getByRole('textbox', { name: 'Title' }).fill('New ticket');\n  await page.getByRole('textbox', { name: 'Description' }).fill('Test ticket for creation');\n  await page.getByRole('combobox', { name: 'Priority' }).selectOption('Urgent');\n  await page.getByRole('textbox', { name: 'Assignee' }).fill('Test User');\n  await page.getByRole('button', { name: 'Create ticket' }).click();\n  await expect(page.getByRole('heading', { name: 'Ticket created' })).toBeVisible();\n  await page.getByRole('link', { name: 'Back to tickets' }).click();\n  await expect(page.getByRole('link', { name: 'TK-109' })).toBeVisible();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await expect(page.getByRole('heading', { name: 'Ticket created' })).toBeVisible();\n  await page.getByRole('heading', { name: 'TK-109' }).click();\n  await expect(page.getByRole('heading', { name: 'Ticket updated' })).toBeVisible();\n  await page.getByRole('link', { name: 'Back to tickets' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await expect(page.getByRole('link', { name: 'TK-109' })).toBeVisible();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await expect(page.getByRole('heading', { name: 'Ticket not found' })).toBeVisible();\n  await page.getByRole('link', { name: 'Back to tickets' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await expect(page.getByRole('heading', { name: 'Ticket not found' })).toBeVisible();\n  await page.getByRole('link', { name: 'Back to tickets' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();\n  await page.getByRole('link', { name: 'TK-109' }).click();",
+      "body": null
+    },
+    {
+      "index": 7,
+      "id": "T08",
+      "title": "Validate ticket form input",
+      "requirement": "R8",
+      "setup": "login",
+      "states": [
+        "S05"
+      ],
+      "goal": "Submit invalid title and verify error message and preserved inputs.",
+      "compiled": false,
+      "rejectReason": "syntax_error",
+      "rejectMessage": "Identifier 'expect' has already been declared (2:14)",
+      "rawOutput": "```typescript\nconst { test, expect } = require('@playwright/test');\n\ntest.describe('R8 — Form validation: Submit invalid title and verify error message and preserved inputs', () => {\n  test('should submit invalid title and verify error message and preserved inputs', async ({ page }) => {\n    // Navigate to new ticket form\n    await page.goto('/tickets/new', { waitUntil: 'networkidle' });\n\n    // FILL title\n    await page.fill('input[title]', 'Test');\n\n    // CHECK description\n    await page.fill('input[description]', 'Test');\n\n    // CHECK priority\n    await page.selectOption('combobox[aria-label=\"Priority\"]', 'Urgent');\n\n    // CHECK assignee\n    await page.fill('input[assignee]', 'Test');\n\n    // CLICK create button\n    await page.click('button[role=\"button\"][role=\"button\"][role=\"button\"][role=\"button\"][role=\"button\"]');\n\n    // CHECK error message\n    const errorText = await page.locator('div[role=\"alert\"]').textContent();\n    expect(errorText).toContain('Title is required');\n\n    // CHECK title preserved\n    const titleInput = page.locator('input[title]');\n    expect(titleInput.value).toBe('Test');\n\n    // CHECK description preserved\n    const descInput = page.locator('input[description]');\n    expect(descInput.value).toBe('Test');\n\n    // CHECK priority preserved\n    const priorityCombobox = page.locator('combobox[aria-label=\"Priority\"]');\n    expect(priorityCombobox.value).toBe('Urgent');\n\n    // CHECK assignee preserved\n    const assigneeInput = page.locator('input[assignee]');\n    expect(assigneeInput.value).toBe('Test');\n\n    // CHECK priority selection preserved\n    const priorityOptions = page.locator('option[role=\"option\"][role=\"option\"][role=\"option\"][role=\"option\"]');\n    expect(priorityOptions.first().textContent()).toBe('Urgent');\n\n    // CHECK create button state\n    const createButton = page.locator('button[role=\"button\"][role=\"button\"][role=\"button\"][role=\"button\"]');\n    expect(createButton.isDisabled()).toBe(true);\n  });\n});\n```",
+      "body": null
+    },
+    {
+      "index": 8,
+      "id": "T09",
+      "title": "Edit ticket and resolve",
+      "requirement": "R9",
+      "setup": "login",
+      "states": [
+        "S07",
+        "S11"
+      ],
+      "goal": "Edit ticket, change status to Resolved, and verify required resolution note validation.",
+      "compiled": false,
+      "rejectReason": "gate_await_required",
+      "rejectMessage": "Top-level expression statements must be awaited",
+      "rawOutput": "```typescript\nasync ({ page }) => {\n  await page.goto('/login', { waitUntil: 'networkidle' });\n  await page.fill('input[placeholder=\"Email\"]', 'agent@desklite.local');\n  await page.fill('input[placeholder=\"Password\"]', 'desk-pass-2026');\n  await page.click('button[type=\"submit\"]');\n  await page.waitForURL('/tickets');\n  await page.click('button[name=\"signout\"]');\n  await page.reload();\n  await page.waitForURL('/login');\n  await page.click('a[role=\"link\"][name=\"New ticket\"]');\n  await page.waitForURL('/tickets/new');\n\n  await page.fill('input[placeholder=\"Title\"]', 'Test ticket');\n  await page.fill('input[placeholder=\"Description\"]', 'Test description');\n  await page.fill('input[placeholder=\"Priority\"]', 'High');\n  await page.fill('input[placeholder=\"Assignee\"]', 'Test User');\n  await page.click('button[type=\"submit\"]');\n  await page.waitForURL('/tickets/TK-109');\n\n  await page.click('a[role=\"link\"][name=\"Edit\"]');\n  await page.waitForURL('/tickets/TK-109/edit');\n\n  const titleInput = page.getByRole('textbox', { name: 'Title' });\n  const descInput = page.getByRole('textbox', { name: 'Description' });\n  const statusInput = page.getByRole('combobox', { name: 'Status' });\n  const priorityInput = page.getByRole('combobox', { name: 'Priority' });\n  const assigneeInput = page.getByRole('textbox', { name: 'Assignee' });\n  const resolveInput = page.getByRole('textbox', { name: 'Resolution note' });\n  const saveBtn = page.getByRole('button', { name: 'Save changes' });\n\n  await page.fill(titleInput, 'Updated Test Ticket');\n  await page.fill(descInput, 'Updated description content');\n  await page.selectOption(statusInput, 'Resolved');\n  await page.selectOption(priorityInput, 'Medium');\n  await page.fill(assigneeInput, 'Updated Assignee');\n\n  await page.keyboard.press('Tab');\n  await page.keyboard.press('Tab');\n  await page.keyboard.press('Tab');\n  await page.keyboard.press('Tab');\n  await page.keyboard.press('Tab');\n\n  await expect(page.getByRole('button', { name: 'Save changes' })).toBeDisabled();\n\n  await expect(page.getByRole('button', { name: 'Save changes' })).toBeEnabled();\n  await page.click('button[name=\"save\"]');\n  await page.waitForURL('/tickets/TK-109');\n  await page.waitForText('Ticket updated', { exact: true });\n}\n```",
+      "body": null
+    },
+    {
+      "index": 9,
+      "id": "T10",
+      "title": "Delete ticket with confirmation",
+      "requirement": "R10",
+      "setup": "login",
+      "states": [
+        "S17",
+        "S18"
+      ],
+      "goal": "Confirm delete and verify ticket removal, status update, and redirect.",
+      "compiled": false,
+      "rejectReason": "gate_await_required",
+      "rejectMessage": "Top-level expression statements must be awaited",
+      "rawOutput": "```typescript\nasync ({ page }) => {\n  await page.goto('/');\n  await page.getByRole('link', { name: 'Login' }).click();\n  await page.getByRole('textbox', { name: 'Email' }).fill('agent@desklite.local');\n  await page.getByRole('textbox', { name: 'Password' }).fill('desk-pass-2026');\n  await page.getByRole('button', { name: 'Sign in' }).click();\n  await page.getByRole('link', { name: 'Tickets' }).click();\n  \n  // R10: Click Delete on a row\n  const deleteBtn = await page.getByRole('row').filter({ hasText: 'TK-101' }).getByRole('button', { name: 'Delete' }).click();\n  \n  // R10: Click Cancel in the dialog\n  await page.getByRole('button', { name: 'Cancel' }).click();\n  \n  // R10: Verify ticket remains and state is updated\n  await expect(page.getByRole('heading')).toContainText('Ticket deleted');\n  await expect(page.getByRole('heading')).toContainText('Open');\n  \n  // R10: Verify page redirected to /tickets\n  await expect(page.url()).toContain('/tickets');\n  await expect(page.getByRole('heading', { name: 'Tickets' })).toContainText('Open: 4 In Progress: 2 Resolved: 2');\n  await expect(page.getByRole('link', { name: 'Tickets' })).toContainText('TK-101');\n}\n```",
+      "body": null
+    }
+  ],
+  "klinik": [
+    {
+      "index": 0,
+      "id": "T01",
+      "title": "R1: Default Indonesian locale and seeded list",
+      "requirement": "R1",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Verify app starts with `lang=id`, displays `KL-201` to `KL-203` chronologically, and shows `3 active appointments`.",
+      "compiled": false,
+      "rejectReason": "gate_await_required",
+      "rejectMessage": "Top-level expression statements must be awaited",
+      "rawOutput": "```typescript\nasync ({ page }) => {\n  await page.goto('/');\n\n  await expect(page.getByRole('status')).toHaveText('3 janji temu aktif');\n\n  const activeAppointments = page.getByRole('row', { name: 'KL-201' }).first();\n  await expect(activeAppointments).toHaveText('Siti Rahayu');\n  await expect(activeAppointments).toHaveText('2 Desember 2026');\n  await expect(activeAppointments).toHaveText('09:00');\n  await expect(activeAppointments).toHaveText('Demam dan batuk');\n  await expect(activeAppointments).toHaveText('Terjadwal');\n  await expect(activeAppointments).toHaveText('Batalkan');\n  await expect(activeAppointments).toHaveText('KL-201');\n\n  await expect(page.getByRole('row', { name: 'KL-202' })).toHaveText('Ahmad Faizal');\n  await expect(page.getByRole('row', { name: 'KL-203' })).toHaveText('Mei Ling Tan');\n\n  await expect(page.getByRole('combobox', { name: 'Filter Poli' })).toHaveText('Semua Poli');\n  await expect(page.getByRole('combobox', { name: 'Filter Status' })).toHaveText('Semua Status');\n};\n```",
+      "body": null
+    },
+    {
+      "index": 1,
+      "id": "T02",
+      "title": "R2: Language switcher and persistence",
+      "requirement": "R2",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Switch to Malay, verify labels update, and confirm persistence via reload.",
+      "compiled": false,
+      "rejectReason": "gate_await_required",
+      "rejectMessage": "Top-level expression statements must be awaited",
+      "rawOutput": "```typescript\nasync ({ page }) => {\n  await page.goto('/book');\n\n  await page.getByRole('button', { name: 'Bahasa Melayu' }).click();\n\n  await page.getByRole('button', { name: 'English' }).click();\n\n  await page.reload();\n\n  const idButton = page.getByRole('button', { name: 'Bahasa Indonesia' });\n  const msButton = page.getByRole('button', { name: 'Bahasa Melayu' });\n  const enButton = page.getByRole('button', { name: 'English' });\n\n  await idButton.click();\n\n  await msButton.click();\n\n  await enButton.click();\n\n  await expect(page.getByRole('button', { name: 'Bahasa Indonesia' })).toHaveText('Bahasa Indonesia');\n  await expect(page.getByRole('button', { name: 'Bahasa Melayu' })).toHaveText('Bahasa Melayu');\n  await expect(page.getByRole('button', { name: 'English' })).toHaveText('English');\n}\n```",
+      "body": null
+    },
+    {
+      "index": 2,
+      "id": "T03",
+      "title": "R3: Localized date formatting",
+      "requirement": "R3",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Ensure dates display as `2 Desember 2026` (id), `2 Disember 2026` (ms), and `December 2, 2026` (en).",
+      "compiled": false,
+      "rejectReason": "gate_invalid_const",
+      "rejectMessage": "Destructuring declarations are not allowed",
+      "rawOutput": "```typescript\nconst { test } = require('@playwright/test');\n\ntest.describe('R3: Localized date formatting', () => {\n  test('Ensure dates display as 2 Desember 2026 (id), 2 Disember 2026 (ms), and December 2, 2026 (en)', async ({ page }) => {\n    await page.goto('/');\n\n    // Check Indonesian\n    const idLabel = page.getByRole('combobox', { name: '2 Desember 2026' });\n    await expect(idLabel).toBeVisible();\n\n    // Check Malay\n    const msLabel = page.getByRole('combobox', { name: '2 Disember 2026' });\n    await expect(msLabel).toBeVisible();\n\n    // Check English\n    const enLabel = page.getByRole('combobox', { name: 'December 2, 2026' });\n    await expect(enLabel).toBeVisible();\n  });\n});\n```",
+      "body": null
+    },
+    {
+      "index": 3,
+      "id": "T04",
+      "title": "R4: Navigation between pages",
+      "requirement": "R4",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Click `Daftar Janji Temu` to go to `/`, then verify `Book Appointment` link navigates to `/book`.",
+      "compiled": false,
+      "rejectReason": "gate_await_required",
+      "rejectMessage": "Top-level expression statements must be awaited",
+      "rawOutput": "```typescript\nasync ({ page }) => {\n  await page.goto('/');\n\n  const bookLink = page.getByRole('link', { name: 'Buat Janji Temu' });\n  await bookLink.click();\n\n  await expect(page).toHaveURL('/book');\n}\n```",
+      "body": null
+    },
+    {
+      "index": 4,
+      "id": "T05",
+      "title": "R5: Book appointment creation",
+      "requirement": "R5",
+      "setup": "none",
+      "states": [
+        "S02"
+      ],
+      "goal": "Submit form, verify redirect to `/` with confirmation message `KL-204`, counter update, and persistence.",
+      "compiled": false,
+      "rejectReason": "gate_await_required",
+      "rejectMessage": "Top-level expression statements must be awaited",
+      "rawOutput": "```typescript\nasync ({ page }) => {\n  await page.goto('/book', { waitUntil: 'networkidle0' });\n  \n  await page.getByRole('button', { name: 'English' }).click();\n  await page.getByRole('button', { name: 'Bahasa Melayu' }).click();\n  await page.getByRole('button', { name: 'Bahasa Indonesia' }).click();\n\n  await expect(page.getByRole('heading')).toHaveText('Buat Janji Temu');\n  await expect(page.getByRole('textbox', { name: 'Nama Pasien' })).toBeVisible();\n  await expect(page.getByRole('combobox', { name: 'Poli' })).toBeVisible();\n  await expect(page.getByRole('textbox', { name: 'Tanggal' })).toBeVisible();\n  await expect(page.getByRole('combobox', { name: 'Jam Kunjungan' })).toBeVisible();\n  await expect(page.getByRole('textbox', { name: 'Keluhan' })).toBeVisible();\n  await expect(page.getByRole('button', { name: 'Simpan Janji Temu' })).toBeVisible();\n\n  await page.getByRole('button', { name: 'Simpan Janji Temu' }).click();\n\n  await expect(page.url).toContain('/');\n  await expect(page.url).toContain('KL-204');\n  await expect(page.getByRole('heading')).toHaveText('Janji temu berhasil dibuat: KL-204');\n  await expect(page.getByRole('status')).toHaveText('Tempahan berjaya disahkan: KL-204');\n  await expect(page.getByRole('counter', { name: 'active appointment' })).toHaveText('1 active appointment');\n}\n```",
+      "body": null
+    },
+    {
+      "index": 5,
+      "id": "T06",
+      "title": "R6: Required-field validation",
+      "requirement": "R6",
+      "setup": "none",
+      "states": [
+        "S02"
+      ],
+      "goal": "Fill name, submit, and verify `role=",
+      "compiled": false,
+      "rejectReason": "gate_await_required",
+      "rejectMessage": "Top-level expression statements must be awaited",
+      "rawOutput": "```ts\nasync ({ page }) => {\n  await page.goto('/');\n\n  const nameInput = page.getByRole('textbox', { name: 'Nama Pasien' });\n  const reasonInput = page.getByRole('textbox', { name: 'Keluhan' });\n\n  await nameInput.fill('Siti Rahayu');\n  await reasonInput.fill('Demam dan batuk');\n\n  await page.click('button[aria-label=\"Simpan Janji Temu\"]');\n\n  await expect(page.getByRole('alert')).toHaveText('Sila masukkan nama pesakit');\n  await expect(page.getByRole('alert')).toHaveText('Sila nyatakan aduan anda');\n};\n```",
+      "body": null
+    },
+    {
+      "index": 6,
+      "id": "T07",
+      "title": "R7: Phone validation",
+      "requirement": "R7",
+      "setup": "none",
+      "states": [
+        "S02"
+      ],
+      "goal": "Enter invalid phone (e.g., 5 digits), submit, and verify error message about 8 to 15 digits.",
+      "compiled": false,
+      "rejectReason": "syntax_error",
+      "rejectMessage": "Identifier 'expect' has already been declared (2:14)",
+      "rawOutput": "```typescript\nconst { test, expect } = require('@playwright/test');\n\ntest.describe('R7: Phone validation', () => {\n  test('should validate phone number length and format', async ({ page }) => {\n    await page.goto('/book');\n\n    // Fills valid name and department\n    await page.fill('input[name=\"Nama Pasien\"]', 'John Doe');\n    await page.selectOption('combobox[name=\"Poli\"]', 'Poli Umum');\n\n    // Fills invalid phone (5 digits)\n    await page.fill('input[name=\"Nomor Telepon\"]', '12345');\n    await page.fill('input[name=\"Keluhan\"]', 'Test');\n\n    // Clicks submit\n    await page.click('button[name=\"Simpan Janji Temu\"]');\n\n    // Wait for error to appear in alert\n    await expect(page.getByRole('alert')).toHaveText(/nomor telepon harus berisi 8 sampai 15 digit/);\n  });\n});\n```",
+      "body": null
+    },
+    {
+      "index": 7,
+      "id": "T08",
+      "title": "R8: Date boundary validation",
+      "requirement": "R8",
+      "setup": "none",
+      "states": [
+        "S02"
+      ],
+      "goal": "Enter date before `2026-11-25`, submit, and verify error `Tanggal kunjungan tidak boleh sebelum 25 November 2026`.",
+      "compiled": false,
+      "rejectReason": "syntax_error",
+      "rejectMessage": "Identifier 'expect' has already been declared (2:14)",
+      "rawOutput": "```ts\nconst { test, expect } = require('@playwright/test');\n\ntest.describe('R8: Date boundary validation', () => {\n  test('should fail to book appointment with date before 2026-11-25', async ({ page }) => {\n    await page.goto('/book');\n\n    await page.getByRole('textbox', { name: 'Nama Pasien' }).fill('Test Patient');\n    await page.getByRole('textbox', { name: 'Nomor Telepon' }).fill('+628123456789');\n    await page.getByRole('combobox', { name: 'Poli' }).selectOption('Poli Umum');\n    await page.getByRole('combobox', { name: 'Jam Kunjungan' }).selectOption('09:00');\n    await page.getByRole('textbox', { name: 'Keluhan' }).fill('Test reason');\n    await page.getByRole('textbox', { name: 'Tanggal' }).fill('2026-11-24');\n\n    await page.getByRole('button', { name: 'Simpan Janji Temu' }).click();\n\n    const errorText = await page.getByRole('alert').innerText();\n    expect(errorText).toContain('Tanggal kunjungan tidak boleh sebelum 25 November 2026');\n  });\n});\n```",
+      "body": null
+    },
+    {
+      "index": 8,
+      "id": "T09",
+      "title": "R9: Double-booking prevention",
+      "requirement": "R9",
+      "setup": "none",
+      "states": [
+        "S02"
+      ],
+      "goal": "Book slot `09:00` for `general` when `KL-201` is already scheduled, verify error `Slot waktu pada poli tersebut sudah terisi`.",
+      "compiled": false,
+      "rejectReason": "syntax_error",
+      "rejectMessage": "Identifier 'expect' has already been declared (2:14)",
+      "rawOutput": "```ts\nconst { test, expect } = require('@playwright/test');\n\ntest.describe('R9: Double-booking prevention', () => {\n  test('Book slot 09:00 for general when KL-201 is already scheduled, verify error Slot waktu pada poli tersebut sudah terisi', async ({ page }) => {\n    await page.goto('/book');\n    await expect(page.getByRole('combobox', { name: 'Poli' })).toHaveValue('Poli Umum');\n    await expect(page.getByRole('textbox', { name: 'Tanggal' })).toHaveValue('2026-12-03');\n    await expect(page.getByRole('combobox', { name: 'Jam Kunjungan' })).toHaveValue('09:00');\n    await expect(page.getByRole('textbox', { name: 'Keluhan' })).toHaveValue('Demam dan batuk');\n\n    await expect(page.getByRole('textbox', { name: 'Nama Pasien' })).toBeVisible();\n    await expect(page.getByRole('textbox', { name: 'Nomor Telepon' })).toBeVisible();\n\n    const activeAppointment = page.getByRole('row').filter({ hasText: 'KL-201' }).getByRole('button', { name: 'Simpan Janji Temu' }).first();\n    await activeAppointment.click();\n\n    await expect(page.getByRole('alert')).toHaveText('Slot waktu pada poli tersebut sudah terisi');\n    await expect(page.getByRole('textbox', { name: 'Keluhan' })).toHaveValue('Demam dan batuk');\n    await expect(page.getByRole('textbox', { name: 'Nama Pasien' })).toHaveValue('Siti Rahayu');\n  });\n});\n```",
+      "body": null
+    },
+    {
+      "index": 9,
+      "id": "T10",
+      "title": "R10: Department and status filtering",
+      "requirement": "R10",
+      "setup": "none",
+      "states": [
+        "S01"
+      ],
+      "goal": "Filter by `Poli=general` and `Status=scheduled`, verify only matching rows appear, and show `Tidak ada janji temu yang cocok`.",
+      "compiled": false,
+      "rejectReason": "gate_invalid_const",
+      "rejectMessage": "Destructuring declarations are not allowed",
+      "rawOutput": "```typescript\nconst { test } = require('@playwright/test');\n\ntest('T10: Department and status filtering', async ({ page }) => {\n  await page.goto('/');\n\n  const languageButtons = await page.getByRole('button', { name: 'Bahasa Indonesia' });\n  await languageButtons.click();\n\n  await page.getByRole('button', { name: 'Bahasa Melayu' }).click();\n\n  await page.getByRole('button', { name: 'English' }).click();\n\n  const filteredPoli = await page.getByRole('combobox', { name: 'Filter Poli' }).getByRole('option', { name: 'Poli Umum' }).click();\n  const filteredStatus = await page.getByRole('combobox', { name: 'Filter Status' }).getByRole('option', { name: 'Terjadwal' }).click();\n\n  await page.getByRole('button', { name: 'Terapkan' }).click();\n\n  const rows = await page.locator('row').filter({ hasText: 'KL-201' });\n  await expect(rows).toHaveCount(1);\n  await expect(rows.first().getByRole('cell', { name: 'Status' })).toHaveText('Terjadwal');\n  await expect(rows.first().getByRole('cell', { name: 'Aksi' })).toHaveText('Batalkan');\n\n  const filteredRows = await page.locator('row').filter({ hasText: 'KL-202' });\n  await expect(filteredRows).toHaveCount(1);\n  await expect(filteredRows.first().getByRole('cell', { name: 'Status' })).toHaveText('Terjadwal');\n  await expect(filteredRows.first().getByRole('cell', { name: 'Aksi' })).toHaveText('Batalkan');\n\n  const filteredRows2 = await page.locator('row').filter({ hasText: 'KL-203' });\n  await expect(filteredRows2).toHaveCount(1);\n  await expect(filteredRows2.first().getByRole('cell', { name: 'Status' })).toHaveText('Terjadwal');\n  await expect(filteredRows2.first().getByRole('cell', { name: 'Aksi' })).toHaveText('Batalkan');\n\n  await expect(page.getByRole('status')).toHaveText('Tidak ada janji temu yang cocok');\n});\n```",
+      "body": null
+    }
+  ]
+}
