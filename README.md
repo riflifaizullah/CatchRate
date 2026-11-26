@@ -88,7 +88,7 @@ node tools/report.ts --run <runId> --inject <injectRunId>
 ## Results
 
 <!-- results:start -->
-Generated from `results/phase3-grid/metrics.json` (witnesses: 24 of 24 (100%), DSL ceiling: 24 of 24 (100%)). Full breakdowns are in [docs/results.md](docs/results.md) and `site/index.html`.
+Generated from `results/phase3-grid-r2/metrics.json` (witnesses: 24 of 24 (100%), DSL ceiling: 24 of 24 (100%)). Full breakdowns are in [docs/results.md](docs/results.md) and `site/index.html`.
 
 ### Caught Mutants per Suite
 

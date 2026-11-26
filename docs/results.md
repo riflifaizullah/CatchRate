@@ -1,15 +1,15 @@
 # CatchRate Results
 
-Generated from `results/phase3-grid/metrics.json` by `tools/report.ts`. Do not edit by hand.
+Generated from `results/phase3-grid-r2/metrics.json` by `tools/report.ts`. Do not edit by hand.
 
 ## Run Metadata
 
-- Run ID: `phase3-grid`
-- Commit: `22c1d86`
+- Run ID: `phase3-grid-r2`
+- Commit: `75941c1`
 - Environment: Node `v24.19.0`, Playwright `1.65.1`, Ollama `0.40.18`, GPU `NVIDIA GeForce RTX 5050 Laptop GPU`
 - Witnesses valid: 24 of 24 (100%)
 - DSL ceiling (note: biased because the mutant author knew the DSL): 24 of 24 (100%)
-- Frozen hashes: `src=dd336cc76de5`, `prompts=e063b8c2e6d1`, `apps=f2767b8eaac8`, `baseline=29230247db3e`, `mutants=1d5c174399ce`
+- Frozen hashes: `src=a0bfa4aad387`, `prompts=e063b8c2e6d1`, `apps=f2767b8eaac8`, `baseline=29230247db3e`, `mutants=1d5c174399ce`
 
 ## Caught Mutants per Suite (Dev vs Held-out, Assertion vs Action)
 
