@@ -39,14 +39,14 @@
   },
   "repairStats": {
     "attempted": 19,
-    "accepted": 6,
-    "assertionsChanged": 5,
-    "unreliable": 13
+    "accepted": 5,
+    "assertionsChanged": 3,
+    "unreliable": 14
   },
   "llm": {
     "calls": 67,
-    "promptTokens": 202770,
-    "outputTokens": 14530,
-    "wallMs": 975503
+    "promptTokens": 203930,
+    "outputTokens": 14742,
+    "wallMs": 912898
   }
 }

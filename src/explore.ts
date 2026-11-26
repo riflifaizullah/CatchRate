@@ -237,6 +237,10 @@ interface RawDiscovered {
   }>;
 }
 
+export function isExplorableName(app: AppConfig, pathname: string, name: string): boolean {
+  return !isDestructiveBlocked(app, pathname, name);
+}
+
 async function discoverCandidateActions(page: Page, app: AppConfig, currentPathname: string): Promise<ExploreAction[]> {
   const raw = await page.evaluate((): RawDiscovered => {
     const isVisible = (el: Element): boolean => {
@@ -413,12 +417,12 @@ async function discoverCandidateActions(page: Page, app: AppConfig, currentPathn
   const actions: ExploreAction[] = [];
 
   for (const link of raw.links) {
-    if (!isSafeRelativePath(link.href)) continue;
+    if (!isSafeRelativePath(link.href) || !isExplorableName(app, currentPathname, link.name)) continue;
     actions.push({ op: 'clickLink', name: link.name, href: link.href, nth: link.nth });
   }
 
   for (const btn of raw.buttons) {
-    if (isDestructiveBlocked(app, currentPathname, btn.name)) continue;
+    if (!isExplorableName(app, currentPathname, btn.name)) continue;
     actions.push({ op: 'clickButton', name: btn.name });
   }
 
@@ -431,7 +435,7 @@ async function discoverCandidateActions(page: Page, app: AppConfig, currentPathn
 
   for (const form of raw.forms) {
     for (const submitName of form.submits) {
-      if (isDestructiveBlocked(app, currentPathname, submitName)) continue;
+      if (!isExplorableName(app, currentPathname, submitName)) continue;
       actions.push({ op: 'fillAndSubmit', fields: form.fields, submitName });
     }
   }

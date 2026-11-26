@@ -294,7 +294,7 @@ export async function runMatrix(opts: MatrixOptions): Promise<{ timings: MatrixT
       }
     }
     if (needsFreezeCheck) {
-      verifyFreezeFile(opts.rootDir, opts.freezePath);
+      verifyFreezeFile(opts.rootDir, opts.freezePath, opts.mutantsDir);
     }
   }
 

@@ -13,9 +13,9 @@ test("T01 [R1]", { annotation: { type: 'title', description: "Default Indonesian
 test("T03 [R3]", { annotation: { type: 'title', description: "Localized date formatting" } }, async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Bahasa Melayu', exact: true }).click();
-  await expect(page.getByRole('cell', { name: '2 Disember 2026' })).toBeVisible();
-  await expect(page.getByRole('cell', { name: '5 Disember 2026' })).toBeVisible();
-  await expect(page.getByRole('cell', { name: '10 Disember 2026' })).toBeVisible();
+  await expect(page.getByRole('status')).toContainText('2 Disember 2026');
+  await expect(page.getByRole('status')).toContainText('5 Disember 2026');
+  await expect(page.getByRole('status')).toContainText('10 Disember 2026');
 });
 
 test("T04 [R4]", { annotation: { type: 'title', description: "Navigate between pages" } }, async ({ page }) => {
@@ -52,7 +52,12 @@ test("T06 [R6]", { annotation: { type: 'title', description: "Validate empty nam
 
 test("T07 [R7]", { annotation: { type: 'title', description: "Validate phone number length" } }, async ({ page }) => {
   await page.goto('/book');
+  await page.getByLabel('Nama Pasien').fill('Test');
   await page.getByLabel('Nomor Telepon').fill('12345');
+  await page.getByLabel('Poli').selectOption('Poli Umum');
+  await page.getByLabel('Tanggal').fill('2026-12-03');
+  await page.getByLabel('Jam Kunjungan').selectOption('09:00');
+  await page.getByLabel('Keluhan').fill('Pemeriksaan');
   await page.getByRole('button', { name: 'Simpan Janji Temu' }).click();
   const alert = page.getByRole('alert');
   await expect(alert).toContainText('Nomor telepon harus berisi 8 sampai 15 angka');

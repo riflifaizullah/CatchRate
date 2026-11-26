@@ -319,8 +319,8 @@ export async function chatCompletion(params: ChatCompletionParams): Promise<Chat
   });
   const measuredMs = Date.now() - startedAt;
 
-  if (res.status === 400) {
-    const errText = await res.text();
+  const errText = res.ok ? '' : await res.text();
+  if (res.status === 400 && /context/i.test(errText)) {
     const entry: CacheEntry = {
       key: keyObj,
       ok: false,
@@ -342,7 +342,6 @@ export async function chatCompletion(params: ChatCompletionParams): Promise<Chat
   }
 
   if (!res.ok) {
-    const errText = await res.text();
     throw new Error(`Ollama /api/chat failed with HTTP ${res.status}: ${errText.slice(0, 400)}`);
   }
 

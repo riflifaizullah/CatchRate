@@ -12,12 +12,12 @@ test("T01 [R1]", { annotation: { type: 'title', description: "Default Indonesian
 test("T02 [R2]", { annotation: { type: 'title', description: "Switch to English locale" } }, async ({ page }) => {
   await page.goto("/");
   await expect(page.locator('html')).toHaveAttribute('lang', "id");
-  await page.getByRole("button", { name: "English", exact: true }).click();
+  await page.getByRole("button").filter({ hasText: "English" }).first().getByRole("button", { name: "English", exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', "en");
-  await expect(page.getByRole("heading").filter({ hasText: "Appointments" }).filter({ visible: true }).first()).toContainText("Appointments");
-  await expect(page.getByRole("cell").filter({ hasText: "General Practice" }).filter({ visible: true }).first()).toContainText("General Practice");
-  await expect(page.getByRole("status").filter({ hasText: "3 active appointments" }).filter({ visible: true }).first()).toContainText("3 active appointments");
-  await expect(page.getByRole("cell").filter({ hasText: "December 2, 2026" }).filter({ visible: true }).first()).toContainText("December 2, 2026");
+  await expect(page.getByRole("heading", { name: "heading", exact: true }).filter({ hasText: "Appointments" }).filter({ visible: true }).first()).toContainText("Appointments");
+  await expect(page.getByRole("cell", { name: "cell", exact: true }).filter({ hasText: "General Practice" }).filter({ visible: true }).first()).toContainText("General Practice");
+  await expect(page.getByRole("status", { name: "status", exact: true }).filter({ hasText: "1 active appointment" }).filter({ visible: true }).first()).toContainText("1 active appointment");
+  await expect(page.getByRole("cell", { name: "cell", exact: true }).filter({ hasText: "December 2, 2026" }).filter({ visible: true }).first()).toContainText("December 2, 2026");
 });
 
 test("T03 [R3]", { annotation: { type: 'title', description: "Localized date formatting" } }, async ({ page }) => {
@@ -33,7 +33,7 @@ test("T04 [R4]", { annotation: { type: 'title', description: "Navigate between p
 });
 
 test("T05 [R5]", { annotation: { type: 'title', description: "Book new appointment" } }, async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/book");
   await page.getByRole("textbox", { name: "Nama Pasien", exact: true }).fill("Ahmad Test");
   await page.getByRole("textbox", { name: "Nomor Telepon", exact: true }).fill("+628123456789");
   await page.getByRole("combobox", { name: "Poli", exact: true }).selectOption("Poli Umum");
@@ -42,7 +42,7 @@ test("T05 [R5]", { annotation: { type: 'title', description: "Book new appointme
   await page.getByRole("textbox", { name: "Keluhan", exact: true }).fill("Pemeriksaan gigi");
   await page.getByRole("button", { name: "Simpan Janji Temu", exact: true }).click();
   await expect(page).toHaveURL((u) => (u.pathname + u.search) === "/");
-  await expect(page.getByText("Appointment confirmed: KL-204").filter({ visible: true }).first()).toBeVisible();
+  await expect(page.getByText("Janji temu berhasil dibuat: KL-204").filter({ visible: true }).first()).toBeVisible();
 });
 
 test("T06 [R6]", { annotation: { type: 'title', description: "Validate empty name field" } }, async ({ page }) => {
@@ -70,7 +70,7 @@ test("T08 [R8]", { annotation: { type: 'title', description: "Validate date boun
   await page.getByRole("textbox", { name: "Tanggal", exact: true }).fill("2026-11-20");
   await page.getByRole("textbox", { name: "Keluhan", exact: true }).fill("Test");
   await page.getByRole("button", { name: "Simpan Janji Temu", exact: true }).click();
-  await expect(page.getByText("Tanggal kunjungan tidak boleh sebelum 25 November 2026").filter({ visible: true }).first()).toBeVisible();
+  await expect(page.getByRole("alert").filter({ hasText: "Tanggal kunjungan tidak boleh sebelum 25 November 2026" }).filter({ visible: true }).first()).toContainText("Tanggal kunjungan tidak boleh sebelum 25 November 2026");
 });
 
 test("T09 [R10]", { annotation: { type: 'title', description: "Filter appointments by department" } }, async ({ page }) => {

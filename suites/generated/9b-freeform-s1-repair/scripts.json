@@ -163,10 +163,10 @@
       "compiled": true,
       "rejectReason": null,
       "rejectMessage": null,
-      "rawOutput": "```ts\nawait page.goto('/');\nconst deleteButton = page.getByRole('button', { name: 'Delete' }).first();\nawait deleteButton.click();\nawait expect(page.getByRole('dialog')).toBeVisible();\nawait expect(page.getByRole('dialog')).toContainText('Remove \"Whole Milk\" from your shopping list?');\nawait page.getByRole('button', { name: 'Confirm' }).click();\nawait expect(page.getByRole('dialog')).toBeHidden();\nawait expect(page.getByRole('status')).toContainText('2 items remaining');\n```",
-      "body": "await page.goto('/');\nconst deleteButton = page.getByRole('button', { name: 'Delete' }).first();\nawait deleteButton.click();\nawait expect(page.getByRole('dialog')).toBeVisible();\nawait expect(page.getByRole('dialog')).toContainText('Remove \"Whole Milk\" from your shopping list?');\nawait page.getByRole('button', { name: 'Confirm' }).click();\nawait expect(page.getByRole('dialog')).toBeHidden();\nawait expect(page.getByRole('status')).toContainText('2 items remaining');",
+      "rawOutput": "```ts\nawait page.goto('/');\nconst deleteButton = page.getByRole('button', { name: 'Delete' }).last();\nawait deleteButton.click();\nawait expect(page.getByRole('dialog')).toBeVisible();\nawait expect(page.getByText('Remove \"Sourdough Bread\" from your shopping list?')).toBeVisible();\nawait page.getByRole('button', { name: 'Confirm' }).click();\nawait expect(page.getByRole('dialog')).toBeHidden();\nawait expect(page.getByRole('status')).toContainText('2 items remaining');\n```",
+      "body": "await page.goto('/');\nconst deleteButton = page.getByRole('button', { name: 'Delete' }).last();\nawait deleteButton.click();\nawait expect(page.getByRole('dialog')).toBeVisible();\nawait expect(page.getByText('Remove \"Sourdough Bread\" from your shopping list?')).toBeVisible();\nawait page.getByRole('button', { name: 'Confirm' }).click();\nawait expect(page.getByRole('dialog')).toBeHidden();\nawait expect(page.getByRole('status')).toContainText('2 items remaining');",
       "assertionCount": 4,
-      "assertionSignature": "[\"await expect(page.getByRole('dialog')).toBeVisible();\",\"await expect(page.getByRole('dialog')).toContainText('Remove \\\"Whole Milk\\\" from your shopping list?');\",\"await expect(page.getByRole('dialog')).toBeHidden();\",\"await expect(page.getByRole('status')).toContainText('2 items remaining');\"]",
+      "assertionSignature": "[\"await expect(page.getByRole('dialog')).toBeVisible();\",\"await expect(page.getByText('Remove \\\"Sourdough Bread\\\" from your shopping list?')).toBeVisible();\",\"await expect(page.getByRole('dialog')).toBeHidden();\",\"await expect(page.getByRole('status')).toContainText('2 items remaining');\"]",
       "startsWithGoto": true
     },
     {
@@ -435,10 +435,10 @@
       "compiled": true,
       "rejectReason": null,
       "rejectMessage": null,
-      "rawOutput": "```ts\nawait page.goto('/');\nawait page.getByRole('button', { name: 'Bahasa Melayu', exact: true }).click();\nawait expect(page.getByRole('cell', { name: '2 Disember 2026' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: '5 Disember 2026' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: '10 Disember 2026' })).toBeVisible();\n```",
-      "body": "await page.goto('/');\nawait page.getByRole('button', { name: 'Bahasa Melayu', exact: true }).click();\nawait expect(page.getByRole('cell', { name: '2 Disember 2026' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: '5 Disember 2026' })).toBeVisible();\nawait expect(page.getByRole('cell', { name: '10 Disember 2026' })).toBeVisible();",
+      "rawOutput": "```ts\nawait page.goto('/');\nawait page.getByRole('button', { name: 'Bahasa Melayu', exact: true }).click();\nawait expect(page.getByRole('status')).toContainText('2 Disember 2026');\nawait expect(page.getByRole('status')).toContainText('5 Disember 2026');\nawait expect(page.getByRole('status')).toContainText('10 Disember 2026');\n```",
+      "body": "await page.goto('/');\nawait page.getByRole('button', { name: 'Bahasa Melayu', exact: true }).click();\nawait expect(page.getByRole('status')).toContainText('2 Disember 2026');\nawait expect(page.getByRole('status')).toContainText('5 Disember 2026');\nawait expect(page.getByRole('status')).toContainText('10 Disember 2026');",
       "assertionCount": 3,
-      "assertionSignature": "[\"await expect(page.getByRole('cell', { name: '2 Disember 2026' })).toBeVisible();\",\"await expect(page.getByRole('cell', { name: '5 Disember 2026' })).toBeVisible();\",\"await expect(page.getByRole('cell', { name: '10 Disember 2026' })).toBeVisible();\"]",
+      "assertionSignature": "[\"await expect(page.getByRole('status')).toContainText('2 Disember 2026');\",\"await expect(page.getByRole('status')).toContainText('5 Disember 2026');\",\"await expect(page.getByRole('status')).toContainText('10 Disember 2026');\"]",
       "startsWithGoto": true
     },
     {
@@ -511,8 +511,8 @@
       "compiled": true,
       "rejectReason": null,
       "rejectMessage": null,
-      "rawOutput": "```ts\nawait page.goto('/book');\nawait page.getByLabel('Nomor Telepon').fill('12345');\nawait page.getByRole('button', { name: 'Simpan Janji Temu' }).click();\nconst alert = page.getByRole('alert');\nawait expect(alert).toContainText('Nomor telepon harus berisi 8 sampai 15 angka');\n```",
-      "body": "await page.goto('/book');\nawait page.getByLabel('Nomor Telepon').fill('12345');\nawait page.getByRole('button', { name: 'Simpan Janji Temu' }).click();\nconst alert = page.getByRole('alert');\nawait expect(alert).toContainText('Nomor telepon harus berisi 8 sampai 15 angka');",
+      "rawOutput": "```ts\nawait page.goto('/book');\nawait page.getByLabel('Nama Pasien').fill('Test');\nawait page.getByLabel('Nomor Telepon').fill('12345');\nawait page.getByLabel('Poli').selectOption('Poli Umum');\nawait page.getByLabel('Tanggal').fill('2026-12-03');\nawait page.getByLabel('Jam Kunjungan').selectOption('09:00');\nawait page.getByLabel('Keluhan').fill('Pemeriksaan');\nawait page.getByRole('button', { name: 'Simpan Janji Temu' }).click();\nconst alert = page.getByRole('alert');\nawait expect(alert).toContainText('Nomor telepon harus berisi 8 sampai 15 angka');\n```",
+      "body": "await page.goto('/book');\nawait page.getByLabel('Nama Pasien').fill('Test');\nawait page.getByLabel('Nomor Telepon').fill('12345');\nawait page.getByLabel('Poli').selectOption('Poli Umum');\nawait page.getByLabel('Tanggal').fill('2026-12-03');\nawait page.getByLabel('Jam Kunjungan').selectOption('09:00');\nawait page.getByLabel('Keluhan').fill('Pemeriksaan');\nawait page.getByRole('button', { name: 'Simpan Janji Temu' }).click();\nconst alert = page.getByRole('alert');\nawait expect(alert).toContainText('Nomor telepon harus berisi 8 sampai 15 angka');",
       "assertionCount": 1,
       "assertionSignature": "[\"await expect(alert).toContainText('Nomor telepon harus berisi 8 sampai 15 angka');\"]",
       "startsWithGoto": true

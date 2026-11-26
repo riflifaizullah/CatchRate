@@ -228,9 +228,11 @@ export function normalizeErrorForRepair(raw: string | null | undefined, maxChars
     .replaceAll('\r\n', '\n')
     // Normalize local ephemeral server ports so offline cache keys are deterministic across runs
     .replace(/http:\/\/127\.0\.0\.1:\d+/g, 'http://127.0.0.1:<PORT>')
-    // Normalize ephemeral work file paths in stack traces
-    .replace(/[A-Za-z]:\\[^\s)'"]+/g, '<PATH>')
-    .replace(/\/[^\s)'"]*\/\.work\/[^\s)'"]+/g, '<PATH>')
+    // Retry counts depend on machine load
+    .replace(/\d+ × /g, '<N> × ')
+    // Local file paths, up to the line end because folder names may hold spaces
+    .replace(/(?<![A-Za-z])[A-Za-z]:[\\/](?![\\/])[^\n]*/g, '<PATH>')
+    .replace(/\/[^\n'"]*\/\.work\/[^\n]*/g, '<PATH>')
     .trim();
   if (text.length > maxChars) {
     text = `${text.slice(0, maxChars)}... [trimmed]`;
@@ -291,7 +293,8 @@ export function buildRepairUserPrompt(opts: {
     '',
     '## Failure Details',
     `- Failing step / reject reason: ${opts.failureLabel}`,
-    `- Error: ${normalizeErrorForRepair(opts.errorMessage)}`,
+    // Playwright errors quote page text, so the error is untrusted too.
+    wrapPageData(normalizeErrorForRepair(opts.errorMessage), { enabled: opts.guardEnabled, label: 'Error Message' }),
     '',
     '## Observed ARIA Snapshot',
     snapshotBlock,

@@ -38,10 +38,20 @@ test("T05 [R5]", { annotation: { type: 'title', description: "Filter by status O
 
 test("T06 [R6]", { annotation: { type: 'title', description: "Sort by priority highest first" } }, async ({ page }) => {
   await runSetup(page, "helpdesk", "login");
-  await page.getByRole("combobox", { name: "Sort", exact: true }).click();
-  await page.getByRole("combobox", { name: "Sort", exact: true }).selectOption("Priority (highest first)");
+  await page.getByRole("combobox").filter({ hasText: "Sort" }).first().getByRole("combobox", { name: "Sort", exact: true }).click();
+  await page.getByRole("combobox").filter({ hasText: "Sort" }).first().getByRole("combobox", { name: "Sort", exact: true }).selectOption("Priority (highest first)");
   await page.getByRole("button", { name: "Apply filters", exact: true }).click();
-  await expect(page.getByText("VPN drops every hour").filter({ visible: true }).first()).toBeVisible();
+  await expect.poll(async () => {
+    const all = await page.getByRole("row").filter({ visible: true }).allInnerTexts();
+    const expected = ["VPN drops every hour", "Printer jam on floor 2", "Email signature broken", "Wifi slow in meeting room B", "Invoice PDF export timeout"];
+    let idx = -1;
+    for (const needle of expected) {
+      const next = all.findIndex((text, i) => i > idx && text.includes(needle));
+      if (next === -1) return false;
+      idx = next;
+    }
+    return true;
+  }).toBe(true);
 });
 
 test("T07 [R7]", { annotation: { type: 'title', description: "Create new ticket" } }, async ({ page }) => {

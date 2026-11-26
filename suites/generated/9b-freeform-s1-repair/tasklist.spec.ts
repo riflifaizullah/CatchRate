@@ -86,10 +86,10 @@ test("T07 [R6]", { annotation: { type: 'title', description: "Apply category fil
 
 test("T09 [R8]", { annotation: { type: 'title', description: "Delete item with confirmation modal" } }, async ({ page }) => {
   await page.goto('/');
-  const deleteButton = page.getByRole('button', { name: 'Delete' }).first();
+  const deleteButton = page.getByRole('button', { name: 'Delete' }).last();
   await deleteButton.click();
   await expect(page.getByRole('dialog')).toBeVisible();
-  await expect(page.getByRole('dialog')).toContainText('Remove "Whole Milk" from your shopping list?');
+  await expect(page.getByText('Remove "Sourdough Bread" from your shopping list?')).toBeVisible();
   await page.getByRole('button', { name: 'Confirm' }).click();
   await expect(page.getByRole('dialog')).toBeHidden();
   await expect(page.getByRole('status')).toContainText('2 items remaining');

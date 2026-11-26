@@ -102,7 +102,7 @@ test('prompts contain no app-specific words and both arms share identical case u
 
 test('freeze writes hashes, detects tampering, and matrix refuses held-out mutants without valid frozen.json', async () => {
   const dir = makeTempDir('freeze-gate');
-  for (const sub of ['src', 'prompts', 'apps', 'explored', 'suites/baseline']) {
+  for (const sub of ['src', 'prompts', 'apps', 'explored', 'suites/baseline', 'suites/_shared']) {
     fs.mkdirSync(path.join(dir, sub), { recursive: true });
     fs.writeFileSync(path.join(dir, sub, 'a.txt'), 'hello\n', 'utf8');
   }

@@ -25,6 +25,7 @@ test("T02 [R2]", { annotation: { type: 'title', description: "Add new item and v
 
 test("T03 [R3]", { annotation: { type: 'title', description: "Validate empty item name error" } }, async ({ page }) => {
   await page.goto("/");
+  await page.getByRole("textbox", { name: "Item name", exact: true }).fill("");
   await page.getByRole("button", { name: "Add item", exact: true }).click();
   await expect(page.getByText("Item name is required").filter({ visible: true }).first()).toBeVisible();
 });
@@ -74,16 +75,13 @@ test("T07 [R6]", { annotation: { type: 'title', description: "Apply category fil
   await expect(page.getByRole("combobox", { name: "Category filter", exact: true }).filter({ visible: true }).first()).toBeVisible();
   await page.getByRole("combobox", { name: "Category filter", exact: true }).selectOption("Dairy");
   await expect(page.getByRole("row").filter({ hasText: "Whole Milk" }).filter({ visible: true }).first()).toBeVisible();
-  await expect(page.getByRole("row").filter({ hasText: "Whole Milk" }).filter({ visible: true }).first()).toBeVisible();
+  await expect(page.getByRole("row").filter({ hasText: "Dish Soap" }).filter({ visible: true }).first()).toBeVisible();
   await page.waitForLoadState('domcontentloaded');
   await page.waitForTimeout(250);
   await expect(page.getByRole("row").filter({ hasText: "Bananas" }).filter({ visible: true })).toHaveCount(0);
   await page.waitForLoadState('domcontentloaded');
   await page.waitForTimeout(250);
   await expect(page.getByRole("row").filter({ hasText: "Sourdough Bread" }).filter({ visible: true })).toHaveCount(0);
-  await page.waitForLoadState('domcontentloaded');
-  await page.waitForTimeout(250);
-  await expect(page.getByRole("row").filter({ hasText: "Dish Soap" }).filter({ visible: true })).toHaveCount(0);
 });
 
 test("T08 [R7]", { annotation: { type: 'title', description: "Sort by name and verify order" } }, async ({ page }) => {
@@ -120,9 +118,9 @@ test("T09 [R8]", { annotation: { type: 'title', description: "Delete item with c
 test("T10 [R10]", { annotation: { type: 'title', description: "Navigate to summary page" } }, async ({ page }) => {
   await page.goto("/summary");
   await expect(page.getByText("Category Summary").filter({ visible: true }).first()).toBeVisible();
-  await expect(page.getByText("3 items remaining (4 units)").filter({ visible: true }).first()).toBeVisible();
-  await expect(page.getByText("Produce").filter({ visible: true }).first()).toBeVisible();
-  await expect(page.getByText("Dairy").filter({ visible: true }).first()).toBeVisible();
-  await expect(page.getByText("Bakery").filter({ visible: true }).first()).toBeVisible();
-  await expect(page.getByText("Household").filter({ visible: true }).first()).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "3 items remaining (4 units)" }).filter({ visible: true }).first()).toContainText("3 items remaining (4 units)");
+  await expect(page.getByRole("row").filter({ hasText: "Produce" }).filter({ visible: true }).first()).toContainText("Produce");
+  await expect(page.getByRole("row").filter({ hasText: "Dairy" }).filter({ visible: true }).first()).toContainText("Dairy");
+  await expect(page.getByRole("row").filter({ hasText: "Bakery" }).filter({ visible: true }).first()).toContainText("Bakery");
+  await expect(page.getByRole("row").filter({ hasText: "Household" }).filter({ visible: true }).first()).toContainText("Household");
 });

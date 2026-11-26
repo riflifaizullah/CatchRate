@@ -57,7 +57,19 @@ export const LOCATOR_ASYNC_ACTIONS = new Set([
   'waitFor',
 ]);
 
-export const DESTRUCTIVE_CHECK_ACTIONS = new Set(['click', 'dblclick', 'tap', 'press']);
+// focus, check and typing count too: each can trigger the control, directly or through a later Enter.
+export const DESTRUCTIVE_CHECK_ACTIONS = new Set([
+  'click',
+  'dblclick',
+  'tap',
+  'press',
+  'focus',
+  'check',
+  'uncheck',
+  'setChecked',
+  'type',
+  'pressSequentially',
+]);
 
 export const PAGE_ASYNC_READS = new Set(['title']);
 export const PAGE_SYNC_READS = new Set(['url']);
@@ -169,11 +181,14 @@ class GateFailure extends Error {
 
 interface ConstInfo {
   kind: 'locator' | 'value';
+  texts: string[];
   names: Array<{ literal: string; exact: boolean; kind: 'role' | 'text' | 'label'; role?: string }>;
 }
 
 interface ExprAnalysis {
   kind: 'page' | 'locator' | 'value' | 'async_action' | 'async_read' | 'async_assert';
+  /** Every literal that takes part in selecting the element, for the destructive check. */
+  texts?: string[];
   names: Array<{ literal: string; exact: boolean; kind: 'role' | 'text' | 'label'; role?: string }>;
   isGoto?: boolean;
 }
@@ -250,8 +265,9 @@ function validateSafeGotoLiteral(arg: acorn.AnyNode | undefined): void {
  *
  * Note on destructive-target exemptions:
  * Unlike the DSL compiler, free-form code can alias locators across statements and navigate dynamically,
- * so static per-path tracking is not possible here. A destructive literal name on getByRole/getByText/getByLabel
- * that is clicked or pressed is therefore allowed only if that exact name is exempt anywhere in app.json.
+ * so static per-path tracking is not possible here. A destructive literal anywhere in the locator that is
+ * clicked, pressed, focused, checked or typed into is allowed only if that exact name is exempt anywhere in app.json.
+ * Known gap: a control reached by position only (nth, Tab then Enter) carries no name to check.
  */
 export function gateFreeformBody(app: AppConfig, rawBody: string): FreeformGateResult {
   const body = rawBody.replaceAll('\r\n', '\n').replaceAll('\r', '\n').trim();
@@ -376,19 +392,35 @@ export function gateFreeformBody(app: AppConfig, rawBody: string): FreeformGateR
     }
   }
 
-  function checkDestructiveTargets(
-    names: Array<{ literal: string; exact: boolean; kind: 'role' | 'text' | 'label'; role?: string }>,
-  ): void {
-    for (const item of names) {
-      if (isDestructiveName(item.literal)) {
-        const exempt = item.exact && app.destructiveExempt.some((ex) => ex.name === item.literal);
-        if (!exempt) {
-          throw new GateFailure(
-            'gate_destructive_target',
-            `Destructive target "${item.literal}" is not exempt in app.json`,
-          );
-        }
+  function checkDestructiveTargets(texts: readonly string[]): void {
+    const exempt = new Set(app.destructiveExempt.map((ex) => ex.name));
+    for (const text of texts) {
+      if (exempt.has(text)) continue;
+      // A quoted exempt name inside a selector, like button:has-text("Delete"), is exempt as well.
+      const rest = text.replace(/"([^"]*)"|'([^']*)'/g, (m, a, b) => (exempt.has(a ?? b) ? '' : m));
+      if (isDestructiveName(rest)) {
+        throw new GateFailure('gate_destructive_target', `Destructive target "${text}" is not exempt in app.json`);
       }
+    }
+  }
+
+  /** Literals inside locator arguments, following consts and nested locators. Runs after the arguments were validated. */
+  function literalsIn(node: acorn.AnyNode): string[] {
+    const str = extractStaticString(node);
+    if (str !== null) return [str];
+    switch (node.type) {
+      case 'Literal':
+        return 'regex' in node && node.regex ? [node.regex.pattern] : [];
+      case 'Identifier':
+        return declaredConsts.get(node.name)?.texts ?? [];
+      case 'ObjectExpression':
+        return node.properties.flatMap((p) => (p.type === 'Property' ? literalsIn(p.value) : []));
+      case 'ArrayExpression':
+        return node.elements.flatMap((e) => (e ? literalsIn(e) : []));
+      case 'CallExpression':
+        return [...(node.callee.type === 'MemberExpression' ? literalsIn(node.callee.object) : []), ...node.arguments.flatMap(literalsIn)];
+      default:
+        return [];
     }
   }
 
@@ -525,7 +557,7 @@ export function gateFreeformBody(app: AppConfig, rawBody: string): FreeformGateR
     if (receiver.kind === 'page') {
       if (LOCATOR_GETTERS.has(propName)) {
         const names = collectTargetNames(propName, node.arguments);
-        return { kind: 'locator', names };
+        return { kind: 'locator', names, texts: node.arguments.flatMap(literalsIn) };
       }
       if (PAGE_ASYNC_ACTIONS.has(propName)) {
         if (!isDirectlyAwaited) {
@@ -548,14 +580,18 @@ export function gateFreeformBody(app: AppConfig, rawBody: string): FreeformGateR
     if (receiver.kind === 'locator') {
       if (LOCATOR_GETTERS.has(propName)) {
         const added = collectTargetNames(propName, node.arguments);
-        return { kind: 'locator', names: [...receiver.names, ...added] };
+        return {
+          kind: 'locator',
+          names: [...receiver.names, ...added],
+          texts: [...(receiver.texts ?? []), ...node.arguments.flatMap(literalsIn)],
+        };
       }
       if (LOCATOR_ASYNC_ACTIONS.has(propName)) {
         if (!isDirectlyAwaited) {
           throw new GateFailure('gate_await_required', `Locator action ".${propName}()" must be awaited`);
         }
         if (DESTRUCTIVE_CHECK_ACTIONS.has(propName)) {
-          checkDestructiveTargets(receiver.names);
+          checkDestructiveTargets(receiver.texts ?? []);
         }
         for (const n of receiver.names) {
           if (n.exact) {
@@ -613,7 +649,7 @@ export function gateFreeformBody(app: AppConfig, rawBody: string): FreeformGateR
         }
         const constInfo = declaredConsts.get(node.name);
         if (constInfo) {
-          return { kind: constInfo.kind, names: constInfo.names };
+          return { kind: constInfo.kind, names: constInfo.names, texts: constInfo.texts };
         }
         throw new GateFailure('gate_disallowed_root', `Disallowed identifier root "${node.name}"`);
       }
@@ -694,11 +730,11 @@ export function gateFreeformBody(app: AppConfig, rawBody: string): FreeformGateR
         }
         const initInfo = analyzeExpression(decl.init, false);
         if (initInfo.kind === 'locator') {
-          declaredConsts.set(varName, { kind: 'locator', names: initInfo.names });
+          declaredConsts.set(varName, { kind: 'locator', names: initInfo.names, texts: initInfo.texts ?? [] });
         } else if (initInfo.kind === 'value' || initInfo.kind === 'async_read') {
-          declaredConsts.set(varName, { kind: 'value', names: [] });
+          declaredConsts.set(varName, { kind: 'value', names: [], texts: literalsIn(decl.init) });
         } else if (initInfo.kind === 'async_action') {
-          declaredConsts.set(varName, { kind: 'value', names: [] });
+          declaredConsts.set(varName, { kind: 'value', names: [], texts: [] });
           lastActionIdx = i;
         } else {
           throw new GateFailure('gate_invalid_const', `Cannot assign ${initInfo.kind} to const "${varName}"`);

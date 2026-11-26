@@ -138,8 +138,14 @@
       "compiled": true,
       "rejectReason": null,
       "rejectMessage": null,
-      "rawOutput": "{\"steps\":[{\"op\":\"click\",\"role\":\"button\",\"name\":\"Add item\"},{\"op\":\"expectText\",\"text\":\"Item name is required\"}]}",
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"fill\",\n      \"role\": \"textbox\",\n      \"name\": \"Item name\",\n      \"value\": \"\"\n    },\n    {\n      \"op\": \"click\",\n      \"role\": \"button\",\n      \"name\": \"Add item\"\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Item name is required\"\n    }\n  ]\n}",
       "steps": [
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Item name",
+          "value": ""
+        },
         {
           "op": "click",
           "role": "button",
@@ -351,7 +357,7 @@
       "compiled": true,
       "rejectReason": null,
       "rejectMessage": null,
-      "rawOutput": "{\"steps\":[{\"op\":\"expectVisible\",\"role\":\"combobox\",\"name\":\"Category filter\"},{\"op\":\"select\",\"role\":\"combobox\",\"name\":\"Category filter\",\"value\":\"Dairy\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"Whole Milk\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"Whole Milk\"},{\"op\":\"expectHidden\",\"role\":\"row\",\"text\":\"Bananas\"},{\"op\":\"expectHidden\",\"role\":\"row\",\"text\":\"Sourdough Bread\"},{\"op\":\"expectHidden\",\"role\":\"row\",\"text\":\"Dish Soap\"}]}",
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"expectVisible\",\n      \"role\": \"combobox\",\n      \"name\": \"Category filter\"\n    },\n    {\n      \"op\": \"select\",\n      \"role\": \"combobox\",\n      \"name\": \"Category filter\",\n      \"value\": \"Dairy\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"role\": \"row\",\n      \"text\": \"Whole Milk\"\n    },\n    {\n      \"op\": \"expectVisible\",\n      \"role\": \"row\",\n      \"text\": \"Dish Soap\"\n    },\n    {\n      \"op\": \"expectHidden\",\n      \"role\": \"row\",\n      \"text\": \"Bananas\"\n    },\n    {\n      \"op\": \"expectHidden\",\n      \"role\": \"row\",\n      \"text\": \"Sourdough Bread\"\n    }\n  ]\n}",
       "steps": [
         {
           "op": "expectVisible",
@@ -372,7 +378,7 @@
         {
           "op": "expectVisible",
           "role": "row",
-          "text": "Whole Milk"
+          "text": "Dish Soap"
         },
         {
           "op": "expectHidden",
@@ -383,15 +389,10 @@
           "op": "expectHidden",
           "role": "row",
           "text": "Sourdough Bread"
-        },
-        {
-          "op": "expectHidden",
-          "role": "row",
-          "text": "Dish Soap"
         }
       ],
-      "assertionCount": 6,
-      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"combobox\",\"name\":\"Category filter\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"Whole Milk\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"Whole Milk\"},{\"op\":\"expectHidden\",\"role\":\"row\",\"text\":\"Bananas\"},{\"op\":\"expectHidden\",\"role\":\"row\",\"text\":\"Sourdough Bread\"},{\"op\":\"expectHidden\",\"role\":\"row\",\"text\":\"Dish Soap\"}]"
+      "assertionCount": 5,
+      "assertionSignature": "[{\"op\":\"expectVisible\",\"role\":\"combobox\",\"name\":\"Category filter\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"Whole Milk\"},{\"op\":\"expectVisible\",\"role\":\"row\",\"text\":\"Dish Soap\"},{\"op\":\"expectHidden\",\"role\":\"row\",\"text\":\"Bananas\"},{\"op\":\"expectHidden\",\"role\":\"row\",\"text\":\"Sourdough Bread\"}]"
     },
     {
       "index": 7,
@@ -406,7 +407,7 @@
       "compiled": true,
       "rejectReason": null,
       "rejectMessage": null,
-      "rawOutput": "{\"steps\":[{\"op\":\"expectVisible\",\"role\":\"combobox\",\"name\":\"Sort by\"},{\"op\":\"click\",\"role\":\"combobox\",\"name\":\"Sort by\"},{\"op\":\"select\",\"role\":\"combobox\",\"name\":\"Sort by\",\"value\":\"Name (A-Z)\"},{\"op\":\"expectOrder\",\"role\":\"row\",\"texts\":[\"Bananas\",\"Dish Soap\",\"Sourdough Bread\",\"Whole Milk\"]}]}",
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"expectVisible\",\n      \"role\": \"combobox\",\n      \"name\": \"Sort by\"\n    },\n    {\n      \"op\": \"click\",\n      \"role\": \"combobox\",\n      \"name\": \"Sort by\"\n    },\n    {\n      \"op\": \"select\",\n      \"role\": \"combobox\",\n      \"name\": \"Sort by\",\n      \"value\": \"Name (A-Z)\"\n    },\n    {\n      \"op\": \"expectOrder\",\n      \"role\": \"row\",\n      \"texts\": [\n        \"Bananas\",\n        \"Dish Soap\",\n        \"Sourdough Bread\",\n        \"Whole Milk\"\n      ]\n    }\n  ]\n}",
       "steps": [
         {
           "op": "expectVisible",
@@ -501,7 +502,7 @@
       "compiled": true,
       "rejectReason": null,
       "rejectMessage": null,
-      "rawOutput": "{\"steps\":[{\"op\":\"goto\",\"path\":\"/summary\"},{\"op\":\"expectText\",\"text\":\"Category Summary\"},{\"op\":\"expectText\",\"text\":\"3 items remaining (4 units)\"},{\"op\":\"expectText\",\"text\":\"Produce\"},{\"op\":\"expectText\",\"text\":\"Dairy\"},{\"op\":\"expectText\",\"text\":\"Bakery\"},{\"op\":\"expectText\",\"text\":\"Household\"}]}",
+      "rawOutput": "{\"steps\":[{\"op\":\"goto\",\"path\":\"/summary\"},{\"op\":\"expectText\",\"text\":\"Category Summary\"},{\"op\":\"expectText\",\"text\":\"3 items remaining (4 units)\",\"role\":\"status\"},{\"op\":\"expectText\",\"text\":\"Produce\",\"role\":\"row\"},{\"op\":\"expectText\",\"text\":\"Dairy\",\"role\":\"row\"},{\"op\":\"expectText\",\"text\":\"Bakery\",\"role\":\"row\"},{\"op\":\"expectText\",\"text\":\"Household\",\"role\":\"row\"}]}",
       "steps": [
         {
           "op": "goto",
@@ -513,27 +514,32 @@
         },
         {
           "op": "expectText",
-          "text": "3 items remaining (4 units)"
+          "text": "3 items remaining (4 units)",
+          "role": "status"
         },
         {
           "op": "expectText",
-          "text": "Produce"
+          "text": "Produce",
+          "role": "row"
         },
         {
           "op": "expectText",
-          "text": "Dairy"
+          "text": "Dairy",
+          "role": "row"
         },
         {
           "op": "expectText",
-          "text": "Bakery"
+          "text": "Bakery",
+          "role": "row"
         },
         {
           "op": "expectText",
-          "text": "Household"
+          "text": "Household",
+          "role": "row"
         }
       ],
       "assertionCount": 6,
-      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Category Summary\"},{\"op\":\"expectText\",\"text\":\"3 items remaining (4 units)\"},{\"op\":\"expectText\",\"text\":\"Produce\"},{\"op\":\"expectText\",\"text\":\"Dairy\"},{\"op\":\"expectText\",\"text\":\"Bakery\"},{\"op\":\"expectText\",\"text\":\"Household\"}]"
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Category Summary\"},{\"op\":\"expectText\",\"text\":\"3 items remaining (4 units)\",\"role\":\"status\"},{\"op\":\"expectText\",\"text\":\"Produce\",\"role\":\"row\"},{\"op\":\"expectText\",\"text\":\"Dairy\",\"role\":\"row\"},{\"op\":\"expectText\",\"text\":\"Bakery\",\"role\":\"row\"},{\"op\":\"expectText\",\"text\":\"Household\",\"role\":\"row\"}]"
     }
   ],
   "helpdesk": [
@@ -739,18 +745,26 @@
       "compiled": true,
       "rejectReason": null,
       "rejectMessage": null,
-      "rawOutput": "{\"steps\":[{\"op\":\"click\",\"role\":\"combobox\",\"name\":\"Sort\"},{\"op\":\"select\",\"role\":\"combobox\",\"name\":\"Sort\",\"value\":\"Priority (highest first)\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Apply filters\"},{\"op\":\"expectText\",\"text\":\"VPN drops every hour\"}]}",
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"click\",\n      \"role\": \"combobox\",\n      \"name\": \"Sort\",\n      \"within\": {\n        \"role\": \"combobox\",\n        \"text\": \"Sort\"\n      }\n    },\n    {\n      \"op\": \"select\",\n      \"role\": \"combobox\",\n      \"name\": \"Sort\",\n      \"value\": \"Priority (highest first)\",\n      \"within\": {\n        \"role\": \"combobox\",\n        \"text\": \"Sort\"\n      }\n    },\n    {\n      \"op\": \"click\",\n      \"role\": \"button\",\n      \"name\": \"Apply filters\"\n    },\n    {\n      \"op\": \"expectOrder\",\n      \"role\": \"row\",\n      \"texts\": [\n        \"VPN drops every hour\",\n        \"Printer jam on floor 2\",\n        \"Email signature broken\",\n        \"Wifi slow in meeting room B\",\n        \"Invoice PDF export timeout\"\n      ]\n    }\n  ]\n}",
       "steps": [
         {
           "op": "click",
           "role": "combobox",
-          "name": "Sort"
+          "name": "Sort",
+          "within": {
+            "role": "combobox",
+            "text": "Sort"
+          }
         },
         {
           "op": "select",
           "role": "combobox",
           "name": "Sort",
-          "value": "Priority (highest first)"
+          "value": "Priority (highest first)",
+          "within": {
+            "role": "combobox",
+            "text": "Sort"
+          }
         },
         {
           "op": "click",
@@ -758,12 +772,19 @@
           "name": "Apply filters"
         },
         {
-          "op": "expectText",
-          "text": "VPN drops every hour"
+          "op": "expectOrder",
+          "role": "row",
+          "texts": [
+            "VPN drops every hour",
+            "Printer jam on floor 2",
+            "Email signature broken",
+            "Wifi slow in meeting room B",
+            "Invoice PDF export timeout"
+          ]
         }
       ],
       "assertionCount": 1,
-      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"VPN drops every hour\"}]"
+      "assertionSignature": "[{\"op\":\"expectOrder\",\"role\":\"row\",\"texts\":[\"VPN drops every hour\",\"Printer jam on floor 2\",\"Email signature broken\",\"Wifi slow in meeting room B\",\"Invoice PDF export timeout\"]}]"
     },
     {
       "index": 6,
@@ -1033,7 +1054,7 @@
       "compiled": true,
       "rejectReason": null,
       "rejectMessage": null,
-      "rawOutput": "{\"steps\":[{\"op\":\"expectLang\",\"lang\":\"id\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"English\"},{\"op\":\"expectLang\",\"lang\":\"en\"},{\"op\":\"expectText\",\"text\":\"Appointments\",\"role\":\"heading\"},{\"op\":\"expectText\",\"text\":\"General Practice\",\"role\":\"cell\"},{\"op\":\"expectText\",\"text\":\"3 active appointments\",\"role\":\"status\"},{\"op\":\"expectText\",\"text\":\"December 2, 2026\",\"role\":\"cell\"}]}",
+      "rawOutput": "{\n  \"steps\": [\n    {\n      \"op\": \"expectLang\",\n      \"lang\": \"id\"\n    },\n    {\n      \"op\": \"click\",\n      \"role\": \"button\",\n      \"name\": \"English\",\n      \"within\": {\n        \"role\": \"button\",\n        \"text\": \"English\"\n      }\n    },\n    {\n      \"op\": \"expectLang\",\n      \"lang\": \"en\"\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"Appointments\",\n      \"role\": \"heading\",\n      \"name\": \"heading\"\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"General Practice\",\n      \"role\": \"cell\",\n      \"name\": \"cell\"\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"1 active appointment\",\n      \"role\": \"status\",\n      \"name\": \"status\"\n    },\n    {\n      \"op\": \"expectText\",\n      \"text\": \"December 2, 2026\",\n      \"role\": \"cell\",\n      \"name\": \"cell\"\n    }\n  ]\n}",
       "steps": [
         {
           "op": "expectLang",
@@ -1042,7 +1063,11 @@
         {
           "op": "click",
           "role": "button",
-          "name": "English"
+          "name": "English",
+          "within": {
+            "role": "button",
+            "text": "English"
+          }
         },
         {
           "op": "expectLang",
@@ -1051,26 +1076,30 @@
         {
           "op": "expectText",
           "text": "Appointments",
-          "role": "heading"
+          "role": "heading",
+          "name": "heading"
         },
         {
           "op": "expectText",
           "text": "General Practice",
-          "role": "cell"
+          "role": "cell",
+          "name": "cell"
         },
         {
           "op": "expectText",
-          "text": "3 active appointments",
-          "role": "status"
+          "text": "1 active appointment",
+          "role": "status",
+          "name": "status"
         },
         {
           "op": "expectText",
           "text": "December 2, 2026",
-          "role": "cell"
+          "role": "cell",
+          "name": "cell"
         }
       ],
       "assertionCount": 6,
-      "assertionSignature": "[{\"op\":\"expectLang\",\"lang\":\"id\"},{\"op\":\"expectLang\",\"lang\":\"en\"},{\"op\":\"expectText\",\"text\":\"Appointments\",\"role\":\"heading\"},{\"op\":\"expectText\",\"text\":\"General Practice\",\"role\":\"cell\"},{\"op\":\"expectText\",\"text\":\"3 active appointments\",\"role\":\"status\"},{\"op\":\"expectText\",\"text\":\"December 2, 2026\",\"role\":\"cell\"}]"
+      "assertionSignature": "[{\"op\":\"expectLang\",\"lang\":\"id\"},{\"op\":\"expectLang\",\"lang\":\"en\"},{\"op\":\"expectText\",\"text\":\"Appointments\",\"role\":\"heading\",\"name\":\"heading\"},{\"op\":\"expectText\",\"text\":\"General Practice\",\"role\":\"cell\",\"name\":\"cell\"},{\"op\":\"expectText\",\"text\":\"1 active appointment\",\"role\":\"status\",\"name\":\"status\"},{\"op\":\"expectText\",\"text\":\"December 2, 2026\",\"role\":\"cell\",\"name\":\"cell\"}]"
     },
     {
       "index": 2,
@@ -1142,8 +1171,12 @@
       "compiled": true,
       "rejectReason": null,
       "rejectMessage": null,
-      "rawOutput": "{\"steps\":[{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Nama Pasien\",\"value\":\"Ahmad Test\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Nomor Telepon\",\"value\":\"+628123456789\"},{\"op\":\"select\",\"role\":\"combobox\",\"name\":\"Poli\",\"value\":\"Poli Umum\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Tanggal\",\"value\":\"2026-12-05\"},{\"op\":\"select\",\"role\":\"combobox\",\"name\":\"Jam Kunjungan\",\"value\":\"10:00\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Keluhan\",\"value\":\"Pemeriksaan gigi\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Simpan Janji Temu\"},{\"op\":\"expectUrl\",\"path\":\"/\"},{\"op\":\"expectText\",\"text\":\"Appointment confirmed: KL-204\"}]\n}",
+      "rawOutput": "{\"steps\":[{\"op\":\"goto\",\"path\":\"/book\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Nama Pasien\",\"value\":\"Ahmad Test\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Nomor Telepon\",\"value\":\"+628123456789\"},{\"op\":\"select\",\"role\":\"combobox\",\"name\":\"Poli\",\"value\":\"Poli Umum\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Tanggal\",\"value\":\"2026-12-05\"},{\"op\":\"select\",\"role\":\"combobox\",\"name\":\"Jam Kunjungan\",\"value\":\"10:00\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Keluhan\",\"value\":\"Pemeriksaan gigi\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Simpan Janji Temu\"},{\"op\":\"expectUrl\",\"path\":\"/\"},{\"op\":\"expectText\",\"text\":\"Janji temu berhasil dibuat: KL-204\"}]}",
       "steps": [
+        {
+          "op": "goto",
+          "path": "/book"
+        },
         {
           "op": "fill",
           "role": "textbox",
@@ -1191,11 +1224,11 @@
         },
         {
           "op": "expectText",
-          "text": "Appointment confirmed: KL-204"
+          "text": "Janji temu berhasil dibuat: KL-204"
         }
       ],
       "assertionCount": 2,
-      "assertionSignature": "[{\"op\":\"expectUrl\",\"path\":\"/\"},{\"op\":\"expectText\",\"text\":\"Appointment confirmed: KL-204\"}]"
+      "assertionSignature": "[{\"op\":\"expectUrl\",\"path\":\"/\"},{\"op\":\"expectText\",\"text\":\"Janji temu berhasil dibuat: KL-204\"}]"
     },
     {
       "index": 5,
@@ -1307,7 +1340,7 @@
       "compiled": true,
       "rejectReason": null,
       "rejectMessage": null,
-      "rawOutput": "{\"steps\":[{\"op\":\"goto\",\"path\":\"/book\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Nama Pasien\",\"value\":\"Test\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Nomor Telepon\",\"value\":\"123456789\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Tanggal\",\"value\":\"2026-11-20\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Keluhan\",\"value\":\"Test\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Simpan Janji Temu\"},{\"op\":\"expectText\",\"text\":\"Tanggal kunjungan tidak boleh sebelum 25 November 2026\"}]\n}",
+      "rawOutput": "{\"steps\":[{\"op\":\"goto\",\"path\":\"/book\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Nama Pasien\",\"value\":\"Test\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Nomor Telepon\",\"value\":\"123456789\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Tanggal\",\"value\":\"2026-11-20\"},{\"op\":\"fill\",\"role\":\"textbox\",\"name\":\"Keluhan\",\"value\":\"Test\"},{\"op\":\"click\",\"role\":\"button\",\"name\":\"Simpan Janji Temu\"},{\"op\":\"expectText\",\"text\":\"Tanggal kunjungan tidak boleh sebelum 25 November 2026\",\"role\":\"alert\"}]}",
       "steps": [
         {
           "op": "goto",
@@ -1344,11 +1377,12 @@
         },
         {
           "op": "expectText",
-          "text": "Tanggal kunjungan tidak boleh sebelum 25 November 2026"
+          "text": "Tanggal kunjungan tidak boleh sebelum 25 November 2026",
+          "role": "alert"
         }
       ],
       "assertionCount": 1,
-      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Tanggal kunjungan tidak boleh sebelum 25 November 2026\"}]"
+      "assertionSignature": "[{\"op\":\"expectText\",\"text\":\"Tanggal kunjungan tidak boleh sebelum 25 November 2026\",\"role\":\"alert\"}]"
     },
     {
       "index": 8,
