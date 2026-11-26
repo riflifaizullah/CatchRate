@@ -1,0 +1,42 @@
+{
+  "id": "kedai",
+  "startPaths": [
+    "/",
+    "/cart",
+    "/orders"
+  ],
+  "setups": {
+    "withCart": [
+      {
+        "op": "goto",
+        "path": "/"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Add to cart",
+        "within": {
+          "role": "row",
+          "text": "Kopi O Tin"
+        }
+      }
+    ]
+  },
+  "setupLanding": {
+    "withCart": "/cart"
+  },
+  "destructiveExempt": [
+    {
+      "path": "/",
+      "name": "Clear filters"
+    },
+    {
+      "path": "/cart",
+      "name": "Remove"
+    },
+    {
+      "path": "/cart",
+      "name": "Remove coupon"
+    }
+  ]
+}
