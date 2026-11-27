@@ -1,0 +1,35 @@
+{
+  "id": "D-08",
+  "app": "kedai",
+  "class": "a11y",
+  "requirement": "R12",
+  "author": "claude-opus-5-5",
+  "description": "Full name input is not tied to its label",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "<label for=\"customer-name\">",
+      "replace": "<label for=\"customer-nam\">"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "D-08",
+      "title": "Witness for D-08",
+      "requirement": "R12",
+      "setup": "withCart",
+      "steps": [
+        {
+          "op": "expectText",
+          "text": "Checkout"
+        },
+        {
+          "op": "expectVisible",
+          "role": "textbox",
+          "name": "Full name"
+        }
+      ]
+    }
+  }
+}

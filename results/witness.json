@@ -1,9 +1,9 @@
 {
   "allValid": true,
   "summary": {
-    "total": 24,
-    "valid": 24,
-    "dsl": 24,
+    "total": 32,
+    "valid": 32,
+    "dsl": 32,
     "playwright": 0
   },
   "results": [
@@ -94,6 +94,102 @@
     {
       "id": "B-08",
       "app": "helpdesk",
+      "class": "a11y",
+      "kind": "dsl",
+      "cleanPassed": 5,
+      "cleanTotal": 5,
+      "mutantFailed": 5,
+      "mutantTotal": 5,
+      "valid": true,
+      "error": null
+    },
+    {
+      "id": "D-01",
+      "app": "kedai",
+      "class": "logic",
+      "kind": "dsl",
+      "cleanPassed": 5,
+      "cleanTotal": 5,
+      "mutantFailed": 5,
+      "mutantTotal": 5,
+      "valid": true,
+      "error": null
+    },
+    {
+      "id": "D-02",
+      "app": "kedai",
+      "class": "logic",
+      "kind": "dsl",
+      "cleanPassed": 5,
+      "cleanTotal": 5,
+      "mutantFailed": 5,
+      "mutantTotal": 5,
+      "valid": true,
+      "error": null
+    },
+    {
+      "id": "D-03",
+      "app": "kedai",
+      "class": "validation",
+      "kind": "dsl",
+      "cleanPassed": 5,
+      "cleanTotal": 5,
+      "mutantFailed": 5,
+      "mutantTotal": 5,
+      "valid": true,
+      "error": null
+    },
+    {
+      "id": "D-04",
+      "app": "kedai",
+      "class": "validation",
+      "kind": "dsl",
+      "cleanPassed": 5,
+      "cleanTotal": 5,
+      "mutantFailed": 5,
+      "mutantTotal": 5,
+      "valid": true,
+      "error": null
+    },
+    {
+      "id": "D-05",
+      "app": "kedai",
+      "class": "ui-state",
+      "kind": "dsl",
+      "cleanPassed": 5,
+      "cleanTotal": 5,
+      "mutantFailed": 5,
+      "mutantTotal": 5,
+      "valid": true,
+      "error": null
+    },
+    {
+      "id": "D-06",
+      "app": "kedai",
+      "class": "ui-state",
+      "kind": "dsl",
+      "cleanPassed": 5,
+      "cleanTotal": 5,
+      "mutantFailed": 5,
+      "mutantTotal": 5,
+      "valid": true,
+      "error": null
+    },
+    {
+      "id": "D-07",
+      "app": "kedai",
+      "class": "navigation",
+      "kind": "dsl",
+      "cleanPassed": 5,
+      "cleanTotal": 5,
+      "mutantFailed": 5,
+      "mutantTotal": 5,
+      "valid": true,
+      "error": null
+    },
+    {
+      "id": "D-08",
+      "app": "kedai",
       "class": "a11y",
       "kind": "dsl",
       "cleanPassed": 5,

@@ -1,0 +1,47 @@
+{
+  "id": "D-04",
+  "app": "kedai",
+  "class": "validation",
+  "requirement": "R9",
+  "author": "claude-opus-5-5",
+  "description": "A full name of exactly 80 characters is rejected",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "if (name.length > 80) return",
+      "replace": "if (name.length >= 80) return"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "D-04",
+      "title": "Witness for D-04",
+      "requirement": "R9",
+      "setup": "withCart",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Full name",
+          "value": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Delivery address",
+          "value": "14 Jalan Ampang, Kuala Lumpur"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Place order"
+        },
+        {
+          "op": "expectText",
+          "text": "Order placed: ORD-1002"
+        }
+      ]
+    }
+  }
+}

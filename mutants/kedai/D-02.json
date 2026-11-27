@@ -1,0 +1,49 @@
+{
+  "id": "D-02",
+  "app": "kedai",
+  "class": "logic",
+  "requirement": "R7",
+  "author": "claude-opus-5-5",
+  "description": "Free standard shipping needs more than RM 100.00 instead of at least RM 100.00",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "subtotalSen >= FREE_STANDARD_SHIPPING_MIN_SEN ? 0",
+      "replace": "subtotalSen > FREE_STANDARD_SHIPPING_MIN_SEN ? 0"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "D-02",
+      "title": "Witness for D-02",
+      "requirement": "R7",
+      "setup": "withCart",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "spinbutton",
+          "name": "Quantity for Kopi O Tin",
+          "value": "8"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Update",
+          "within": {
+            "role": "row",
+            "text": "Kopi O Tin"
+          }
+        },
+        {
+          "op": "expectText",
+          "text": "Cart updated"
+        },
+        {
+          "op": "expectNoText",
+          "text": "RM 108.00"
+        }
+      ]
+    }
+  }
+}

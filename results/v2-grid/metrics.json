@@ -1,0 +1,4157 @@
+{
+  "schemaVersion": 1,
+  "runId": "v2-grid",
+  "commit": "aef2c5d",
+  "env": {
+    "node": "v24.19.0",
+    "playwright": "1.65.1",
+    "ollama": "0.40.18",
+    "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU"
+  },
+  "frozen": {
+    "baselineSha": "75c045521b658e3d6bb8910c01d75cc352fc315ada33b7b0f66a2e23b366c48e",
+    "mutantsSha": "0fbe5bbb894bbd991545407e61924c1612b31a9961cebd07da8fd450a3f04b9f",
+    "promptsSha": "e788989462ef2eb46e55116465ca4d98bce21bf2fabc00ed8c2a6f6fc3c72e6c",
+    "srcSha": "06c915fa5d81f32503dbe3d40b570591f1fe607d57ba84843726adccbaff1724",
+    "appsSha": "bcece91881ce9651af44ec36cfdbc18214d2c1797e68d4d5d57734ea5bf12f26"
+  },
+  "mutants": {
+    "total": 32,
+    "byClass": {
+      "a11y": 4,
+      "label": 2,
+      "localization": 3,
+      "logic": 8,
+      "navigation": 3,
+      "ui-state": 6,
+      "validation": 6
+    },
+    "witnessed": {
+      "n": 32,
+      "of": 32
+    },
+    "dslCeiling": {
+      "n": 32,
+      "of": 32
+    }
+  },
+  "suites": [
+    {
+      "id": "aria-control",
+      "arm": "aria-control",
+      "author": "none",
+      "model": null,
+      "modelDigest": null,
+      "repair": false,
+      "seed": null,
+      "perApp": {
+        "helpdesk": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 10,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 50
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 10,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 50
+          },
+          "caught": {
+            "n": 2,
+            "of": 8
+          },
+          "caughtIds": [
+            "D-07",
+            "D-08"
+          ],
+          "caughtByAssertion": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 10,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 50
+          },
+          "caught": {
+            "n": 2,
+            "of": 8
+          },
+          "caughtIds": [
+            "C-02",
+            "C-03"
+          ],
+          "caughtByAssertion": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 10,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 50
+          },
+          "caught": {
+            "n": 3,
+            "of": 8
+          },
+          "caughtIds": [
+            "A-03",
+            "A-07",
+            "A-08"
+          ],
+          "caughtByAssertion": {
+            "n": 3,
+            "of": 8
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 3,
+          "of": 8
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 2,
+          "of": 16
+        }
+      },
+      "fresh": {
+        "caught": {
+          "n": 2,
+          "of": 8
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 7,
+          "of": 32
+        }
+      },
+      "repairStats": {
+        "attempted": 0,
+        "accepted": 0,
+        "assertionsChanged": 0,
+        "unreliable": 0
+      },
+      "llm": {
+        "calls": 0,
+        "promptTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 0
+      }
+    },
+    {
+      "id": "aria-control-all",
+      "arm": "aria-control",
+      "author": "none",
+      "model": null,
+      "modelDigest": null,
+      "repair": false,
+      "seed": null,
+      "perApp": {
+        "helpdesk": {
+          "requested": 25,
+          "generated": 25,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 25,
+            "of": 25
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 125
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "B-08"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "requested": 25,
+          "generated": 25,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 25,
+            "of": 25
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 125
+          },
+          "caught": {
+            "n": 2,
+            "of": 8
+          },
+          "caughtIds": [
+            "D-07",
+            "D-08"
+          ],
+          "caughtByAssertion": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "requested": 25,
+          "generated": 25,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 25,
+            "of": 25
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 125
+          },
+          "caught": {
+            "n": 2,
+            "of": 8
+          },
+          "caughtIds": [
+            "C-02",
+            "C-03"
+          ],
+          "caughtByAssertion": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "requested": 25,
+          "generated": 25,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 25,
+            "of": 25
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 125
+          },
+          "caught": {
+            "n": 4,
+            "of": 8
+          },
+          "caughtIds": [
+            "A-01",
+            "A-03",
+            "A-07",
+            "A-08"
+          ],
+          "caughtByAssertion": {
+            "n": 4,
+            "of": 8
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 4,
+          "of": 8
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 3,
+          "of": 16
+        }
+      },
+      "fresh": {
+        "caught": {
+          "n": 2,
+          "of": 8
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 9,
+          "of": 32
+        }
+      },
+      "repairStats": {
+        "attempted": 0,
+        "accepted": 0,
+        "assertionsChanged": 0,
+        "unreliable": 0
+      },
+      "llm": {
+        "calls": 0,
+        "promptTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 0
+      }
+    },
+    {
+      "id": "baseline",
+      "arm": "baseline",
+      "author": "gemini-4-neon",
+      "model": null,
+      "modelDigest": null,
+      "repair": false,
+      "seed": null,
+      "perApp": {
+        "helpdesk": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 10,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 50
+          },
+          "caught": {
+            "n": 8,
+            "of": 8
+          },
+          "caughtIds": [
+            "B-01",
+            "B-02",
+            "B-03",
+            "B-04",
+            "B-05",
+            "B-06",
+            "B-07",
+            "B-08"
+          ],
+          "caughtByAssertion": {
+            "n": 7,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 10,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 50
+          },
+          "caught": {
+            "n": 6,
+            "of": 8
+          },
+          "caughtIds": [
+            "D-01",
+            "D-03",
+            "D-05",
+            "D-06",
+            "D-07",
+            "D-08"
+          ],
+          "caughtByAssertion": {
+            "n": 5,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 10,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 50
+          },
+          "caught": {
+            "n": 7,
+            "of": 8
+          },
+          "caughtIds": [
+            "C-01",
+            "C-02",
+            "C-03",
+            "C-04",
+            "C-05",
+            "C-07",
+            "C-08"
+          ],
+          "caughtByAssertion": {
+            "n": 5,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 10,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 50
+          },
+          "caught": {
+            "n": 8,
+            "of": 8
+          },
+          "caughtIds": [
+            "A-01",
+            "A-02",
+            "A-03",
+            "A-04",
+            "A-05",
+            "A-06",
+            "A-07",
+            "A-08"
+          ],
+          "caughtByAssertion": {
+            "n": 7,
+            "of": 8
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 8,
+          "of": 8
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 15,
+          "of": 16
+        }
+      },
+      "fresh": {
+        "caught": {
+          "n": 6,
+          "of": 8
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 29,
+          "of": 32
+        }
+      },
+      "repairStats": {
+        "attempted": 0,
+        "accepted": 0,
+        "assertionsChanged": 0,
+        "unreliable": 0
+      },
+      "llm": {
+        "calls": 0,
+        "promptTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 0
+      }
+    },
+    {
+      "id": "v2-9b-dsl-s1",
+      "arm": "dsl",
+      "author": "qwen3.5:9b",
+      "model": "qwen3.5:9b",
+      "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "repair": false,
+      "seed": 1,
+      "perApp": {
+        "helpdesk": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 7,
+          "flaky": 0,
+          "kept": {
+            "n": 3,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 15
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 5,
+          "flaky": 0,
+          "kept": {
+            "n": 5,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 25
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "D-08"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 7,
+          "flaky": 0,
+          "kept": {
+            "n": 3,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 15
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "C-02"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 8,
+          "flaky": 0,
+          "kept": {
+            "n": 2,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 10
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 0,
+          "of": 8
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 1,
+          "of": 16
+        }
+      },
+      "fresh": {
+        "caught": {
+          "n": 1,
+          "of": 8
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 2,
+          "of": 32
+        }
+      },
+      "repairStats": {
+        "attempted": 0,
+        "accepted": 0,
+        "assertionsChanged": 0,
+        "unreliable": 0
+      },
+      "llm": {
+        "calls": 44,
+        "promptTokens": 176699,
+        "outputTokens": 6841,
+        "wallMs": 364772
+      }
+    },
+    {
+      "id": "v2-9b-dsl-s1-repair",
+      "arm": "dsl",
+      "author": "qwen3.5:9b",
+      "model": "qwen3.5:9b",
+      "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "repair": true,
+      "seed": 1,
+      "perApp": {
+        "helpdesk": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 6,
+          "flaky": 0,
+          "kept": {
+            "n": 4,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 20
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 3,
+          "flaky": 0,
+          "kept": {
+            "n": 7,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 35
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "D-08"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 7,
+          "flaky": 0,
+          "kept": {
+            "n": 3,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 15
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "C-02"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 3,
+          "flaky": 0,
+          "kept": {
+            "n": 7,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 35
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 0,
+          "of": 8
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 1,
+          "of": 16
+        }
+      },
+      "fresh": {
+        "caught": {
+          "n": 1,
+          "of": 8
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 2,
+          "of": 32
+        }
+      },
+      "repairStats": {
+        "attempted": 27,
+        "accepted": 8,
+        "assertionsChanged": 8,
+        "unreliable": 19
+      },
+      "llm": {
+        "calls": 112,
+        "promptTokens": 443268,
+        "outputTokens": 15408,
+        "wallMs": 800418
+      }
+    },
+    {
+      "id": "v2-9b-dsl-s2",
+      "arm": "dsl",
+      "author": "qwen3.5:9b",
+      "model": "qwen3.5:9b",
+      "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "repair": false,
+      "seed": 2,
+      "perApp": {
+        "helpdesk": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 6,
+          "flaky": 0,
+          "kept": {
+            "n": 4,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 20
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 8,
+          "flaky": 0,
+          "kept": {
+            "n": 2,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 10
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "no_assertion_after_last_action": 1
+          },
+          "ungroundedTargets": 0,
+          "broken": 6,
+          "flaky": 0,
+          "kept": {
+            "n": 3,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 15
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 7,
+          "flaky": 0,
+          "kept": {
+            "n": 3,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 15
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 0,
+          "of": 8
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 0,
+          "of": 16
+        }
+      },
+      "fresh": {
+        "caught": {
+          "n": 0,
+          "of": 8
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 0,
+          "of": 32
+        }
+      },
+      "repairStats": {
+        "attempted": 0,
+        "accepted": 0,
+        "assertionsChanged": 0,
+        "unreliable": 0
+      },
+      "llm": {
+        "calls": 44,
+        "promptTokens": 174873,
+        "outputTokens": 7543,
+        "wallMs": 368514
+      }
+    },
+    {
+      "id": "v2-9b-dsl-s2-repair",
+      "arm": "dsl",
+      "author": "qwen3.5:9b",
+      "model": "qwen3.5:9b",
+      "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "repair": true,
+      "seed": 2,
+      "perApp": {
+        "helpdesk": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 2,
+          "flaky": 0,
+          "kept": {
+            "n": 8,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 40
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "B-08"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 2,
+          "flaky": 0,
+          "kept": {
+            "n": 8,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 40
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "D-08"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "no_assertion_after_last_action": 1
+          },
+          "ungroundedTargets": 0,
+          "broken": 3,
+          "flaky": 0,
+          "kept": {
+            "n": 6,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 30
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 2,
+          "flaky": 0,
+          "kept": {
+            "n": 8,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 40
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 0,
+          "of": 8
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 1,
+          "of": 16
+        }
+      },
+      "fresh": {
+        "caught": {
+          "n": 1,
+          "of": 8
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 2,
+          "of": 32
+        }
+      },
+      "repairStats": {
+        "attempted": 28,
+        "accepted": 18,
+        "assertionsChanged": 17,
+        "unreliable": 10
+      },
+      "llm": {
+        "calls": 103,
+        "promptTokens": 404696,
+        "outputTokens": 13781,
+        "wallMs": 718616
+      }
+    },
+    {
+      "id": "v2-9b-dsl-s3",
+      "arm": "dsl",
+      "author": "qwen3.5:9b",
+      "model": "qwen3.5:9b",
+      "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "repair": false,
+      "seed": 3,
+      "perApp": {
+        "helpdesk": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "no_assertion_after_last_action": 1
+          },
+          "ungroundedTargets": 0,
+          "broken": 5,
+          "flaky": 0,
+          "kept": {
+            "n": 4,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 20
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 6,
+          "flaky": 0,
+          "kept": {
+            "n": 4,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 20
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "D-08"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "no_assertion_after_last_action": 1
+          },
+          "ungroundedTargets": 0,
+          "broken": 6,
+          "flaky": 0,
+          "kept": {
+            "n": 3,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 15
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 6,
+          "flaky": 0,
+          "kept": {
+            "n": 4,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 20
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 0,
+          "of": 8
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 0,
+          "of": 16
+        }
+      },
+      "fresh": {
+        "caught": {
+          "n": 1,
+          "of": 8
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 1,
+          "of": 32
+        }
+      },
+      "repairStats": {
+        "attempted": 0,
+        "accepted": 0,
+        "assertionsChanged": 0,
+        "unreliable": 0
+      },
+      "llm": {
+        "calls": 44,
+        "promptTokens": 177790,
+        "outputTokens": 7255,
+        "wallMs": 361831
+      }
+    },
+    {
+      "id": "v2-9b-dsl-s3-repair",
+      "arm": "dsl",
+      "author": "qwen3.5:9b",
+      "model": "qwen3.5:9b",
+      "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "repair": true,
+      "seed": 3,
+      "perApp": {
+        "helpdesk": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "no_assertion_after_last_action": 1
+          },
+          "ungroundedTargets": 0,
+          "broken": 2,
+          "flaky": 0,
+          "kept": {
+            "n": 7,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 35
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "B-08"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 4,
+          "flaky": 0,
+          "kept": {
+            "n": 6,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 30
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "D-08"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "no_assertion_after_last_action": 1
+          },
+          "ungroundedTargets": 0,
+          "broken": 1,
+          "flaky": 0,
+          "kept": {
+            "n": 8,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 40
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 5,
+          "flaky": 0,
+          "kept": {
+            "n": 5,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 25
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 0,
+          "of": 8
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 1,
+          "of": 16
+        }
+      },
+      "fresh": {
+        "caught": {
+          "n": 1,
+          "of": 8
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 2,
+          "of": 32
+        }
+      },
+      "repairStats": {
+        "attempted": 25,
+        "accepted": 11,
+        "assertionsChanged": 11,
+        "unreliable": 14
+      },
+      "llm": {
+        "calls": 100,
+        "promptTokens": 397214,
+        "outputTokens": 13578,
+        "wallMs": 695514
+      }
+    },
+    {
+      "id": "v2-9b-freeform-s1",
+      "arm": "freeform",
+      "author": "qwen3.5:9b",
+      "model": "qwen3.5:9b",
+      "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "repair": false,
+      "seed": 1,
+      "perApp": {
+        "helpdesk": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 5,
+          "flaky": 0,
+          "kept": {
+            "n": 5,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 25
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 6,
+          "flaky": 0,
+          "kept": {
+            "n": 4,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 20
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 4,
+          "flaky": 0,
+          "kept": {
+            "n": 6,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 30
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "C-02"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "requested": 10,
+          "generated": 7,
+          "rejected": {
+            "gate_disallowed_member": 3
+          },
+          "ungroundedTargets": 0,
+          "broken": 4,
+          "flaky": 0,
+          "kept": {
+            "n": 3,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 15
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 0,
+          "of": 8
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 1,
+          "of": 16
+        }
+      },
+      "fresh": {
+        "caught": {
+          "n": 0,
+          "of": 8
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 1,
+          "of": 32
+        }
+      },
+      "repairStats": {
+        "attempted": 0,
+        "accepted": 0,
+        "assertionsChanged": 0,
+        "unreliable": 0
+      },
+      "llm": {
+        "calls": 44,
+        "promptTokens": 170469,
+        "outputTokens": 7380,
+        "wallMs": 372465
+      }
+    },
+    {
+      "id": "v2-9b-freeform-s1-repair",
+      "arm": "freeform",
+      "author": "qwen3.5:9b",
+      "model": "qwen3.5:9b",
+      "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "repair": true,
+      "seed": 1,
+      "perApp": {
+        "helpdesk": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 4,
+          "flaky": 0,
+          "kept": {
+            "n": 6,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 30
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 3,
+          "flaky": 0,
+          "kept": {
+            "n": 7,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 35
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "D-08"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 2,
+          "flaky": 0,
+          "kept": {
+            "n": 8,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 40
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "C-02"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "gate_disallowed_member": 1
+          },
+          "ungroundedTargets": 0,
+          "broken": 4,
+          "flaky": 0,
+          "kept": {
+            "n": 5,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 25
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 0,
+          "of": 8
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 1,
+          "of": 16
+        }
+      },
+      "fresh": {
+        "caught": {
+          "n": 1,
+          "of": 8
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 2,
+          "of": 32
+        }
+      },
+      "repairStats": {
+        "attempted": 22,
+        "accepted": 8,
+        "assertionsChanged": 4,
+        "unreliable": 14
+      },
+      "llm": {
+        "calls": 99,
+        "promptTokens": 381427,
+        "outputTokens": 17580,
+        "wallMs": 790301
+      }
+    },
+    {
+      "id": "v2-9b-freeform-s2",
+      "arm": "freeform",
+      "author": "qwen3.5:9b",
+      "model": "qwen3.5:9b",
+      "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "repair": false,
+      "seed": 2,
+      "perApp": {
+        "helpdesk": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 4,
+          "flaky": 0,
+          "kept": {
+            "n": 6,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 30
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "B-03"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "gate_await_required": 1
+          },
+          "ungroundedTargets": 0,
+          "broken": 3,
+          "flaky": 0,
+          "kept": {
+            "n": 6,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 30
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "requested": 10,
+          "generated": 8,
+          "rejected": {
+            "gate_disallowed_member": 2
+          },
+          "ungroundedTargets": 0,
+          "broken": 7,
+          "flaky": 0,
+          "kept": {
+            "n": 1,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 5
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "requested": 10,
+          "generated": 8,
+          "rejected": {
+            "gate_disallowed_member": 2
+          },
+          "ungroundedTargets": 0,
+          "broken": 6,
+          "flaky": 0,
+          "kept": {
+            "n": 2,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 10
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 0,
+          "of": 8
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 1,
+          "of": 16
+        }
+      },
+      "fresh": {
+        "caught": {
+          "n": 0,
+          "of": 8
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 1,
+          "of": 32
+        }
+      },
+      "repairStats": {
+        "attempted": 0,
+        "accepted": 0,
+        "assertionsChanged": 0,
+        "unreliable": 0
+      },
+      "llm": {
+        "calls": 44,
+        "promptTokens": 168815,
+        "outputTokens": 7655,
+        "wallMs": 364641
+      }
+    },
+    {
+      "id": "v2-9b-freeform-s2-repair",
+      "arm": "freeform",
+      "author": "qwen3.5:9b",
+      "model": "qwen3.5:9b",
+      "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "repair": true,
+      "seed": 2,
+      "perApp": {
+        "helpdesk": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 2,
+          "flaky": 0,
+          "kept": {
+            "n": 8,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 40
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "B-03"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "gate_await_required": 1
+          },
+          "ungroundedTargets": 0,
+          "broken": 1,
+          "flaky": 0,
+          "kept": {
+            "n": 8,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 40
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 1,
+          "flaky": 0,
+          "kept": {
+            "n": 9,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 45
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "requested": 10,
+          "generated": 8,
+          "rejected": {
+            "gate_disallowed_member": 2
+          },
+          "ungroundedTargets": 0,
+          "broken": 2,
+          "flaky": 0,
+          "kept": {
+            "n": 6,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 30
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 0,
+          "of": 8
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 1,
+          "of": 16
+        }
+      },
+      "fresh": {
+        "caught": {
+          "n": 0,
+          "of": 8
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 1,
+          "of": 32
+        }
+      },
+      "repairStats": {
+        "attempted": 25,
+        "accepted": 16,
+        "assertionsChanged": 14,
+        "unreliable": 9
+      },
+      "llm": {
+        "calls": 95,
+        "promptTokens": 362062,
+        "outputTokens": 20240,
+        "wallMs": 866468
+      }
+    },
+    {
+      "id": "v2-9b-freeform-s3",
+      "arm": "freeform",
+      "author": "qwen3.5:9b",
+      "model": "qwen3.5:9b",
+      "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "repair": false,
+      "seed": 3,
+      "perApp": {
+        "helpdesk": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "gate_await_required": 1
+          },
+          "ungroundedTargets": 0,
+          "broken": 1,
+          "flaky": 0,
+          "kept": {
+            "n": 8,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 40
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "B-03"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 7,
+          "flaky": 0,
+          "kept": {
+            "n": 3,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 15
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "gate_disallowed_member": 1
+          },
+          "ungroundedTargets": 0,
+          "broken": 3,
+          "flaky": 0,
+          "kept": {
+            "n": 6,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 30
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "C-02"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "gate_disallowed_member": 1
+          },
+          "ungroundedTargets": 0,
+          "broken": 4,
+          "flaky": 0,
+          "kept": {
+            "n": 5,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 25
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 0,
+          "of": 8
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 2,
+          "of": 16
+        }
+      },
+      "fresh": {
+        "caught": {
+          "n": 0,
+          "of": 8
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 2,
+          "of": 32
+        }
+      },
+      "repairStats": {
+        "attempted": 0,
+        "accepted": 0,
+        "assertionsChanged": 0,
+        "unreliable": 0
+      },
+      "llm": {
+        "calls": 44,
+        "promptTokens": 171677,
+        "outputTokens": 6600,
+        "wallMs": 342589
+      }
+    },
+    {
+      "id": "v2-9b-freeform-s3-repair",
+      "arm": "freeform",
+      "author": "qwen3.5:9b",
+      "model": "qwen3.5:9b",
+      "modelDigest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "repair": true,
+      "seed": 3,
+      "perApp": {
+        "helpdesk": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "gate_await_required": 1
+          },
+          "ungroundedTargets": 0,
+          "broken": 0,
+          "flaky": 0,
+          "kept": {
+            "n": 9,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 45
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "B-03"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 5,
+          "flaky": 0,
+          "kept": {
+            "n": 5,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 25
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "D-07"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "requested": 10,
+          "generated": 10,
+          "rejected": {},
+          "ungroundedTargets": 0,
+          "broken": 2,
+          "flaky": 0,
+          "kept": {
+            "n": 8,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 40
+          },
+          "caught": {
+            "n": 1,
+            "of": 8
+          },
+          "caughtIds": [
+            "C-02"
+          ],
+          "caughtByAssertion": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "requested": 10,
+          "generated": 9,
+          "rejected": {
+            "gate_disallowed_member": 1
+          },
+          "ungroundedTargets": 0,
+          "broken": 2,
+          "flaky": 0,
+          "kept": {
+            "n": 7,
+            "of": 10
+          },
+          "holdoutFalseAlarms": {
+            "n": 0,
+            "of": 35
+          },
+          "caught": {
+            "n": 0,
+            "of": 8
+          },
+          "caughtIds": [],
+          "caughtByAssertion": {
+            "n": 0,
+            "of": 8
+          }
+        }
+      },
+      "dev": {
+        "caught": {
+          "n": 0,
+          "of": 8
+        }
+      },
+      "heldOut": {
+        "caught": {
+          "n": 2,
+          "of": 16
+        }
+      },
+      "fresh": {
+        "caught": {
+          "n": 1,
+          "of": 8
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 3,
+          "of": 32
+        }
+      },
+      "repairStats": {
+        "attempted": 18,
+        "accepted": 7,
+        "assertionsChanged": 6,
+        "unreliable": 11
+      },
+      "llm": {
+        "calls": 88,
+        "promptTokens": 349493,
+        "outputTokens": 14189,
+        "wallMs": 684626
+      }
+    }
+  ],
+  "cells": [
+    {
+      "arm": "dsl",
+      "model": "qwen3.5:9b",
+      "repair": false,
+      "caughtPerSeed": [
+        2,
+        0,
+        1
+      ],
+      "of": 32
+    },
+    {
+      "arm": "dsl",
+      "model": "qwen3.5:9b",
+      "repair": true,
+      "caughtPerSeed": [
+        2,
+        2,
+        2
+      ],
+      "of": 32
+    },
+    {
+      "arm": "freeform",
+      "model": "qwen3.5:9b",
+      "repair": false,
+      "caughtPerSeed": [
+        1,
+        1,
+        2
+      ],
+      "of": 32
+    },
+    {
+      "arm": "freeform",
+      "model": "qwen3.5:9b",
+      "repair": true,
+      "caughtPerSeed": [
+        2,
+        1,
+        3
+      ],
+      "of": 32
+    }
+  ],
+  "versusBaseline": [
+    {
+      "suite": "aria-control",
+      "both": 7,
+      "suiteOnly": [],
+      "baselineOnly": [
+        "A-01",
+        "A-02",
+        "A-04",
+        "A-05",
+        "A-06",
+        "B-01",
+        "B-02",
+        "B-03",
+        "B-04",
+        "B-05",
+        "B-06",
+        "B-07",
+        "B-08",
+        "C-01",
+        "C-04",
+        "C-05",
+        "C-07",
+        "C-08",
+        "D-01",
+        "D-03",
+        "D-05",
+        "D-06"
+      ]
+    },
+    {
+      "suite": "aria-control-all",
+      "both": 9,
+      "suiteOnly": [],
+      "baselineOnly": [
+        "A-02",
+        "A-04",
+        "A-05",
+        "A-06",
+        "B-01",
+        "B-02",
+        "B-03",
+        "B-04",
+        "B-05",
+        "B-06",
+        "B-07",
+        "C-01",
+        "C-04",
+        "C-05",
+        "C-07",
+        "C-08",
+        "D-01",
+        "D-03",
+        "D-05",
+        "D-06"
+      ]
+    },
+    {
+      "suite": "v2-9b-dsl-s1",
+      "both": 2,
+      "suiteOnly": [],
+      "baselineOnly": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "A-08",
+        "B-01",
+        "B-02",
+        "B-03",
+        "B-04",
+        "B-05",
+        "B-06",
+        "B-07",
+        "B-08",
+        "C-01",
+        "C-03",
+        "C-04",
+        "C-05",
+        "C-07",
+        "C-08",
+        "D-01",
+        "D-03",
+        "D-05",
+        "D-06",
+        "D-07"
+      ]
+    },
+    {
+      "suite": "v2-9b-dsl-s1-repair",
+      "both": 2,
+      "suiteOnly": [],
+      "baselineOnly": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "A-08",
+        "B-01",
+        "B-02",
+        "B-03",
+        "B-04",
+        "B-05",
+        "B-06",
+        "B-07",
+        "B-08",
+        "C-01",
+        "C-03",
+        "C-04",
+        "C-05",
+        "C-07",
+        "C-08",
+        "D-01",
+        "D-03",
+        "D-05",
+        "D-06",
+        "D-07"
+      ]
+    },
+    {
+      "suite": "v2-9b-dsl-s2",
+      "both": 0,
+      "suiteOnly": [],
+      "baselineOnly": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "A-08",
+        "B-01",
+        "B-02",
+        "B-03",
+        "B-04",
+        "B-05",
+        "B-06",
+        "B-07",
+        "B-08",
+        "C-01",
+        "C-02",
+        "C-03",
+        "C-04",
+        "C-05",
+        "C-07",
+        "C-08",
+        "D-01",
+        "D-03",
+        "D-05",
+        "D-06",
+        "D-07",
+        "D-08"
+      ]
+    },
+    {
+      "suite": "v2-9b-dsl-s2-repair",
+      "both": 2,
+      "suiteOnly": [],
+      "baselineOnly": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "A-08",
+        "B-01",
+        "B-02",
+        "B-03",
+        "B-04",
+        "B-05",
+        "B-06",
+        "B-07",
+        "C-01",
+        "C-02",
+        "C-03",
+        "C-04",
+        "C-05",
+        "C-07",
+        "C-08",
+        "D-01",
+        "D-03",
+        "D-05",
+        "D-06",
+        "D-07"
+      ]
+    },
+    {
+      "suite": "v2-9b-dsl-s3",
+      "both": 1,
+      "suiteOnly": [],
+      "baselineOnly": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "A-08",
+        "B-01",
+        "B-02",
+        "B-03",
+        "B-04",
+        "B-05",
+        "B-06",
+        "B-07",
+        "B-08",
+        "C-01",
+        "C-02",
+        "C-03",
+        "C-04",
+        "C-05",
+        "C-07",
+        "C-08",
+        "D-01",
+        "D-03",
+        "D-05",
+        "D-06",
+        "D-07"
+      ]
+    },
+    {
+      "suite": "v2-9b-dsl-s3-repair",
+      "both": 2,
+      "suiteOnly": [],
+      "baselineOnly": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "A-08",
+        "B-01",
+        "B-02",
+        "B-03",
+        "B-04",
+        "B-05",
+        "B-06",
+        "B-07",
+        "C-01",
+        "C-02",
+        "C-03",
+        "C-04",
+        "C-05",
+        "C-07",
+        "C-08",
+        "D-01",
+        "D-03",
+        "D-05",
+        "D-06",
+        "D-07"
+      ]
+    },
+    {
+      "suite": "v2-9b-freeform-s1",
+      "both": 1,
+      "suiteOnly": [],
+      "baselineOnly": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "A-08",
+        "B-01",
+        "B-02",
+        "B-03",
+        "B-04",
+        "B-05",
+        "B-06",
+        "B-07",
+        "B-08",
+        "C-01",
+        "C-03",
+        "C-04",
+        "C-05",
+        "C-07",
+        "C-08",
+        "D-01",
+        "D-03",
+        "D-05",
+        "D-06",
+        "D-07",
+        "D-08"
+      ]
+    },
+    {
+      "suite": "v2-9b-freeform-s1-repair",
+      "both": 2,
+      "suiteOnly": [],
+      "baselineOnly": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "A-08",
+        "B-01",
+        "B-02",
+        "B-03",
+        "B-04",
+        "B-05",
+        "B-06",
+        "B-07",
+        "B-08",
+        "C-01",
+        "C-03",
+        "C-04",
+        "C-05",
+        "C-07",
+        "C-08",
+        "D-01",
+        "D-03",
+        "D-05",
+        "D-06",
+        "D-07"
+      ]
+    },
+    {
+      "suite": "v2-9b-freeform-s2",
+      "both": 1,
+      "suiteOnly": [],
+      "baselineOnly": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "A-08",
+        "B-01",
+        "B-02",
+        "B-04",
+        "B-05",
+        "B-06",
+        "B-07",
+        "B-08",
+        "C-01",
+        "C-02",
+        "C-03",
+        "C-04",
+        "C-05",
+        "C-07",
+        "C-08",
+        "D-01",
+        "D-03",
+        "D-05",
+        "D-06",
+        "D-07",
+        "D-08"
+      ]
+    },
+    {
+      "suite": "v2-9b-freeform-s2-repair",
+      "both": 1,
+      "suiteOnly": [],
+      "baselineOnly": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "A-08",
+        "B-01",
+        "B-02",
+        "B-04",
+        "B-05",
+        "B-06",
+        "B-07",
+        "B-08",
+        "C-01",
+        "C-02",
+        "C-03",
+        "C-04",
+        "C-05",
+        "C-07",
+        "C-08",
+        "D-01",
+        "D-03",
+        "D-05",
+        "D-06",
+        "D-07",
+        "D-08"
+      ]
+    },
+    {
+      "suite": "v2-9b-freeform-s3",
+      "both": 2,
+      "suiteOnly": [],
+      "baselineOnly": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "A-08",
+        "B-01",
+        "B-02",
+        "B-04",
+        "B-05",
+        "B-06",
+        "B-07",
+        "B-08",
+        "C-01",
+        "C-03",
+        "C-04",
+        "C-05",
+        "C-07",
+        "C-08",
+        "D-01",
+        "D-03",
+        "D-05",
+        "D-06",
+        "D-07",
+        "D-08"
+      ]
+    },
+    {
+      "suite": "v2-9b-freeform-s3-repair",
+      "both": 3,
+      "suiteOnly": [],
+      "baselineOnly": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "A-08",
+        "B-01",
+        "B-02",
+        "B-04",
+        "B-05",
+        "B-06",
+        "B-07",
+        "B-08",
+        "C-01",
+        "C-03",
+        "C-04",
+        "C-05",
+        "C-07",
+        "C-08",
+        "D-01",
+        "D-03",
+        "D-05",
+        "D-06",
+        "D-08"
+      ]
+    }
+  ],
+  "unionWithControl": [
+    {
+      "suite": "v2-9b-dsl-s1",
+      "perApp": {
+        "helpdesk": {
+          "caught": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "caught": {
+            "n": 3,
+            "of": 8
+          }
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 7,
+          "of": 32
+        }
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s1-repair",
+      "perApp": {
+        "helpdesk": {
+          "caught": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "caught": {
+            "n": 3,
+            "of": 8
+          }
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 7,
+          "of": 32
+        }
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s2",
+      "perApp": {
+        "helpdesk": {
+          "caught": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "caught": {
+            "n": 3,
+            "of": 8
+          }
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 7,
+          "of": 32
+        }
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s2-repair",
+      "perApp": {
+        "helpdesk": {
+          "caught": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "caught": {
+            "n": 3,
+            "of": 8
+          }
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 8,
+          "of": 32
+        }
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s3",
+      "perApp": {
+        "helpdesk": {
+          "caught": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "caught": {
+            "n": 3,
+            "of": 8
+          }
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 7,
+          "of": 32
+        }
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s3-repair",
+      "perApp": {
+        "helpdesk": {
+          "caught": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "caught": {
+            "n": 3,
+            "of": 8
+          }
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 8,
+          "of": 32
+        }
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s1",
+      "perApp": {
+        "helpdesk": {
+          "caught": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "caught": {
+            "n": 3,
+            "of": 8
+          }
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 7,
+          "of": 32
+        }
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s1-repair",
+      "perApp": {
+        "helpdesk": {
+          "caught": {
+            "n": 0,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "caught": {
+            "n": 3,
+            "of": 8
+          }
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 7,
+          "of": 32
+        }
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s2",
+      "perApp": {
+        "helpdesk": {
+          "caught": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "caught": {
+            "n": 3,
+            "of": 8
+          }
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 8,
+          "of": 32
+        }
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s2-repair",
+      "perApp": {
+        "helpdesk": {
+          "caught": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "caught": {
+            "n": 3,
+            "of": 8
+          }
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 8,
+          "of": 32
+        }
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s3",
+      "perApp": {
+        "helpdesk": {
+          "caught": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "caught": {
+            "n": 3,
+            "of": 8
+          }
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 8,
+          "of": 32
+        }
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s3-repair",
+      "perApp": {
+        "helpdesk": {
+          "caught": {
+            "n": 1,
+            "of": 8
+          }
+        },
+        "kedai": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "klinik": {
+          "caught": {
+            "n": 2,
+            "of": 8
+          }
+        },
+        "tasklist": {
+          "caught": {
+            "n": 3,
+            "of": 8
+          }
+        }
+      },
+      "total": {
+        "caught": {
+          "n": 8,
+          "of": 32
+        }
+      }
+    }
+  ],
+  "byClass": [
+    {
+      "suite": "aria-control",
+      "class": "a11y",
+      "caught": {
+        "n": 2,
+        "of": 4
+      }
+    },
+    {
+      "suite": "aria-control",
+      "class": "label",
+      "caught": {
+        "n": 0,
+        "of": 2
+      }
+    },
+    {
+      "suite": "aria-control",
+      "class": "localization",
+      "caught": {
+        "n": 2,
+        "of": 3
+      }
+    },
+    {
+      "suite": "aria-control",
+      "class": "logic",
+      "caught": {
+        "n": 1,
+        "of": 8
+      }
+    },
+    {
+      "suite": "aria-control",
+      "class": "navigation",
+      "caught": {
+        "n": 2,
+        "of": 3
+      }
+    },
+    {
+      "suite": "aria-control",
+      "class": "ui-state",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "aria-control",
+      "class": "validation",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "aria-control-all",
+      "class": "a11y",
+      "caught": {
+        "n": 3,
+        "of": 4
+      }
+    },
+    {
+      "suite": "aria-control-all",
+      "class": "label",
+      "caught": {
+        "n": 0,
+        "of": 2
+      }
+    },
+    {
+      "suite": "aria-control-all",
+      "class": "localization",
+      "caught": {
+        "n": 2,
+        "of": 3
+      }
+    },
+    {
+      "suite": "aria-control-all",
+      "class": "logic",
+      "caught": {
+        "n": 2,
+        "of": 8
+      }
+    },
+    {
+      "suite": "aria-control-all",
+      "class": "navigation",
+      "caught": {
+        "n": 2,
+        "of": 3
+      }
+    },
+    {
+      "suite": "aria-control-all",
+      "class": "ui-state",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "aria-control-all",
+      "class": "validation",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "baseline",
+      "class": "a11y",
+      "caught": {
+        "n": 4,
+        "of": 4
+      }
+    },
+    {
+      "suite": "baseline",
+      "class": "label",
+      "caught": {
+        "n": 2,
+        "of": 2
+      }
+    },
+    {
+      "suite": "baseline",
+      "class": "localization",
+      "caught": {
+        "n": 3,
+        "of": 3
+      }
+    },
+    {
+      "suite": "baseline",
+      "class": "logic",
+      "caught": {
+        "n": 6,
+        "of": 8
+      }
+    },
+    {
+      "suite": "baseline",
+      "class": "navigation",
+      "caught": {
+        "n": 3,
+        "of": 3
+      }
+    },
+    {
+      "suite": "baseline",
+      "class": "ui-state",
+      "caught": {
+        "n": 6,
+        "of": 6
+      }
+    },
+    {
+      "suite": "baseline",
+      "class": "validation",
+      "caught": {
+        "n": 5,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s1",
+      "class": "a11y",
+      "caught": {
+        "n": 1,
+        "of": 4
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s1",
+      "class": "label",
+      "caught": {
+        "n": 0,
+        "of": 2
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s1",
+      "class": "localization",
+      "caught": {
+        "n": 1,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s1",
+      "class": "logic",
+      "caught": {
+        "n": 0,
+        "of": 8
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s1",
+      "class": "navigation",
+      "caught": {
+        "n": 0,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s1",
+      "class": "ui-state",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s1",
+      "class": "validation",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s1-repair",
+      "class": "a11y",
+      "caught": {
+        "n": 1,
+        "of": 4
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s1-repair",
+      "class": "label",
+      "caught": {
+        "n": 0,
+        "of": 2
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s1-repair",
+      "class": "localization",
+      "caught": {
+        "n": 1,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s1-repair",
+      "class": "logic",
+      "caught": {
+        "n": 0,
+        "of": 8
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s1-repair",
+      "class": "navigation",
+      "caught": {
+        "n": 0,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s1-repair",
+      "class": "ui-state",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s1-repair",
+      "class": "validation",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s2",
+      "class": "a11y",
+      "caught": {
+        "n": 0,
+        "of": 4
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s2",
+      "class": "label",
+      "caught": {
+        "n": 0,
+        "of": 2
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s2",
+      "class": "localization",
+      "caught": {
+        "n": 0,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s2",
+      "class": "logic",
+      "caught": {
+        "n": 0,
+        "of": 8
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s2",
+      "class": "navigation",
+      "caught": {
+        "n": 0,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s2",
+      "class": "ui-state",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s2",
+      "class": "validation",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s2-repair",
+      "class": "a11y",
+      "caught": {
+        "n": 2,
+        "of": 4
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s2-repair",
+      "class": "label",
+      "caught": {
+        "n": 0,
+        "of": 2
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s2-repair",
+      "class": "localization",
+      "caught": {
+        "n": 0,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s2-repair",
+      "class": "logic",
+      "caught": {
+        "n": 0,
+        "of": 8
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s2-repair",
+      "class": "navigation",
+      "caught": {
+        "n": 0,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s2-repair",
+      "class": "ui-state",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s2-repair",
+      "class": "validation",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s3",
+      "class": "a11y",
+      "caught": {
+        "n": 1,
+        "of": 4
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s3",
+      "class": "label",
+      "caught": {
+        "n": 0,
+        "of": 2
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s3",
+      "class": "localization",
+      "caught": {
+        "n": 0,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s3",
+      "class": "logic",
+      "caught": {
+        "n": 0,
+        "of": 8
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s3",
+      "class": "navigation",
+      "caught": {
+        "n": 0,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s3",
+      "class": "ui-state",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s3",
+      "class": "validation",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s3-repair",
+      "class": "a11y",
+      "caught": {
+        "n": 2,
+        "of": 4
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s3-repair",
+      "class": "label",
+      "caught": {
+        "n": 0,
+        "of": 2
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s3-repair",
+      "class": "localization",
+      "caught": {
+        "n": 0,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s3-repair",
+      "class": "logic",
+      "caught": {
+        "n": 0,
+        "of": 8
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s3-repair",
+      "class": "navigation",
+      "caught": {
+        "n": 0,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s3-repair",
+      "class": "ui-state",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-dsl-s3-repair",
+      "class": "validation",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s1",
+      "class": "a11y",
+      "caught": {
+        "n": 0,
+        "of": 4
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s1",
+      "class": "label",
+      "caught": {
+        "n": 0,
+        "of": 2
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s1",
+      "class": "localization",
+      "caught": {
+        "n": 1,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s1",
+      "class": "logic",
+      "caught": {
+        "n": 0,
+        "of": 8
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s1",
+      "class": "navigation",
+      "caught": {
+        "n": 0,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s1",
+      "class": "ui-state",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s1",
+      "class": "validation",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s1-repair",
+      "class": "a11y",
+      "caught": {
+        "n": 1,
+        "of": 4
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s1-repair",
+      "class": "label",
+      "caught": {
+        "n": 0,
+        "of": 2
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s1-repair",
+      "class": "localization",
+      "caught": {
+        "n": 1,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s1-repair",
+      "class": "logic",
+      "caught": {
+        "n": 0,
+        "of": 8
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s1-repair",
+      "class": "navigation",
+      "caught": {
+        "n": 0,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s1-repair",
+      "class": "ui-state",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s1-repair",
+      "class": "validation",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s2",
+      "class": "a11y",
+      "caught": {
+        "n": 0,
+        "of": 4
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s2",
+      "class": "label",
+      "caught": {
+        "n": 0,
+        "of": 2
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s2",
+      "class": "localization",
+      "caught": {
+        "n": 0,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s2",
+      "class": "logic",
+      "caught": {
+        "n": 0,
+        "of": 8
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s2",
+      "class": "navigation",
+      "caught": {
+        "n": 0,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s2",
+      "class": "ui-state",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s2",
+      "class": "validation",
+      "caught": {
+        "n": 1,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s2-repair",
+      "class": "a11y",
+      "caught": {
+        "n": 0,
+        "of": 4
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s2-repair",
+      "class": "label",
+      "caught": {
+        "n": 0,
+        "of": 2
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s2-repair",
+      "class": "localization",
+      "caught": {
+        "n": 0,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s2-repair",
+      "class": "logic",
+      "caught": {
+        "n": 0,
+        "of": 8
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s2-repair",
+      "class": "navigation",
+      "caught": {
+        "n": 0,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s2-repair",
+      "class": "ui-state",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s2-repair",
+      "class": "validation",
+      "caught": {
+        "n": 1,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s3",
+      "class": "a11y",
+      "caught": {
+        "n": 0,
+        "of": 4
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s3",
+      "class": "label",
+      "caught": {
+        "n": 0,
+        "of": 2
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s3",
+      "class": "localization",
+      "caught": {
+        "n": 1,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s3",
+      "class": "logic",
+      "caught": {
+        "n": 0,
+        "of": 8
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s3",
+      "class": "navigation",
+      "caught": {
+        "n": 0,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s3",
+      "class": "ui-state",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s3",
+      "class": "validation",
+      "caught": {
+        "n": 1,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s3-repair",
+      "class": "a11y",
+      "caught": {
+        "n": 0,
+        "of": 4
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s3-repair",
+      "class": "label",
+      "caught": {
+        "n": 0,
+        "of": 2
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s3-repair",
+      "class": "localization",
+      "caught": {
+        "n": 1,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s3-repair",
+      "class": "logic",
+      "caught": {
+        "n": 0,
+        "of": 8
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s3-repair",
+      "class": "navigation",
+      "caught": {
+        "n": 1,
+        "of": 3
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s3-repair",
+      "class": "ui-state",
+      "caught": {
+        "n": 0,
+        "of": 6
+      }
+    },
+    {
+      "suite": "v2-9b-freeform-s3-repair",
+      "class": "validation",
+      "caught": {
+        "n": 1,
+        "of": 6
+      }
+    }
+  ],
+  "injection": {}
+}

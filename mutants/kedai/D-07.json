@@ -1,0 +1,39 @@
+{
+  "id": "D-07",
+  "app": "kedai",
+  "class": "navigation",
+  "requirement": "R1",
+  "author": "claude-opus-5-5",
+  "description": "Cart link in the main navigation points to Orders",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "<a href=\"/cart\">Cart</a>",
+      "replace": "<a href=\"/orders\">Cart</a>"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "D-07",
+      "title": "Witness for D-07",
+      "requirement": "R1",
+      "setup": "none",
+      "steps": [
+        {
+          "op": "goto",
+          "path": "/orders"
+        },
+        {
+          "op": "click",
+          "role": "link",
+          "name": "Cart"
+        },
+        {
+          "op": "expectUrl",
+          "path": "/cart"
+        }
+      ]
+    }
+  }
+}

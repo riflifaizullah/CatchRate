@@ -1,0 +1,45 @@
+{
+  "id": "D-03",
+  "app": "kedai",
+  "class": "validation",
+  "requirement": "R4",
+  "author": "claude-opus-5-5",
+  "description": "Updating a quantity to exactly 20 is rejected",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "if (qty < 1 || qty > MAX_ITEM_QTY) {",
+      "replace": "if (qty < 1 || qty >= MAX_ITEM_QTY) {"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "D-03",
+      "title": "Witness for D-03",
+      "requirement": "R4",
+      "setup": "withCart",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "spinbutton",
+          "name": "Quantity for Kopi O Tin",
+          "value": "20"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Update",
+          "within": {
+            "role": "row",
+            "text": "Kopi O Tin"
+          }
+        },
+        {
+          "op": "expectText",
+          "text": "Cart updated"
+        }
+      ]
+    }
+  }
+}

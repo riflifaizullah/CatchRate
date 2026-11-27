@@ -1,0 +1,79 @@
+{
+  "id": "D-05",
+  "app": "kedai",
+  "class": "ui-state",
+  "requirement": "R6",
+  "author": "claude-opus-5-5",
+  "description": "FLAT15 stays applied after the subtotal drops below RM 60.00",
+  "edits": [
+    {
+      "file": "server.ts",
+      "find": "if (session.coupon === 'FLAT15' && subtotalSen < FLAT15_MIN_SUBTOTAL_SEN) {\n    session.coupon = null;",
+      "replace": "if (session.coupon === 'FLAT15' && subtotalSen < 0) {\n    session.coupon = null;"
+    }
+  ],
+  "witness": {
+    "kind": "dsl",
+    "script": {
+      "id": "D-05",
+      "title": "Witness for D-05",
+      "requirement": "R6",
+      "setup": "withCart",
+      "steps": [
+        {
+          "op": "fill",
+          "role": "spinbutton",
+          "name": "Quantity for Kopi O Tin",
+          "value": "5"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Update",
+          "within": {
+            "role": "row",
+            "text": "Kopi O Tin"
+          }
+        },
+        {
+          "op": "fill",
+          "role": "textbox",
+          "name": "Coupon code",
+          "value": "FLAT15"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Apply coupon"
+        },
+        {
+          "op": "expectText",
+          "text": "Coupon FLAT15 applied"
+        },
+        {
+          "op": "fill",
+          "role": "spinbutton",
+          "name": "Quantity for Kopi O Tin",
+          "value": "4"
+        },
+        {
+          "op": "click",
+          "role": "button",
+          "name": "Update",
+          "within": {
+            "role": "row",
+            "text": "Kopi O Tin"
+          }
+        },
+        {
+          "op": "expectText",
+          "text": "Cart updated"
+        },
+        {
+          "op": "expectNoText",
+          "text": "Applied coupon: FLAT15"
+        }
+      ]
+    }
+  }
+}

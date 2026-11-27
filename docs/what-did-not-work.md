@@ -90,3 +90,15 @@ All v2 prompt iterations were run strictly on `tasklist` against the clean app (
 it refused to run v2 suites on held-out mutants. Opus added `--freeze <file>` to the `matrix` and `metrics` commands (default unchanged,
 test in `test/review4.test.ts`) and refroze. No matrix run had happened and the D mutants were still sealed, so no result was seen
 before the change.
+
+## v2 measurement had to be restarted three times (27 Nov 2026)
+
+No numbers were computed from any of these attempts; each was deleted unread.
+1. The first start aborted in 3 seconds: two clones of the repo with their own `node_modules` were left in `.work/`, so Playwright
+   loaded `@playwright/test` twice. The clones were removed.
+2. The second run was cut by the tool's 2-hour limit for background commands. The matrix process survived but hung at 57 of 60
+   suite/app pairs, most likely writing progress into a pipe whose reader had been killed. It was killed.
+3. The third run overlapped for 50 minutes with a v1-on-D matrix started by the leftover script from attempt 2, in the same `.work/`
+   folder. Baseline on tasklist lost 4 of 5 holdout repetitions and the completeness check refused the run; everything in that window
+   also ran under double load with 3-second timeouts. Both runs were deleted and rerun one after the other, with output to a file.
+The matrix has no lock against concurrent runs. Documented here rather than changed, because `src/` is frozen for v2.
