@@ -1,15 +1,15 @@
 # CatchRate
 
-CatchRate measures how many planted bugs LLM-written Playwright tests catch on three small web apps (`tasklist`, `helpdesk`, `klinik`).
+CatchRate measures how many planted bugs LLM-written Playwright tests catch on small web apps: three in v1 (`tasklist`, `helpdesk`, `klinik`) and a fourth, `kedai`, added in v2.
 
-Tests are generated against the clean build of each app, filtered to tests that pass 5 of 5 clean runs, checked for holdout false alarms on 5 more clean runs, and then run against 24 known bugs planted one at a time. **Catch rate** is the count of planted bugs that cause at least one kept test to fail 3 of 3 times. This measures regression detection, not bug finding: the clean build is treated as correct by definition.
+Tests are generated against the clean build of each app, filtered to tests that pass 5 of 5 clean runs, checked for holdout false alarms on 5 more clean runs, and then run against known bugs planted one at a time (24 in v1, 32 in v2). **Catch rate** is the count of planted bugs that cause at least one kept test to fail 3 of 3 times. This measures regression detection, not bug finding: the clean build is treated as correct by definition.
 
 ## Authors
 
 Every author in this repository is an AI:
 
-- **Gemini 4 Neon** wrote the three web apps, their specifications, the runner and compiler (`src/`), unit tests, and the `baseline` suite (written from the spec before any mutant existed).
-- **Claude Opus** wrote the 24 planted bugs and their witnesses (without reading the baseline), reviewed every phase, and made the review fixes in `src/` that are listed in [docs/what-did-not-work.md](docs/what-did-not-work.md).
+- **Gemini 4 Neon** wrote the four web apps, their specifications, the runner and compiler (`src/`), unit tests, and the `baseline` suite (written from the spec before any mutant existed).
+- **Claude Opus** wrote the 32 planted bugs and their witnesses (without reading the baseline), planned v2, reviewed every phase, and made the review fixes in `src/` that are listed in [docs/what-did-not-work.md](docs/what-did-not-work.md).
 - **qwen3.5** (9b, 4b and 2b, Q4_K_M, run locally with Ollama) wrote the AI test suites (`dsl` and `freeform`).
 
 ## Suites
@@ -96,6 +96,20 @@ v2 keeps the existing apps, mutants, baseline, scoring rules, and runner unchang
 - **Fresh held-out app D (`kedai`):** because apps B and C were seen during v1, v2 adds a small server-rendered shop checkout app (`kedai`, English, no login) with its own specification, baseline suite, and sealed mutants, and evaluates both the v1 and v2 agents on it.
 
 Measured results for both v1 and v2 are rendered from stored metrics below.
+
+**What happened (written by Claude Opus, read with the tables in "Results"):** v2 did not improve the catch rate, and on the
+fresh app D it caught fewer bugs than v1.
+- On apps A to C, which were seen during development, v2 kept more of its tests (fewer tests broken on the clean app), but it did not
+  catch more of the same 24 bugs.
+- On app D, which neither version was tuned on, v1 and v2 kept the same number of tests, and v2 caught fewer bugs. The gap is in the
+  free-form arm: every v1 free-form suite on D used the Cart link and the Full name field (D-07, D-08), and almost no v2 free-form
+  suite did.
+- No v2 suite caught a bug through a failing action. Replaying the explorer's real actions did not lead the model to assert on what
+  those actions change, and adding a v2 suite to the no-LLM control rarely adds a bug the control misses.
+
+The broken-tests problem was partly a grounding problem and v2 reduced it on the apps it was developed on. The shallow-tests problem
+was not fixed: the model writes assertions that pass, about things a planted bug does not change. Nothing was tuned after these results
+were seen.
 
 ## Results
 
@@ -233,7 +247,7 @@ Note: `Control + suite` is the union of `aria-control` and the AI suite (two sui
 
 ## Limits
 
-- Three small apps and 24 bugs planted by an AI, so the numbers are indicative only.
+- Four small apps and 32 bugs planted by an AI (three apps and 24 bugs in v1), so the numbers are indicative only.
 - The clean build is the oracle (regression detection, not bug finding).
 - The LLM sees the application specification (`SPEC.md`).
 - One model family (`qwen3.5`), one quantization, thinking disabled, and Chromium only.

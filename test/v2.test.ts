@@ -760,8 +760,9 @@ test('v1 metrics recompute byte-identically for suites, cells, and versusBaselin
       const author = JSON.parse(fs.readFileSync(frozenPath, 'utf8')).author as string;
       return { id: 'baseline', arm: 'baseline', author, model: null, modelDigest: null, repair: false, seed: null };
     }
+    // v1 inputs come from tag v1: v2 later added app D to the shared control manifests.
     return JSON.parse(
-      fs.readFileSync(path.join(ROOT, 'suites', 'generated', id, 'manifest.json'), 'utf8'),
+      execFileSync('git', ['show', `v1:suites/generated/${id}/manifest.json`], { cwd: ROOT, encoding: 'utf8' }),
     ) as SuiteManifest;
   });
 
