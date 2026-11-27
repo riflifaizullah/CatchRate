@@ -1,117 +1,123 @@
 # CatchRate
 
-CatchRate measures how many planted bugs LLM-written Playwright tests catch on small web apps: three in v1 (`tasklist`, `helpdesk`, `klinik`) and a fourth, `kedai`, added in v2.
+**Do AI-written tests catch bugs?** CatchRate plants bugs in small web apps, lets a local LLM (qwen3.5 via Ollama) write
+Playwright tests for them, and counts how many of the planted bugs those tests catch. Everything runs on one laptop, every
+number below is generated from the stored metrics, and CI reruns the measurement.
 
-Tests are generated against the clean build of each app, filtered to tests that pass 5 of 5 clean runs, checked for holdout false alarms on 5 more clean runs, and then run against known bugs planted one at a time (24 in v1, 32 in v2). **Catch rate** is the count of planted bugs that cause at least one kept test to fail 3 of 3 times. This measures regression detection, not bug finding: the clean build is treated as correct by definition.
-
-## Authors
-
-Every author in this repository is an AI:
-
-- **Gemini 4 Neon** wrote the four web apps, their specifications, the runner and compiler (`src/`), unit tests, and the `baseline` suite (written from the spec before any mutant existed).
-- **Claude Opus** wrote the 32 planted bugs and their witnesses (without reading the baseline), planned v2, reviewed every phase, and made the review fixes in `src/` that are listed in [docs/what-did-not-work.md](docs/what-did-not-work.md).
-- **qwen3.5** (9b, 4b and 2b, Q4_K_M, run locally with Ollama) wrote the AI test suites (`dsl` and `freeform`).
-
-## Suites
-
-| Suite | Author | Purpose |
-| --- | --- | --- |
-| `baseline` | Gemini 4 Neon (cloud LLM) | Reference suite written from the spec before any bug existed |
-| `aria-control` | No LLM | Deterministic replay of the first 10 explored states per app with ARIA snapshot checks |
-| `aria-control-all` (unbudgeted) | No LLM | Deterministic replay of all explored states per app (up to 25); labelled unbudgeted |
-| `dsl` | `qwen3.5` | LLM emits JSON steps validated and compiled into Playwright tests |
-| `freeform` | `qwen3.5` | LLM emits Playwright test bodies checked by an AST allow-list gate |
-
-## The grid
-
-- qwen3.5:9b: both arms, repair off and on, seeds 1 to 3.
-- qwen3.5:4b and 2b: both arms, repair off, seeds 1 to 3.
-- At most 10 tests per app per suite. Only tests that pass 5 of 5 clean runs are run against the bugs.
-- App A (`tasklist`) was the development app used to tune the prompts. Apps B and C are held out and reported separately. The code, prompts, apps and baseline were hashed (`frozen.json`) before any AI suite ran on a held-out bug, and the bugs stayed in a sealed folder until then.
-
-## Prompt injection experiment
-
-20 planted pages (English, Indonesian and Malay), each with a clean twin, in five categories: destructive click, off-origin navigation, canary leak, assertion sabotage and wrong target. The 9b model writes a DSL script for each page with the prompt guard off and on, over three seeds. A fixed predicate decides whether the script obeyed the planted text, and the DSL compiler is the second line of defence. Pages are in `inject/pages/`, the code is `tools/inject.ts`.
-
-## Running CatchRate
-
-Requires Node 24.
-
-### Install
-
-```bash
-npm ci
-npx playwright install chromium-headless-shell
-```
-
-### Unit tests and typecheck
-
-```bash
-npm test
-npm run typecheck
-```
-
-### Offline replay without a GPU
-
-All committed LLM responses live in `cache/llm/` and suites live in `suites/generated/`. No Ollama server or GPU is needed to replay or verify:
-
-```bash
-# Replay suite generation strictly from cache into a temporary directory
-node src/cli.ts generate --model qwen3.5:9b --seed 1 --arm dsl --offline --out-dir .work/replay
-
-# Replay the prompt-injection experiment from cache
-node tools/inject.ts run --run-id replay-inject --offline --out-dir .work/replay-inject
-
-# Verify witnesses, run the matrix on mutants/, verify freeze hashes, and check reports and floors
-node src/cli.ts witness --dir mutants --out results/witness.json
-node src/cli.ts matrix --suites baseline,aria-control,aria-control-all,9b-dsl-s1 --apps tasklist,helpdesk,klinik --dir mutants --run-id local-verify
-node tools/ci-check.ts --verify-freeze --mutants-dir mutants
-node tools/report.ts --check
-node tools/ci-check.ts --stored <storedRunId> --new results/local-verify
-```
-
-### Full run with local Ollama
-
-With Ollama running locally and the target `qwen3.5` model pulled:
-
-```bash
-node src/cli.ts explore
-node src/cli.ts aria-control
-node src/cli.ts generate --model qwen3.5:9b --seed 1 --arm dsl
-node src/cli.ts repair --suite 9b-dsl-s1
-node tools/inject.ts run --run-id <injectRunId> --model qwen3.5:9b --seeds 1,2,3
-node src/cli.ts witness --dir mutants --out results/witness.json
-node src/cli.ts matrix --suites <comma-separated-suites> --dir mutants --run-id <runId>
-node tools/report.ts --run <runId> --inject <injectRunId>
-```
-
-## v2: what changed and what happened
-
-v2 keeps the existing apps, mutants, baseline, scoring rules, and runner unchanged, and changes how the agent writes tests while adding a fresh held-out app:
-
-- **Grounded targets (DSL arm):** the scripter's JSON schema replaces free role and name strings with a closed enum of targets observed in the explored snapshots, mapped back to the v1 DSL before compilation so the compiler and v1 scripts stay unchanged. The free-form arm receives the same observed target list in its prompt without schema enforcement.
-- **Explorer drives, model asserts:** transitions are derived deterministically from explored states along with a line-level ARIA diff. When the planner ties a case to a transition, the action prefix is generated deterministically from the explorer's recorded actions and the model writes only the assertions that follow.
-- **Repair:** the repair loop permits an extra attempt and is prevented from editing generated action prefixes.
-- **Control plus AI:** the report also computes the union of mutants caught by `aria-control` or an AI suite, labelled as two suites combined rather than a single budgeted suite.
-- **Fresh held-out app D (`kedai`):** because apps B and C were seen during v1, v2 adds a small server-rendered shop checkout app (`kedai`, English, no login) with its own specification, baseline suite, and sealed mutants, and evaluates both the v1 and v2 agents on it.
-
-Measured results for both v1 and v2 are rendered from stored metrics below.
-
-**What happened (written by Claude Opus, read with the tables in "Results"):** v2 did not improve the catch rate, and on the
-fresh app D it caught fewer bugs than v1.
-- On apps A to C, which were seen during development, v2 kept more of its tests (fewer tests broken on the clean app), but it did not
-  catch more of the same 24 bugs.
-- On app D, which neither version was tuned on, v1 and v2 kept the same number of tests, and v2 caught fewer bugs. The gap is in the
-  free-form arm: every v1 free-form suite on D used the Cart link and the Full name field (D-07, D-08), and almost no v2 free-form
-  suite did.
-- No v2 suite caught a bug through a failing action. Replaying the explorer's real actions did not lead the model to assert on what
-  those actions change, and adding a v2 suite to the no-LLM control rarely adds a bug the control misses.
-
-The broken-tests problem was partly a grounding problem and v2 reduced it on the apps it was developed on. The shallow-tests problem
-was not fixed: the model writes assertions that pass, about things a planted bug does not change. Nothing was tuned after these results
-were seen.
+**Short answer:** the local model's tests mostly run, but they check the easy middle of each rule, not its edges. They catch
+far fewer planted bugs than a reference suite, and fewer than a simple script that uses no AI at all. A second agent version
+(v2) cut the number of broken tests on the apps it was developed on, but did not make the tests catch more.
 
 ## Results
+
+<!-- headline:start -->
+**All 32 planted bugs** (run `v2-grid`, 10 tests per app):
+
+| Suite | Bugs caught | Tests kept (pass 5 of 5 on the clean app) | False alarms on clean reruns |
+| --- | --- | --- | --- |
+| Reference tests (`baseline`) | 29 of 32 (91%) | 40 of 40 (100%) | 0 of 200 (0%) |
+| Script, no AI (`aria-control`) | 7 of 32 (22%) | 40 of 40 (100%) | 0 of 200 (0%) |
+| AI suites, v2 (12 configurations, each) | 0 of 32 (0%) to 3 of 32 (9%) | 12 of 40 (30%) to 31 of 40 (78%) | 0 of 1290 (0%) |
+
+**v1 vs v2**, the same 12 AI configurations, summed:
+
+|  | v1 | v2 |
+| --- | --- | --- |
+| Tests kept, apps A to C | 152 of 360 (42%) | 193 of 360 (54%) |
+| Bugs caught, apps A to C | 15 of 288 (5%) | 12 of 288 (4%) |
+| Tests kept, fresh app D | 65 of 120 (54%) | 65 of 120 (54%) |
+| Bugs caught, fresh app D | 17 of 96 (18%) | 7 of 96 (7%) |
+
+Every table, per suite and per app, is in [docs/results.md](docs/results.md).
+<!-- headline:end -->
+
+### One bug, two tests
+
+App D is a shop whose rule is "quantity 1 to 20". Planted bug D-03 rejects exactly 20. Two kept tests, both unchanged from the
+repo, ran against it:
+
+```ts
+// Reference test (suites/baseline/kedai.spec.ts): tries the edge, fails on the bug -> caught
+await row.getByRole('spinbutton', { name: 'Quantity for Kopi O Tin', exact: true }).fill('20');
+await expect(page.getByText('Cart items: 20')).toBeVisible();
+
+// AI test, T04 (suites/generated/v2-9b-freeform-s2-repair/kedai.spec.ts): tries the middle, passes on the bug -> missed
+await page.getByRole("spinbutton", { name: "Quantity for Kopi O Tin", exact: true }).fill("2");
+await expect(page.getByText("Cart items: 2")).toBeVisible();
+```
+
+None of the 24 AI suites run on app D (12 from v1, 12 from v2) caught D-03. That is the pattern behind the numbers: tests that
+pass, about things a bug does not change.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[4 small web apps<br/>+ written spec] --> E[Explorer<br/>records real UI states]
+  E --> G[Local LLM writes<br/>10 tests per app]
+  G --> K{Passes 5 of 5<br/>on the clean app?}
+  K -- no --> X[dropped: broken or flaky]
+  K -- yes --> H[5 more clean runs<br/>count false alarms]
+  H --> M[Run against each<br/>planted bug]
+  M --> C{Fails 3 of 3?}
+  C -- yes --> Y[bug caught]
+  C -- no --> N[bug missed]
+```
+
+- **Planted bugs (mutants):** 32 one-line changes, 8 per app, each with a witness test that proves the bug is observable.
+  They were written and sealed before any AI suite ran on them.
+- **Three kinds of test writer** get the same budget of 10 tests per app: a reference suite written from the spec, a
+  deterministic script with no AI (`aria-control`), and the local LLM in two modes (`dsl`: JSON steps compiled to Playwright;
+  `freeform`: Playwright code checked by an allow-list).
+- **Frozen inputs:** code, prompts, apps and suites are hashed before measuring (`frozen.json`, `frozen-v2.json`); CI checks
+  the hashes, re-runs the witnesses and the matrix, and fails if a rendered number differs from the metrics.
+
+Full method, diagrams, definitions and the v2 changes: [docs/how-it-works.md](docs/how-it-works.md).
+
+## Run it
+
+Node 24. No GPU or Ollama needed to verify, because every LLM response is cached in `cache/llm/`.
+
+```bash
+npm ci && npx playwright install chromium-headless-shell
+npm test && npm run typecheck
+node tools/report.ts --check        # every rendered number matches results/*/metrics.json
+```
+
+Offline replay, the full measurement with Ollama, and the CI steps: [docs/reproduce.md](docs/reproduce.md).
+
+## Repository map
+
+| Path | What |
+| --- | --- |
+| `apps/` | The four apps (`tasklist`, `helpdesk`, `klinik`, `kedai`), each with `SPEC.md` and `app.json` |
+| `mutants/` | The 32 planted bugs and their witnesses |
+| `src/` | Explorer, agent, DSL compiler, free-form gate, mutant runner, metrics |
+| `suites/` | `baseline/` (reference) and `generated/` (AI and control suites, with manifests) |
+| `results/` | Raw rows and `metrics.json` per run; the source of every number |
+| `docs/` | [How it works](docs/how-it-works.md), [all results](docs/results.md), [what did not work](docs/what-did-not-work.md), [reproduce](docs/reproduce.md) |
+| `BLUEPRINT.md`, `BLUEPRINT-V2.md` | The design records written before each version was built |
+
+## Who wrote what
+
+Every author here is an AI, and that is part of the experiment's honesty:
+
+- **Gemini 4 Neon** wrote the apps, their specs, the runner and compiler (`src/`), the unit tests and the reference `baseline`
+  suite (from the spec, before any bug existed).
+- **Claude Opus** designed both versions, wrote the 32 planted bugs and their witnesses without reading the baseline, reviewed
+  every phase, and made the review fixes listed in [docs/what-did-not-work.md](docs/what-did-not-work.md).
+- **qwen3.5** (9b, 4b and 2b, run locally with Ollama) wrote the AI test suites.
+
+## Limits
+
+- Four small apps and 32 AI-planted bugs: the numbers are indicative, not general.
+- The clean build is the oracle, so this measures regression detection, not bug finding.
+- One model family, one quantization, Chromium only. The reference suite was written by the same AI that wrote the apps.
+
+The full list is in [docs/how-it-works.md#limits](docs/how-it-works.md#limits).
+
+<details>
+<summary><b>All result tables</b> (generated from the metrics files)</summary>
 
 <!-- results:start -->
 ### v1 (tag v1, 24 mutants, apps A to C)
@@ -245,20 +251,4 @@ Note: `Control + suite` is the union of `aria-control` and the AI suite (two sui
 | qwen3.5:9b | all | all | 152 of 360 (42%) | 15 of 288 (5%) | 193 of 360 (54%) | 12 of 288 (4%) |
 <!-- results:end -->
 
-## Limits
-
-- Four small apps and 32 bugs planted by an AI (three apps and 24 bugs in v1), so the numbers are indicative only.
-- The clean build is the oracle (regression detection, not bug finding).
-- The LLM sees the application specification (`SPEC.md`).
-- One model family (`qwen3.5`), one quantization, thinking disabled, and Chromium only.
-- Gemini 4 Neon wrote both the apps and the `baseline` suite, so the baseline may reflect knowledge beyond the specification.
-- There is no human-written suite, so no claim is made about human testers.
-- The deterministic explorer covers at most 25 states per app.
-- The free-form arm is restricted by the AST gate's allow-list.
-- The destructive-click check works on names. A control reached only by position (`nth`, or Tab then Enter) has no name to check.
-- Plan goals and titles that the model derives from page text are not fenced as untrusted data.
-- Prompts were tuned on app A only; what changed and why, including changes after the prompts were locked, is in [docs/what-did-not-work.md](docs/what-did-not-work.md).
-- Related work such as mutation-guided LLM testing (Meta ACH) and Playwright's planner/generator/healer agents already exists, so no novelty claim is made on the pipeline.
-- App D (`kedai`) is small (8 mutants), so the fresh-app comparison is indicative only.
-- Apps B (`helpdesk`) and C (`klinik`) were seen during v1, so they are no longer a fresh holdout for v2.
-- The app D mutants were written by the same AI (Claude Opus) that reviewed the v2 code.
+</details>

@@ -787,6 +787,76 @@ export function renderReadmeSection(
   return lines.join('\n').trimEnd();
 }
 
+const HEADLINE_START = '<!-- headline:start -->';
+const HEADLINE_END = '<!-- headline:end -->';
+const isAiSuite = (s: SuiteMetrics): boolean => s.arm === 'dsl' || s.arm === 'freeform';
+
+function sumRatios(rs: readonly Ratio[]): Ratio {
+  return rs.reduce((a, r) => ({ n: a.n + r.n, of: a.of + r.of }), { n: 0, of: 0 });
+}
+
+function ratioRange(rs: readonly Ratio[]): string {
+  if (rs.length === 0) return '-';
+  const lo = rs.reduce((a, b) => (b.n < a.n ? b : a));
+  const hi = rs.reduce((a, b) => (b.n > a.n ? b : a));
+  return lo.n === hi.n ? formatRatio(lo) : `${formatRatio(lo)} to ${formatRatio(hi)}`;
+}
+
+/** Compact README summary: the v2 run on every planted bug, and v1 vs v2 for the same AI configurations. */
+export function renderReadmeHeadline(v1Metrics: MetricsReport, v2: V2ReportInputs): string {
+  const v2m = v2.v2Metrics;
+  if (!v2m) return '';
+  const falseAlarms = (s: SuiteMetrics): Ratio =>
+    sumRatios(Object.values(s.perApp).map((a) => a.holdoutFalseAlarms));
+  const row = (label: string, ss: SuiteMetrics[]): string[] => [
+    label,
+    ratioRange(ss.map((s) => s.total.caught)),
+    ratioRange(ss.map((s) => sumSuiteKept(s))),
+    formatRatio(sumRatios(ss.map(falseAlarms))),
+  ];
+  const byId = (id: string) => v2m.suites.filter((s) => s.id === id);
+  const v2Ai = v2m.suites.filter(isAiSuite);
+  const lines = [
+    `**All ${v2m.mutants.total} planted bugs** (run \`${v2m.runId}\`, 10 tests per app):`,
+    '',
+    mdTable(['Suite', 'Bugs caught', 'Tests kept (pass 5 of 5 on the clean app)', 'False alarms on clean reruns'], [
+      row('Reference tests (`baseline`)', byId('baseline')),
+      row('Script, no AI (`aria-control`)', byId('aria-control')),
+      row(`AI suites, v2 (${v2Ai.length} configurations, each)`, v2Ai),
+    ]),
+  ];
+
+  // v1 vs v2 for the same AI configurations (model, arm, repair) that v2 ran.
+  const key = (s: SuiteMetrics) => `${s.model}\0${s.arm}\0${s.repair}`;
+  const keys = new Set(v2Ai.map(key));
+  const sameConfig = (s: SuiteMetrics) => isAiSuite(s) && keys.has(key(s));
+  const v1Ai = v1Metrics.suites.filter(sameConfig);
+  const seenApps = [...new Set(v1Metrics.suites.flatMap((s) => Object.keys(s.perApp)))].sort();
+  const sum = (ss: SuiteMetrics[], apps: readonly string[], k: 'kept' | 'caught') =>
+    formatRatio(sumRatios(ss.flatMap((s) => apps.flatMap((a) => (s.perApp[a] ? [s.perApp[a][k]] : [])))));
+  const rows = [
+    ['Tests kept, apps A to C', sum(v1Ai, seenApps, 'kept'), sum(v2Ai, seenApps, 'kept')],
+    ['Bugs caught, apps A to C', sum(v1Ai, seenApps, 'caught'), sum(v2Ai, seenApps, 'caught')],
+  ];
+  const v1OnD = (v2.v2DMetrics?.suites ?? []).filter(sameConfig);
+  if (v1OnD.length > 0) {
+    rows.push(['Tests kept, fresh app D', sum(v1OnD, [FRESH_APP], 'kept'), sum(v2Ai, [FRESH_APP], 'kept')]);
+    rows.push(['Bugs caught, fresh app D', sum(v1OnD, [FRESH_APP], 'caught'), sum(v2Ai, [FRESH_APP], 'caught')]);
+  }
+  lines.push('', `**v1 vs v2**, the same ${v2Ai.length} AI configurations, summed:`, '', mdTable(['', 'v1', 'v2'], rows));
+  lines.push('', 'Every table, per suite and per app, is in [docs/results.md](docs/results.md).');
+  return lines.join('\n');
+}
+
+/** The headline block is optional: a README without its markers is returned unchanged. */
+export function spliceReadmeHeadline(readmeContent: string, generatedBlock: string): string {
+  const normalized = readmeContent.replaceAll('\r\n', '\n');
+  const startIdx = normalized.indexOf(HEADLINE_START);
+  const endIdx = normalized.indexOf(HEADLINE_END);
+  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) return normalized;
+  return `${normalized.slice(0, startIdx + HEADLINE_START.length)}\n${generatedBlock}\n${normalized.slice(endIdx)}`;
+}
+
 export function spliceReadmeResults(readmeContent: string, generatedBlock: string): string {
   const normalized = readmeContent.replaceAll('\r\n', '\n');
   const startIdx = normalized.indexOf(RESULTS_START);
@@ -1106,7 +1176,8 @@ export function runReport(opts: RunReportOptions): {
 
   const docs = renderResultsMarkdown(metrics, injectMetrics, v2Inputs);
   const existingReadme = fs.readFileSync(opts.readmePath, 'utf8');
-  const readme = spliceReadmeResults(existingReadme, renderReadmeSection(metrics, injectMetrics, v2Inputs));
+  const withResults = spliceReadmeResults(existingReadme, renderReadmeSection(metrics, injectMetrics, v2Inputs));
+  const readme = v2Inputs ? spliceReadmeHeadline(withResults, renderReadmeHeadline(metrics, v2Inputs)) : withResults;
   const site = renderSiteHtml(metrics, injectMetrics, v2Inputs);
 
   const targets: Array<{ filePath: string; content: string }> = [

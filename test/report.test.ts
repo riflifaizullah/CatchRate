@@ -663,3 +663,52 @@ test('report --check fails when a v2 number in README is edited', () => {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test('README headline block: compact generated summary between headline markers, checked like the results block', () => {
+  const tmp = makeTempDir('report-headline');
+  try {
+    const { v1, v2Grid, v2V1OnKedai } = buildSyntheticV2Fixtures();
+    const v1Path = path.join(tmp, 'v1.json');
+    const v2Path = path.join(tmp, 'v2.json');
+    const v2DPath = path.join(tmp, 'v2d.json');
+    fs.writeFileSync(v1Path, JSON.stringify(v1), 'utf8');
+    fs.writeFileSync(v2Path, JSON.stringify(v2Grid), 'utf8');
+    fs.writeFileSync(v2DPath, JSON.stringify(v2V1OnKedai), 'utf8');
+    const readmePath = path.join(tmp, 'README.md');
+    const before = '# Sample\n\nIntro.\n\n<!-- headline:start -->\n';
+    const middle = '\n<!-- headline:end -->\n\nMiddle text.\n\n<!-- results:start -->\nold\n<!-- results:end -->\n';
+    fs.writeFileSync(readmePath, `${before}placeholder${middle}`, 'utf8');
+    const opts = {
+      metricsPath: v1Path, injectMetricsPath: SYNTH_INJECT, v2MetricsPath: v2Path, v2DMetricsPath: v2DPath,
+      docsOutPath: path.join(tmp, 'docs', 'results.md'), readmePath, siteOutPath: path.join(tmp, 'site', 'index.html'),
+    };
+    assert.equal(runReport({ ...opts, check: false }).ok, true);
+    const md = fs.readFileSync(readmePath, 'utf8');
+    const s = md.indexOf('<!-- headline:start -->') + '<!-- headline:start -->'.length;
+    const e = md.indexOf('<!-- headline:end -->');
+    const block = md.slice(s, e);
+
+    // Text outside the markers is untouched.
+    assert.equal(md.slice(0, s), before.trimEnd());
+    assert.ok(md.slice(e).startsWith('<!-- headline:end -->\n\nMiddle text.'));
+    assertNoBarePercentages(block);
+
+    // Expected values computed here from the fixtures, independently of report.ts.
+    const v2s = v2Grid.suites as Array<{ id: string; arm: string; total: { caught: { n: number; of: number } } }>;
+    const baseline = v2s.find((x) => x.id === 'baseline')!;
+    assert.ok(block.includes(formatRatio(baseline.total.caught)), 'baseline caught on all bugs');
+    const ai = v2s.filter((x) => x.arm === 'dsl' || x.arm === 'freeform').map((x) => x.total.caught);
+    const lo = ai.reduce((a, b) => (b.n < a.n ? b : a));
+    const hi = ai.reduce((a, b) => (b.n > a.n ? b : a));
+    const range = lo.n === hi.n ? formatRatio(lo) : `${formatRatio(lo)} to ${formatRatio(hi)}`;
+    assert.ok(block.includes(range), `AI suites range ${range}`);
+    assert.ok(block.includes('docs/results.md'), 'links to the full tables');
+
+    // --check passes untouched and fails when a headline number is edited.
+    assert.equal(runReport({ ...opts, check: true }).ok, true);
+    fs.writeFileSync(readmePath, md.replace(formatRatio(baseline.total.caught), '99 of 99 (100%)'), 'utf8');
+    assert.equal(runReport({ ...opts, check: true }).ok, false);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
