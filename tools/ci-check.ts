@@ -8,6 +8,7 @@ const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 
 export interface FloorsConfig {
   storedRunId: string;
+  v1RunId?: string;
   injectRunId?: string;
   tolerance: {
     maxCaughtDrop: number;
@@ -33,6 +34,7 @@ export function loadFloors(floorsPath = path.join(ROOT_DIR, 'results', 'floors.j
   const parsed = JSON.parse(fs.readFileSync(floorsPath, 'utf8')) as FloorsConfig;
   return {
     storedRunId: parsed.storedRunId,
+    ...(parsed.v1RunId ? { v1RunId: parsed.v1RunId } : {}),
     ...(parsed.injectRunId ? { injectRunId: parsed.injectRunId } : {}),
     tolerance: {
       maxCaughtDrop: parsed.tolerance?.maxCaughtDrop ?? DEFAULT_TOLERANCE.maxCaughtDrop,

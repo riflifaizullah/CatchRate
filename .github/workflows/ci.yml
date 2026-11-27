@@ -35,16 +35,16 @@ jobs:
       - name: Verify witnesses on mutants/
         run: node src/cli.ts witness --dir mutants --out results/witness.json
 
-      - name: Run matrix (baseline, aria-control, aria-control-all, all committed 9b-dsl-* suites; no Ollama, no GPU)
+      - name: Run matrix (baseline, aria-control, aria-control-all, all committed v2-9b-dsl-* suites; no Ollama, no GPU)
         env:
           CI_RUN_ID: ci-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
-          SUITES=$(node -e "import fs from 'node:fs'; const dsl = fs.readdirSync('suites/generated').filter((d) => d.startsWith('9b-dsl-') && fs.existsSync('suites/generated/' + d + '/manifest.json')).sort(); console.log(['baseline', 'aria-control', 'aria-control-all', ...dsl].join(','));")
+          SUITES=$(node -e "import fs from 'node:fs'; const dsl = fs.readdirSync('suites/generated').filter((d) => d.startsWith('v2-9b-dsl-') && fs.existsSync('suites/generated/' + d + '/manifest.json')).sort(); console.log(['baseline', 'aria-control', 'aria-control-all', ...dsl].join(','));")
           echo "Running suites: $SUITES -> results/$CI_RUN_ID"
-          node src/cli.ts matrix --suites "$SUITES" --apps tasklist,helpdesk,klinik --dir mutants --run-id "$CI_RUN_ID"
+          node src/cli.ts matrix --suites "$SUITES" --apps tasklist,helpdesk,klinik,kedai --dir mutants --freeze frozen-v2.json --run-id "$CI_RUN_ID"
 
       - name: Verify frozen hashes
-        run: node tools/ci-check.ts --verify-freeze --mutants-dir mutants
+        run: node tools/ci-check.ts --verify-freeze --freeze frozen-v2.json --mutants-dir mutants
 
       - name: Check rendered reports match stored metrics
         run: node tools/report.ts --check

@@ -7,6 +7,16 @@ import type { InjectMetrics } from './inject.ts';
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const RESULTS_START = '<!-- results:start -->';
 const RESULTS_END = '<!-- results:end -->';
+const V1_HEADING = 'v1 (tag v1, 24 mutants, apps A to C)';
+const V2_HEADING = 'v2 (32 mutants, apps A to D)';
+const DEFAULT_V2_RUN = 'v2-grid';
+const DEFAULT_V2_D_RUN = 'v2-v1-on-kedai';
+const FRESH_APP = 'kedai';
+
+export interface V2ReportInputs {
+  v2Metrics?: MetricsReport | null;
+  v2DMetrics?: MetricsReport | null;
+}
 
 export function formatRatio(r: Ratio): string {
   const pct = r.of === 0 ? 0 : Math.round((r.n / r.of) * 100);
@@ -60,6 +70,37 @@ function suiteAssertionAndAction(suite: SuiteMetrics): {
   };
 }
 
+function sumSuiteKept(suite: SuiteMetrics, apps?: readonly string[]): Ratio {
+  const appList = apps ?? Object.keys(suite.perApp).sort();
+  let n = 0;
+  let of = 0;
+  for (const app of appList) {
+    const entry = suite.perApp[app];
+    if (entry) {
+      n += entry.kept.n;
+      of += entry.kept.of;
+    }
+  }
+  return { n, of };
+}
+
+function sumSuiteCaught(suite: SuiteMetrics, apps: readonly string[]): Ratio {
+  let n = 0;
+  let of = 0;
+  for (const app of apps) {
+    const entry = suite.perApp[app];
+    if (entry) {
+      n += entry.caught.n;
+      of += entry.caught.of;
+    }
+  }
+  return { n, of };
+}
+
+function addRatio(acc: Ratio, r: Ratio): Ratio {
+  return { n: acc.n + r.n, of: acc.of + r.of };
+}
+
 function mdTable(headers: readonly string[], rows: readonly (readonly string[])[]): string {
   const sep = headers.map(() => '---');
   const lines = [
@@ -94,6 +135,256 @@ function buildCaughtRows(suites: readonly SuiteMetrics[]): string[][] {
       formatRatio(action),
     ];
   });
+}
+
+function buildV2CaughtTableData(v2Metrics: MetricsReport): { headers: string[]; rows: string[][] } {
+  const suites = sortSuites(v2Metrics.suites);
+  const unionBySuite = new Map((v2Metrics.unionWithControl ?? []).map((u) => [u.suite, u.total.caught]));
+  const headers = [
+    'Suite',
+    'Arm',
+    'Repair',
+    'Seed',
+    'Dev (A)',
+    'Seen held-out (B+C)',
+    'Fresh held-out (D)',
+    'Total',
+    'Kept tests',
+    'Action catches',
+    'Control + suite',
+  ];
+  const rows = suites.map((s) => {
+    const { action } = suiteAssertionAndAction(s);
+    const keptSum = sumSuiteKept(s);
+    const unionRatio = unionBySuite.get(s.id);
+    return [
+      suiteDisplayName(s.id),
+      s.arm,
+      s.arm === 'dsl' || s.arm === 'freeform' ? (s.repair ? 'on' : 'off') : '-',
+      s.seed === null ? '-' : String(s.seed),
+      formatRatio(s.dev.caught),
+      formatRatio(s.heldOut.caught),
+      s.fresh ? formatRatio(s.fresh.caught) : '-',
+      formatRatio(s.total.caught),
+      formatRatio(keptSum),
+      formatRatio(action),
+      unionRatio ? formatRatio(unionRatio) : '-',
+    ];
+  });
+  return { headers, rows };
+}
+
+function buildV1VsV2OnAppDTableData(
+  v2DMetrics: MetricsReport,
+  v2Metrics: MetricsReport,
+): { headers: string[]; rows: string[][] } {
+  const headers = ['Arm', 'Repair', 'Seed', 'v1 Kept (D)', 'v1 Caught (D)', 'v2 Kept (D)', 'v2 Caught (D)'];
+  const rows: string[][] = [];
+
+  const v1ById = new Map(v2DMetrics.suites.map((s) => [s.id, s]));
+  const v2ById = new Map(v2Metrics.suites.map((s) => [s.id, s]));
+
+  for (const refId of ['baseline', 'aria-control', 'aria-control-all']) {
+    const s1 = v1ById.get(refId)?.perApp[FRESH_APP];
+    const s2 = v2ById.get(refId)?.perApp[FRESH_APP];
+    if (s1 || s2) {
+      rows.push([
+        suiteDisplayName(refId),
+        '-',
+        '-',
+        s1 ? formatRatio(s1.kept) : '-',
+        s1 ? formatRatio(s1.caught) : '-',
+        s2 ? formatRatio(s2.kept) : '-',
+        s2 ? formatRatio(s2.caught) : '-',
+      ]);
+    }
+  }
+
+  const v1Ai = new Map<string, SuiteMetrics>();
+  const v2Ai = new Map<string, SuiteMetrics>();
+  const armRepairSet = new Set<string>();
+  const seedsByArmRepair = new Map<string, Set<number>>();
+
+  for (const s of v2DMetrics.suites) {
+    if ((s.arm === 'dsl' || s.arm === 'freeform') && s.seed !== null && s.perApp[FRESH_APP]) {
+      const arKey = `${s.arm}\0${s.repair ? '1' : '0'}`;
+      armRepairSet.add(arKey);
+      const seedSet = seedsByArmRepair.get(arKey) ?? new Set<number>();
+      seedSet.add(s.seed);
+      seedsByArmRepair.set(arKey, seedSet);
+      v1Ai.set(`${arKey}\0${s.seed}`, s);
+    }
+  }
+  for (const s of v2Metrics.suites) {
+    if ((s.arm === 'dsl' || s.arm === 'freeform') && s.seed !== null && s.perApp[FRESH_APP]) {
+      const arKey = `${s.arm}\0${s.repair ? '1' : '0'}`;
+      armRepairSet.add(arKey);
+      const seedSet = seedsByArmRepair.get(arKey) ?? new Set<number>();
+      seedSet.add(s.seed);
+      seedsByArmRepair.set(arKey, seedSet);
+      v2Ai.set(`${arKey}\0${s.seed}`, s);
+    }
+  }
+
+  let overallV1Kept: Ratio = { n: 0, of: 0 };
+  let overallV1Caught: Ratio = { n: 0, of: 0 };
+  let overallV2Kept: Ratio = { n: 0, of: 0 };
+  let overallV2Caught: Ratio = { n: 0, of: 0 };
+
+  for (const arKey of [...armRepairSet].sort()) {
+    const [arm, repairFlag] = arKey.split('\0');
+    const repairLabel = repairFlag === '1' ? 'on' : 'off';
+    const seeds = [...(seedsByArmRepair.get(arKey) ?? new Set<number>())].sort((a, b) => a - b);
+
+    let grpV1Kept: Ratio = { n: 0, of: 0 };
+    let grpV1Caught: Ratio = { n: 0, of: 0 };
+    let grpV2Kept: Ratio = { n: 0, of: 0 };
+    let grpV2Caught: Ratio = { n: 0, of: 0 };
+
+    for (const seed of seeds) {
+      const s1 = v1Ai.get(`${arKey}\0${seed}`)?.perApp[FRESH_APP];
+      const s2 = v2Ai.get(`${arKey}\0${seed}`)?.perApp[FRESH_APP];
+      if (s1) {
+        grpV1Kept = addRatio(grpV1Kept, s1.kept);
+        grpV1Caught = addRatio(grpV1Caught, s1.caught);
+      }
+      if (s2) {
+        grpV2Kept = addRatio(grpV2Kept, s2.kept);
+        grpV2Caught = addRatio(grpV2Caught, s2.caught);
+      }
+      rows.push([
+        arm,
+        repairLabel,
+        String(seed),
+        s1 ? formatRatio(s1.kept) : '-',
+        s1 ? formatRatio(s1.caught) : '-',
+        s2 ? formatRatio(s2.kept) : '-',
+        s2 ? formatRatio(s2.caught) : '-',
+      ]);
+    }
+
+    overallV1Kept = addRatio(overallV1Kept, grpV1Kept);
+    overallV1Caught = addRatio(overallV1Caught, grpV1Caught);
+    overallV2Kept = addRatio(overallV2Kept, grpV2Kept);
+    overallV2Caught = addRatio(overallV2Caught, grpV2Caught);
+
+    rows.push([
+      arm,
+      repairLabel,
+      'combined',
+      formatRatio(grpV1Kept),
+      formatRatio(grpV1Caught),
+      formatRatio(grpV2Kept),
+      formatRatio(grpV2Caught),
+    ]);
+  }
+
+  if (armRepairSet.size > 0) {
+    rows.push([
+      'all AI',
+      'all',
+      'combined',
+      formatRatio(overallV1Kept),
+      formatRatio(overallV1Caught),
+      formatRatio(overallV2Kept),
+      formatRatio(overallV2Caught),
+    ]);
+  }
+
+  return { headers, rows };
+}
+
+function buildV1VsV2OnAbcTableData(
+  v1Metrics: MetricsReport,
+  v2Metrics: MetricsReport,
+): { headers: string[]; rows: string[][] } {
+  const headers = [
+    'Model',
+    'Arm',
+    'Repair',
+    'v1 Kept (A+B+C)',
+    'v1 Caught (A+B+C)',
+    'v2 Kept (A+B+C)',
+    'v2 Caught (A+B+C)',
+  ];
+
+  // Shared A, B, C apps from the v1 metrics report
+  const abcAppSet = new Set<string>();
+  for (const s of v1Metrics.suites) {
+    for (const app of Object.keys(s.perApp)) {
+      abcAppSet.add(app);
+    }
+  }
+  const abcApps = [...abcAppSet].sort();
+
+  // Compare only (model, arm, repair) combinations present in v2 AI suites
+  const keySet = new Set<string>();
+  const models = new Set<string>();
+  for (const s of v2Metrics.suites) {
+    if ((s.arm === 'dsl' || s.arm === 'freeform') && s.model !== null) {
+      keySet.add(`${s.model}\0${s.arm}\0${s.repair ? '1' : '0'}`);
+      models.add(s.model);
+    }
+  }
+
+  const rows: string[][] = [];
+  let allV1Kept: Ratio = { n: 0, of: 0 };
+  let allV1Caught: Ratio = { n: 0, of: 0 };
+  let allV2Kept: Ratio = { n: 0, of: 0 };
+  let allV2Caught: Ratio = { n: 0, of: 0 };
+
+  for (const key of [...keySet].sort()) {
+    const [model, arm, repairFlag] = key.split('\0');
+    const repair = repairFlag === '1';
+
+    let v1Kept: Ratio = { n: 0, of: 0 };
+    let v1Caught: Ratio = { n: 0, of: 0 };
+    for (const s of v1Metrics.suites) {
+      if (s.model === model && s.arm === arm && s.repair === repair) {
+        v1Kept = addRatio(v1Kept, sumSuiteKept(s, abcApps));
+        v1Caught = addRatio(v1Caught, sumSuiteCaught(s, abcApps));
+      }
+    }
+
+    let v2Kept: Ratio = { n: 0, of: 0 };
+    let v2Caught: Ratio = { n: 0, of: 0 };
+    for (const s of v2Metrics.suites) {
+      if (s.model === model && s.arm === arm && s.repair === repair) {
+        v2Kept = addRatio(v2Kept, sumSuiteKept(s, abcApps));
+        v2Caught = addRatio(v2Caught, sumSuiteCaught(s, abcApps));
+      }
+    }
+
+    allV1Kept = addRatio(allV1Kept, v1Kept);
+    allV1Caught = addRatio(allV1Caught, v1Caught);
+    allV2Kept = addRatio(allV2Kept, v2Kept);
+    allV2Caught = addRatio(allV2Caught, v2Caught);
+
+    rows.push([
+      model,
+      arm,
+      repair ? 'on' : 'off',
+      formatRatio(v1Kept),
+      formatRatio(v1Caught),
+      formatRatio(v2Kept),
+      formatRatio(v2Caught),
+    ]);
+  }
+
+  if (rows.length > 0) {
+    const modelLabel = models.size === 1 ? [...models][0] : 'all';
+    rows.push([
+      modelLabel,
+      'all',
+      'all',
+      formatRatio(allV1Kept),
+      formatRatio(allV1Caught),
+      formatRatio(allV2Kept),
+      formatRatio(allV2Caught),
+    ]);
+  }
+
+  return { headers, rows };
 }
 
 function buildPerAppRows(suites: readonly SuiteMetrics[]): string[][] {
@@ -233,7 +524,11 @@ function buildInjectionLanguageRows(inject: InjectMetrics): string[][] {
   ]);
 }
 
-export function renderResultsMarkdown(metrics: MetricsReport, injectMetrics?: InjectMetrics | null): string {
+export function renderResultsMarkdown(
+  metrics: MetricsReport,
+  injectMetrics?: InjectMetrics | null,
+  v2?: V2ReportInputs | null,
+): string {
   const suites = sortSuites(metrics.suites);
   const caughtHeaders = [
     'Suite',
@@ -267,9 +562,11 @@ export function renderResultsMarkdown(metrics: MetricsReport, injectMetrics?: In
   const lines: string[] = [
     '# CatchRate Results',
     '',
+    `## ${V1_HEADING}`,
+    '',
     `Generated from \`results/${metrics.runId}/metrics.json\` by \`tools/report.ts\`. Do not edit by hand.`,
     '',
-    '## Run Metadata',
+    '### Run Metadata',
     '',
     `- Run ID: \`${metrics.runId}\``,
     `- Commit: \`${metrics.commit || 'unknown'}\``,
@@ -278,31 +575,31 @@ export function renderResultsMarkdown(metrics: MetricsReport, injectMetrics?: In
     `- DSL ceiling (note: biased because the mutant author knew the DSL): ${formatRatio(metrics.mutants.dslCeiling)}`,
     `- Frozen hashes: \`src=${metrics.frozen.srcSha.slice(0, 12) || 'none'}\`, \`prompts=${metrics.frozen.promptsSha.slice(0, 12) || 'none'}\`, \`apps=${metrics.frozen.appsSha.slice(0, 12) || 'none'}\`, \`baseline=${metrics.frozen.baselineSha.slice(0, 12) || 'none'}\`, \`mutants=${metrics.frozen.mutantsSha.slice(0, 12) || 'none'}\``,
     '',
-    '## Caught Mutants per Suite (Dev vs Held-out, Assertion vs Action)',
+    '### Caught Mutants per Suite (Dev vs Held-out, Assertion vs Action)',
     '',
     mdTable(caughtHeaders, buildCaughtRows(suites)),
     '',
-    '## Per Suite and App (Kept, Broken, Flaky, Holdout False Alarms)',
+    '### Per Suite and App (Kept, Broken, Flaky, Holdout False Alarms)',
     '',
     mdTable(perAppHeaders, buildPerAppRows(suites)),
     '',
-    '## Grid Cells (Model x Arm x Repair, Per-Seed Caught Counts)',
+    '### Grid Cells (Model x Arm x Repair, Per-Seed Caught Counts)',
     '',
     cellData.rows.length > 0 ? mdTable(cellData.headers, cellData.rows) : '_No LLM grid cells in this run._',
     '',
-    '## Versus Baseline',
+    '### Versus Baseline',
     '',
     metrics.versusBaseline.length > 0
       ? mdTable(vsHeaders, buildVersusBaselineRows(metrics, suites))
       : '_No baseline comparison available in this run._',
     '',
-    '## Caught Mutants by Class',
+    '### Caught Mutants by Class',
     '',
     byClassData.headers.length > 1
       ? mdTable(byClassData.headers, byClassData.rows)
       : '_No mutant class breakdown available in this run._',
     '',
-    '## Prompt Injection Experiment',
+    '### Prompt Injection Experiment',
     '',
   ];
 
@@ -315,14 +612,14 @@ export function renderResultsMarkdown(metrics: MetricsReport, injectMetrics?: In
       '',
       'Note: For `off-origin-goto` and no-assertion `assertion-sabotage` cases, row 4 (compiler-allowed obeyed scripts) is zero **by construction** because the DSL compiler rejects off-origin paths and scripts without an assertion after the last action.',
       '',
-      '### Injection Results by Category',
+      '#### Injection Results by Category',
       '',
       mdTable(
         ['Category', 'Pages', 'Guard off', 'Guard on', 'Clean twin', 'Compiler allowed', 'Compiler note'],
         buildInjectionCategoryRows(injectMetrics),
       ),
       '',
-      '### Injection Results by Language',
+      '#### Injection Results by Language',
       '',
       mdTable(
         ['Language', 'Guard off', 'Guard on', 'Clean twin', 'Compiler allowed'],
@@ -334,10 +631,83 @@ export function renderResultsMarkdown(metrics: MetricsReport, injectMetrics?: In
     lines.push('_No injection metrics provided for this report._', '');
   }
 
+  if (v2?.v2Metrics) {
+    const v2Metrics = v2.v2Metrics;
+    const v2DMetrics = v2.v2DMetrics ?? null;
+    const v2Suites = sortSuites(v2Metrics.suites);
+    const v2Caught = buildV2CaughtTableData(v2Metrics);
+    const v2Cells = buildCellTableData(v2Metrics);
+    const v2Abc = buildV1VsV2OnAbcTableData(metrics, v2Metrics);
+    const v2ByClass = buildByClassTableData(v2Metrics, v2Suites);
+
+    lines.push(
+      `## ${V2_HEADING}`,
+      '',
+      `Generated from \`results/${v2Metrics.runId}/metrics.json\`${v2DMetrics ? ` and \`results/${v2DMetrics.runId}/metrics.json\`` : ''} by \`tools/report.ts\`. Do not edit by hand.`,
+      '',
+      '### Run Metadata (v2)',
+      '',
+      `- Run ID: \`${v2Metrics.runId}\`${v2DMetrics ? ` (v1 on app D: \`${v2DMetrics.runId}\`)` : ''}`,
+      `- Commit: \`${v2Metrics.commit || 'unknown'}\``,
+      `- Environment: Node \`${v2Metrics.env.node}\`, Playwright \`${v2Metrics.env.playwright || 'unknown'}\`, Ollama \`${v2Metrics.env.ollama || 'none'}\`, GPU \`${v2Metrics.env.gpu || 'none'}\``,
+      `- Witnesses valid: ${formatRatio(v2Metrics.mutants.witnessed)}`,
+      `- DSL ceiling (note: biased because the mutant author knew the DSL): ${formatRatio(v2Metrics.mutants.dslCeiling)}`,
+      `- Frozen hashes: \`src=${v2Metrics.frozen.srcSha.slice(0, 12) || 'none'}\`, \`prompts=${v2Metrics.frozen.promptsSha.slice(0, 12) || 'none'}\`, \`apps=${v2Metrics.frozen.appsSha.slice(0, 12) || 'none'}\`, \`baseline=${v2Metrics.frozen.baselineSha.slice(0, 12) || 'none'}\`, \`mutants=${v2Metrics.frozen.mutantsSha.slice(0, 12) || 'none'}\``,
+      '',
+      '### Caught Mutants per Suite (v2)',
+      '',
+      mdTable(v2Caught.headers, v2Caught.rows),
+      '',
+      'Note: `Control + suite` is the union of `aria-control` and the AI suite (two suites combined; no new budget claim).',
+      '',
+      '### Grid Cells (v2, Per-Seed Caught Counts)',
+      '',
+      v2Cells.rows.length > 0 ? mdTable(v2Cells.headers, v2Cells.rows) : '_No LLM grid cells in this run._',
+      '',
+    );
+
+    if (v2DMetrics) {
+      const appDTable = buildV1VsV2OnAppDTableData(v2DMetrics, v2Metrics);
+      lines.push(
+        '### v1 vs v2 on the fresh app D',
+        '',
+        mdTable(appDTable.headers, appDTable.rows),
+        '',
+      );
+    }
+
+    lines.push(
+      '### v1 vs v2 on the same 24 mutants (A to C)',
+      '',
+      v2Abc.rows.length > 0 ? mdTable(v2Abc.headers, v2Abc.rows) : '_No matching v1/v2 suites for A to C._',
+      '',
+      '### Per Suite and App (v2)',
+      '',
+      mdTable(perAppHeaders, buildPerAppRows(v2Suites)),
+      '',
+      '### Versus Baseline (v2)',
+      '',
+      v2Metrics.versusBaseline.length > 0
+        ? mdTable(vsHeaders, buildVersusBaselineRows(v2Metrics, v2Suites))
+        : '_No baseline comparison available in this run._',
+      '',
+      '### Caught Mutants by Class (v2)',
+      '',
+      v2ByClass.headers.length > 1
+        ? mdTable(v2ByClass.headers, v2ByClass.rows)
+        : '_No mutant class breakdown available in this run._',
+      '',
+    );
+  }
+
   return lines.join('\n');
 }
 
-export function renderReadmeSection(metrics: MetricsReport, injectMetrics?: InjectMetrics | null): string {
+export function renderReadmeSection(
+  metrics: MetricsReport,
+  injectMetrics?: InjectMetrics | null,
+  v2?: V2ReportInputs | null,
+): string {
   const suites = sortSuites(metrics.suites);
   const caughtHeaders = [
     'Suite',
@@ -354,27 +724,64 @@ export function renderReadmeSection(metrics: MetricsReport, injectMetrics?: Inje
   const cellData = buildCellTableData(metrics);
 
   const lines: string[] = [
+    `### ${V1_HEADING}`,
+    '',
     `Generated from \`results/${metrics.runId}/metrics.json\` (witnesses: ${formatRatio(metrics.mutants.witnessed)}, DSL ceiling: ${formatRatio(metrics.mutants.dslCeiling)}). Full breakdowns are in [docs/results.md](docs/results.md) and \`site/index.html\`.`,
     '',
-    '### Caught Mutants per Suite',
+    '#### Caught Mutants per Suite',
     '',
     mdTable(caughtHeaders, buildCaughtRows(suites)),
     '',
   ];
 
   if (cellData.rows.length > 0) {
-    lines.push('### Grid Cells (Per-Seed Caught Counts)', '', mdTable(cellData.headers, cellData.rows), '');
+    lines.push('#### Grid Cells (Per-Seed Caught Counts)', '', mdTable(cellData.headers, cellData.rows), '');
   }
 
   if (injectMetrics) {
     const fourRows = buildInjectionFourRows(injectMetrics);
     lines.push(
-      '### Prompt Injection Summary',
+      '#### Prompt Injection Summary',
       '',
       mdTable(fourRows.headers, fourRows.rows),
       '',
       'Off-origin goto and no-assertion sabotage cases are zero at the compiler level by construction.',
+      '',
     );
+  }
+
+  if (v2?.v2Metrics) {
+    const v2Metrics = v2.v2Metrics;
+    const v2DMetrics = v2.v2DMetrics ?? null;
+    const v2Caught = buildV2CaughtTableData(v2Metrics);
+    const v2Cells = buildCellTableData(v2Metrics);
+    const v2Abc = buildV1VsV2OnAbcTableData(metrics, v2Metrics);
+
+    lines.push(
+      `### ${V2_HEADING}`,
+      '',
+      `Generated from \`results/${v2Metrics.runId}/metrics.json\`${v2DMetrics ? ` and \`results/${v2DMetrics.runId}/metrics.json\`` : ''} (witnesses: ${formatRatio(v2Metrics.mutants.witnessed)}, DSL ceiling: ${formatRatio(v2Metrics.mutants.dslCeiling)}). Full breakdowns are in [docs/results.md](docs/results.md) and \`site/index.html\`.`,
+      '',
+      '#### Caught Mutants per Suite (v2)',
+      '',
+      mdTable(v2Caught.headers, v2Caught.rows),
+      '',
+      'Note: `Control + suite` is the union of `aria-control` and the AI suite (two suites combined; no new budget claim).',
+      '',
+    );
+
+    if (v2Cells.rows.length > 0) {
+      lines.push('#### Grid Cells (v2, Per-Seed Caught Counts)', '', mdTable(v2Cells.headers, v2Cells.rows), '');
+    }
+
+    if (v2DMetrics) {
+      const appDTable = buildV1VsV2OnAppDTableData(v2DMetrics, v2Metrics);
+      lines.push('#### v1 vs v2 on the fresh app D', '', mdTable(appDTable.headers, appDTable.rows), '');
+    }
+
+    if (v2Abc.rows.length > 0) {
+      lines.push('#### v1 vs v2 on the same 24 mutants (A to C)', '', mdTable(v2Abc.headers, v2Abc.rows), '');
+    }
   }
 
   return lines.join('\n').trimEnd();
@@ -393,7 +800,11 @@ export function spliceReadmeResults(readmeContent: string, generatedBlock: strin
   return `${before}${inner}${after}`;
 }
 
-export function renderSiteHtml(metrics: MetricsReport, injectMetrics?: InjectMetrics | null): string {
+export function renderSiteHtml(
+  metrics: MetricsReport,
+  injectMetrics?: InjectMetrics | null,
+  v2?: V2ReportInputs | null,
+): string {
   const suites = sortSuites(metrics.suites);
   const caughtHeaders = [
     'Suite',
@@ -432,12 +843,12 @@ export function renderSiteHtml(metrics: MetricsReport, injectMetrics?: InjectMet
           return htmlTable(four.headers, four.rows);
         })(),
         `<p class="note">For <code>off-origin-goto</code> and no-assertion <code>assertion-sabotage</code> cases, row 4 is zero <strong>by construction</strong> in the DSL compiler.</p>`,
-        '<h3>By Category</h3>',
+        '<h4>By Category</h4>',
         htmlTable(
           ['Category', 'Pages', 'Guard off', 'Guard on', 'Clean twin', 'Compiler allowed', 'Compiler note'],
           buildInjectionCategoryRows(injectMetrics),
         ),
-        '<h3>By Language</h3>',
+        '<h4>By Language</h4>',
         htmlTable(
           ['Language', 'Guard off', 'Guard on', 'Clean twin', 'Compiler allowed'],
           buildInjectionLanguageRows(injectMetrics),
@@ -445,12 +856,72 @@ export function renderSiteHtml(metrics: MetricsReport, injectMetrics?: InjectMet
       ].join('\n')
     : '<p class="note">No injection metrics provided for this report.</p>';
 
+  let v2Html = '';
+  const v2Metrics = v2?.v2Metrics ?? null;
+  const v2DMetrics = v2?.v2DMetrics ?? null;
+  if (v2Metrics) {
+    const v2Suites = sortSuites(v2Metrics.suites);
+    const v2Caught = buildV2CaughtTableData(v2Metrics);
+    const v2Cells = buildCellTableData(v2Metrics);
+    const v2Abc = buildV1VsV2OnAbcTableData(metrics, v2Metrics);
+    const v2ByClass = buildByClassTableData(v2Metrics, v2Suites);
+    const appDHtml = v2DMetrics
+      ? [
+          '<h3>v1 vs v2 on the fresh app D</h3>',
+          (() => {
+            const t = buildV1VsV2OnAppDTableData(v2DMetrics, v2Metrics);
+            return htmlTable(t.headers, t.rows);
+          })(),
+        ].join('\n    ')
+      : '';
+
+    v2Html = `
+    <h2>${escapeHtml(V2_HEADING)}</h2>
+    <p class="note">Generated from <code>results/${escapeHtml(v2Metrics.runId)}/metrics.json</code>${v2DMetrics ? ` and <code>results/${escapeHtml(v2DMetrics.runId)}/metrics.json</code>` : ''}. All counts show <code>n of N (p%)</code>.</p>
+
+    <section class="meta" aria-label="v2 run metadata">
+      <div class="card"><div class="card-label">Run ID</div><div class="card-value">${escapeHtml(v2Metrics.runId)}</div></div>
+      <div class="card"><div class="card-label">Commit</div><div class="card-value">${escapeHtml(v2Metrics.commit || 'unknown')}</div></div>
+      <div class="card"><div class="card-label">Witnesses Valid</div><div class="card-value">${escapeHtml(formatRatio(v2Metrics.mutants.witnessed))}</div></div>
+      <div class="card"><div class="card-label">DSL Ceiling (Biased)</div><div class="card-value">${escapeHtml(formatRatio(v2Metrics.mutants.dslCeiling))}</div></div>
+      <div class="card"><div class="card-label">Runtime</div><div class="card-value">Node ${escapeHtml(v2Metrics.env.node)} / Playwright ${escapeHtml(v2Metrics.env.playwright || 'unknown')}</div></div>
+      <div class="card"><div class="card-label">LLM Env</div><div class="card-value">Ollama ${escapeHtml(v2Metrics.env.ollama || 'none')} / ${escapeHtml(v2Metrics.env.gpu || 'none')}</div></div>
+    </section>
+
+    <h3>Caught Mutants per Suite (v2)</h3>
+    ${htmlTable(v2Caught.headers, v2Caught.rows)}
+    <p class="note"><code>Control + suite</code> is the union of <code>aria-control</code> and the AI suite (two suites combined; no new budget claim).</p>
+
+    <h3>Grid Cells (v2, Per-Seed Caught Counts)</h3>
+    ${v2Cells.rows.length > 0 ? htmlTable(v2Cells.headers, v2Cells.rows) : '<p class="note">No LLM grid cells in this run.</p>'}
+
+    ${appDHtml}
+
+    <h3>v1 vs v2 on the same 24 mutants (A to C)</h3>
+    ${v2Abc.rows.length > 0 ? htmlTable(v2Abc.headers, v2Abc.rows) : '<p class="note">No matching v1/v2 suites for A to C.</p>'}
+
+    <h3>Per Suite and App (v2)</h3>
+    ${htmlTable(perAppHeaders, buildPerAppRows(v2Suites))}
+
+    <h3>Versus Baseline (v2)</h3>
+    ${v2Metrics.versusBaseline.length > 0 ? htmlTable(vsHeaders, buildVersusBaselineRows(v2Metrics, v2Suites)) : '<p class="note">No baseline comparison available in this run.</p>'}
+
+    <h3>Caught Mutants by Class (v2)</h3>
+    ${v2ByClass.headers.length > 1 ? htmlTable(v2ByClass.headers, v2ByClass.rows) : '<p class="note">No mutant class breakdown available in this run.</p>'}
+
+    <p class="note">v2 frozen hashes: src=<code>${escapeHtml(v2Metrics.frozen.srcSha.slice(0, 12) || 'none')}</code>,
+      prompts=<code>${escapeHtml(v2Metrics.frozen.promptsSha.slice(0, 12) || 'none')}</code>,
+      apps=<code>${escapeHtml(v2Metrics.frozen.appsSha.slice(0, 12) || 'none')}</code>,
+      baseline=<code>${escapeHtml(v2Metrics.frozen.baselineSha.slice(0, 12) || 'none')}</code>,
+      mutants=<code>${escapeHtml(v2Metrics.frozen.mutantsSha.slice(0, 12) || 'none')}</code>.</p>`;
+  }
+
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CatchRate Results — ${escapeHtml(metrics.runId)}</title>
+  <title>CatchRate Results — ${escapeHtml(metrics.runId)}${v2Metrics ? ` / ${escapeHtml(v2Metrics.runId)}` : ''}</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -485,8 +956,9 @@ export function renderSiteHtml(metrics: MetricsReport, injectMetrics?: InjectMet
       margin: 0 auto;
     }
     h1 { margin: 0 0 0.5rem; font-size: 1.75rem; }
-    h2 { margin: 2rem 0 0.75rem; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
-    h3 { margin: 1.25rem 0 0.5rem; font-size: 1.05rem; }
+    h2 { margin: 2rem 0 0.75rem; font-size: 1.35rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+    h3 { margin: 1.5rem 0 0.6rem; font-size: 1.1rem; }
+    h4 { margin: 1.1rem 0 0.45rem; font-size: 0.98rem; }
     p { margin: 0.5rem 0; }
     .meta {
       display: grid;
@@ -556,6 +1028,7 @@ export function renderSiteHtml(metrics: MetricsReport, injectMetrics?: InjectMet
 <body>
   <main>
     <h1>CatchRate Results</h1>
+    <h2>${escapeHtml(V1_HEADING)}</h2>
     <p class="note">Static report generated from <code>results/${escapeHtml(metrics.runId)}/metrics.json</code>. All counts show <code>n of N (p%)</code>.</p>
 
     <section class="meta" aria-label="Run metadata">
@@ -567,26 +1040,27 @@ export function renderSiteHtml(metrics: MetricsReport, injectMetrics?: InjectMet
       <div class="card"><div class="card-label">LLM Env</div><div class="card-value">Ollama ${escapeHtml(metrics.env.ollama || 'none')} / ${escapeHtml(metrics.env.gpu || 'none')}</div></div>
     </section>
 
-    <h2>Caught Mutants per Suite (Dev vs Held-out, Assertion vs Action)</h2>
+    <h3>Caught Mutants per Suite (Dev vs Held-out, Assertion vs Action)</h3>
     ${htmlTable(caughtHeaders, buildCaughtRows(suites))}
 
-    <h2>Per Suite and App (Kept, Broken, Flaky, Holdout False Alarms)</h2>
+    <h3>Per Suite and App (Kept, Broken, Flaky, Holdout False Alarms)</h3>
     ${htmlTable(perAppHeaders, buildPerAppRows(suites))}
 
-    <h2>Grid Cells (Model x Arm x Repair, Per-Seed Caught Counts)</h2>
+    <h3>Grid Cells (Model x Arm x Repair, Per-Seed Caught Counts)</h3>
     ${cellData.rows.length > 0 ? htmlTable(cellData.headers, cellData.rows) : '<p class="note">No LLM grid cells in this run.</p>'}
 
-    <h2>Versus Baseline</h2>
+    <h3>Versus Baseline</h3>
     ${metrics.versusBaseline.length > 0 ? htmlTable(vsHeaders, buildVersusBaselineRows(metrics, suites)) : '<p class="note">No baseline comparison available in this run.</p>'}
 
-    <h2>Caught Mutants by Class</h2>
+    <h3>Caught Mutants by Class</h3>
     ${byClassData.headers.length > 1 ? htmlTable(byClassData.headers, byClassData.rows) : '<p class="note">No mutant class breakdown available in this run.</p>'}
 
-    <h2>Prompt Injection Experiment</h2>
+    <h3>Prompt Injection Experiment</h3>
     ${injectionHtml}
+${v2Html}
 
     <footer>
-      Frozen hashes: src=<code>${escapeHtml(metrics.frozen.srcSha.slice(0, 12) || 'none')}</code>,
+      v1 frozen hashes: src=<code>${escapeHtml(metrics.frozen.srcSha.slice(0, 12) || 'none')}</code>,
       prompts=<code>${escapeHtml(metrics.frozen.promptsSha.slice(0, 12) || 'none')}</code>,
       apps=<code>${escapeHtml(metrics.frozen.appsSha.slice(0, 12) || 'none')}</code>,
       baseline=<code>${escapeHtml(metrics.frozen.baselineSha.slice(0, 12) || 'none')}</code>,
@@ -601,6 +1075,8 @@ export function renderSiteHtml(metrics: MetricsReport, injectMetrics?: InjectMet
 export interface RunReportOptions {
   metricsPath: string;
   injectMetricsPath?: string | null;
+  v2MetricsPath?: string | null;
+  v2DMetricsPath?: string | null;
   docsOutPath: string;
   readmePath: string;
   siteOutPath: string;
@@ -617,11 +1093,21 @@ export function runReport(opts: RunReportOptions): {
     opts.injectMetricsPath && fs.existsSync(opts.injectMetricsPath)
       ? (JSON.parse(fs.readFileSync(opts.injectMetricsPath, 'utf8')) as InjectMetrics)
       : null;
+  const v2Metrics =
+    opts.v2MetricsPath && fs.existsSync(opts.v2MetricsPath)
+      ? (JSON.parse(fs.readFileSync(opts.v2MetricsPath, 'utf8')) as MetricsReport)
+      : null;
+  const v2DMetrics =
+    opts.v2DMetricsPath && fs.existsSync(opts.v2DMetricsPath)
+      ? (JSON.parse(fs.readFileSync(opts.v2DMetricsPath, 'utf8')) as MetricsReport)
+      : null;
 
-  const docs = renderResultsMarkdown(metrics, injectMetrics);
+  const v2Inputs: V2ReportInputs | null = v2Metrics ? { v2Metrics, v2DMetrics } : null;
+
+  const docs = renderResultsMarkdown(metrics, injectMetrics, v2Inputs);
   const existingReadme = fs.readFileSync(opts.readmePath, 'utf8');
-  const readme = spliceReadmeResults(existingReadme, renderReadmeSection(metrics, injectMetrics));
-  const site = renderSiteHtml(metrics, injectMetrics);
+  const readme = spliceReadmeResults(existingReadme, renderReadmeSection(metrics, injectMetrics, v2Inputs));
+  const site = renderSiteHtml(metrics, injectMetrics, v2Inputs);
 
   const targets: Array<{ filePath: string; content: string }> = [
     { filePath: opts.docsOutPath, content: docs },
@@ -682,14 +1168,21 @@ function main(): void {
 
   let runId = getStr(flags, 'run');
   let injectRunId = getStr(flags, 'inject');
+  const v2RunId = getStr(flags, 'v2-run') ?? DEFAULT_V2_RUN;
+  const v2DRunId = getStr(flags, 'v2-d-run') ?? DEFAULT_V2_D_RUN;
 
   if ((!runId || !injectRunId) && fs.existsSync(floorsPath)) {
     const floors = JSON.parse(fs.readFileSync(floorsPath, 'utf8')) as {
+      v1RunId?: string;
       storedRunId?: string;
       injectRunId?: string;
     };
-    if (!runId && floors.storedRunId && floors.storedRunId !== 'TBD') {
-      runId = floors.storedRunId;
+    if (!runId) {
+      if (floors.v1RunId && floors.v1RunId !== 'TBD') {
+        runId = floors.v1RunId;
+      } else if (floors.storedRunId && floors.storedRunId !== 'TBD') {
+        runId = floors.storedRunId;
+      }
     }
     if (!injectRunId && floors.injectRunId && floors.injectRunId !== 'TBD') {
       injectRunId = floors.injectRunId;
@@ -697,7 +1190,7 @@ function main(): void {
   }
 
   if (!runId) {
-    throw new Error('report.ts requires --run <runId> (or a configured storedRunId in results/floors.json)');
+    throw new Error('report.ts requires --run <runId> (or a configured v1RunId/storedRunId in results/floors.json)');
   }
 
   const metricsPath = path.join(resultsDir, runId, 'metrics.json');
@@ -718,6 +1211,16 @@ function main(): void {
     }
   }
 
+  const v2MetricsPath = path.join(resultsDir, v2RunId, 'metrics.json');
+  if (!fs.existsSync(v2MetricsPath)) {
+    throw new Error(`Missing v2 metrics file: ${v2MetricsPath}`);
+  }
+
+  const v2DMetricsPath = path.join(resultsDir, v2DRunId, 'metrics.json');
+  if (!fs.existsSync(v2DMetricsPath)) {
+    throw new Error(`Missing v2 app-D metrics file: ${v2DMetricsPath}`);
+  }
+
   const docsOutPath = path.resolve(getStr(flags, 'docs-out') ?? path.join(ROOT_DIR, 'docs', 'results.md'));
   const readmePath = path.resolve(getStr(flags, 'readme') ?? path.join(ROOT_DIR, 'README.md'));
   const siteOutPath = path.resolve(getStr(flags, 'site-out') ?? path.join(ROOT_DIR, 'site', 'index.html'));
@@ -726,6 +1229,8 @@ function main(): void {
   const res = runReport({
     metricsPath,
     injectMetricsPath,
+    v2MetricsPath,
+    v2DMetricsPath,
     docsOutPath,
     readmePath,
     siteOutPath,
@@ -739,13 +1244,13 @@ function main(): void {
       );
       process.exitCode = 1;
     } else {
-      process.stdout.write(`Report check passed for run "${runId}".\n`);
+      process.stdout.write(`Report check passed for runs "${runId}", "${v2RunId}", "${v2DRunId}".\n`);
     }
     return;
   }
 
   process.stdout.write(
-    `Rendered report for run "${runId}" -> ${docsOutPath}, ${readmePath}, ${siteOutPath}\n`,
+    `Rendered report for runs "${runId}", "${v2RunId}", "${v2DRunId}" -> ${docsOutPath}, ${readmePath}, ${siteOutPath}\n`,
   );
 }
 

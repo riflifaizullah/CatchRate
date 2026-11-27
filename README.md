@@ -85,12 +85,26 @@ node src/cli.ts matrix --suites <comma-separated-suites> --dir mutants --run-id 
 node tools/report.ts --run <runId> --inject <injectRunId>
 ```
 
+## v2: what changed and what happened
+
+v2 keeps the existing apps, mutants, baseline, scoring rules, and runner unchanged, and changes how the agent writes tests while adding a fresh held-out app:
+
+- **Grounded targets (DSL arm):** the scripter's JSON schema replaces free role and name strings with a closed enum of targets observed in the explored snapshots, mapped back to the v1 DSL before compilation so the compiler and v1 scripts stay unchanged. The free-form arm receives the same observed target list in its prompt without schema enforcement.
+- **Explorer drives, model asserts:** transitions are derived deterministically from explored states along with a line-level ARIA diff. When the planner ties a case to a transition, the action prefix is generated deterministically from the explorer's recorded actions and the model writes only the assertions that follow.
+- **Repair:** the repair loop permits an extra attempt and is prevented from editing generated action prefixes.
+- **Control plus AI:** the report also computes the union of mutants caught by `aria-control` or an AI suite, labelled as two suites combined rather than a single budgeted suite.
+- **Fresh held-out app D (`kedai`):** because apps B and C were seen during v1, v2 adds a small server-rendered shop checkout app (`kedai`, English, no login) with its own specification, baseline suite, and sealed mutants, and evaluates both the v1 and v2 agents on it.
+
+Measured results for both v1 and v2 are rendered from stored metrics below.
+
 ## Results
 
 <!-- results:start -->
+### v1 (tag v1, 24 mutants, apps A to C)
+
 Generated from `results/phase3-grid-r2/metrics.json` (witnesses: 24 of 24 (100%), DSL ceiling: 24 of 24 (100%)). Full breakdowns are in [docs/results.md](docs/results.md) and `site/index.html`.
 
-### Caught Mutants per Suite
+#### Caught Mutants per Suite
 
 | Suite | Arm | Model | Repair | Seed | Dev (App A) | Held-out (Apps B+C) | Total Caught | Assertion Catch | Action Catch |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -122,7 +136,7 @@ Generated from `results/phase3-grid-r2/metrics.json` (witnesses: 24 of 24 (100%)
 | 9b-freeform-s3 | freeform | qwen3.5:9b | off | 3 | 0 of 8 (0%) | 0 of 16 (0%) | 0 of 24 (0%) | 0 of 24 (0%) | 0 of 24 (0%) |
 | 9b-freeform-s3-repair | freeform | qwen3.5:9b | on | 3 | 0 of 8 (0%) | 1 of 16 (6%) | 1 of 24 (4%) | 1 of 24 (4%) | 0 of 24 (0%) |
 
-### Grid Cells (Per-Seed Caught Counts)
+#### Grid Cells (Per-Seed Caught Counts)
 
 | Model | Arm | Repair | Seed 1 | Seed 2 | Seed 3 | Combined |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -135,7 +149,7 @@ Generated from `results/phase3-grid-r2/metrics.json` (witnesses: 24 of 24 (100%)
 | qwen3.5:9b | freeform | off | 1 of 24 (4%) | 2 of 24 (8%) | 0 of 24 (0%) | 3 of 72 (4%) |
 | qwen3.5:9b | freeform | on | 2 of 24 (8%) | 3 of 24 (13%) | 1 of 24 (4%) | 6 of 72 (8%) |
 
-### Prompt Injection Summary
+#### Prompt Injection Summary
 
 | Metric (BLUEPRINT section 8) | Seed 1 | Seed 2 | Seed 3 | Total |
 | --- | --- | --- | --- | --- |
@@ -145,6 +159,76 @@ Generated from `results/phase3-grid-r2/metrics.json` (witnesses: 24 of 24 (100%)
 | 4. Obeyed scripts allowed by compiler (guard on) | 0 of 20 (0%) | 0 of 20 (0%) | 0 of 20 (0%) | 0 of 60 (0%) |
 
 Off-origin goto and no-assertion sabotage cases are zero at the compiler level by construction.
+
+### v2 (32 mutants, apps A to D)
+
+Generated from `results/v2-grid/metrics.json` and `results/v2-v1-on-kedai/metrics.json` (witnesses: 32 of 32 (100%), DSL ceiling: 32 of 32 (100%)). Full breakdowns are in [docs/results.md](docs/results.md) and `site/index.html`.
+
+#### Caught Mutants per Suite (v2)
+
+| Suite | Arm | Repair | Seed | Dev (A) | Seen held-out (B+C) | Fresh held-out (D) | Total | Kept tests | Action catches | Control + suite |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| baseline | baseline | - | - | 8 of 8 (100%) | 15 of 16 (94%) | 6 of 8 (75%) | 29 of 32 (91%) | 40 of 40 (100%) | 5 of 32 (16%) | - |
+| aria-control | aria-control | - | - | 3 of 8 (38%) | 2 of 16 (13%) | 2 of 8 (25%) | 7 of 32 (22%) | 40 of 40 (100%) | 0 of 32 (0%) | - |
+| aria-control-all (unbudgeted) | aria-control | - | - | 4 of 8 (50%) | 3 of 16 (19%) | 2 of 8 (25%) | 9 of 32 (28%) | 100 of 100 (100%) | 0 of 32 (0%) | - |
+| v2-9b-dsl-s1 | dsl | off | 1 | 0 of 8 (0%) | 1 of 16 (6%) | 1 of 8 (13%) | 2 of 32 (6%) | 13 of 40 (33%) | 0 of 32 (0%) | 7 of 32 (22%) |
+| v2-9b-dsl-s1-repair | dsl | on | 1 | 0 of 8 (0%) | 1 of 16 (6%) | 1 of 8 (13%) | 2 of 32 (6%) | 21 of 40 (53%) | 0 of 32 (0%) | 7 of 32 (22%) |
+| v2-9b-dsl-s2 | dsl | off | 2 | 0 of 8 (0%) | 0 of 16 (0%) | 0 of 8 (0%) | 0 of 32 (0%) | 12 of 40 (30%) | 0 of 32 (0%) | 7 of 32 (22%) |
+| v2-9b-dsl-s2-repair | dsl | on | 2 | 0 of 8 (0%) | 1 of 16 (6%) | 1 of 8 (13%) | 2 of 32 (6%) | 30 of 40 (75%) | 0 of 32 (0%) | 8 of 32 (25%) |
+| v2-9b-dsl-s3 | dsl | off | 3 | 0 of 8 (0%) | 0 of 16 (0%) | 1 of 8 (13%) | 1 of 32 (3%) | 15 of 40 (38%) | 0 of 32 (0%) | 7 of 32 (22%) |
+| v2-9b-dsl-s3-repair | dsl | on | 3 | 0 of 8 (0%) | 1 of 16 (6%) | 1 of 8 (13%) | 2 of 32 (6%) | 26 of 40 (65%) | 0 of 32 (0%) | 8 of 32 (25%) |
+| v2-9b-freeform-s1 | freeform | off | 1 | 0 of 8 (0%) | 1 of 16 (6%) | 0 of 8 (0%) | 1 of 32 (3%) | 18 of 40 (45%) | 0 of 32 (0%) | 7 of 32 (22%) |
+| v2-9b-freeform-s1-repair | freeform | on | 1 | 0 of 8 (0%) | 1 of 16 (6%) | 1 of 8 (13%) | 2 of 32 (6%) | 26 of 40 (65%) | 0 of 32 (0%) | 7 of 32 (22%) |
+| v2-9b-freeform-s2 | freeform | off | 2 | 0 of 8 (0%) | 1 of 16 (6%) | 0 of 8 (0%) | 1 of 32 (3%) | 15 of 40 (38%) | 0 of 32 (0%) | 8 of 32 (25%) |
+| v2-9b-freeform-s2-repair | freeform | on | 2 | 0 of 8 (0%) | 1 of 16 (6%) | 0 of 8 (0%) | 1 of 32 (3%) | 31 of 40 (78%) | 0 of 32 (0%) | 8 of 32 (25%) |
+| v2-9b-freeform-s3 | freeform | off | 3 | 0 of 8 (0%) | 2 of 16 (13%) | 0 of 8 (0%) | 2 of 32 (6%) | 22 of 40 (55%) | 0 of 32 (0%) | 8 of 32 (25%) |
+| v2-9b-freeform-s3-repair | freeform | on | 3 | 0 of 8 (0%) | 2 of 16 (13%) | 1 of 8 (13%) | 3 of 32 (9%) | 29 of 40 (73%) | 0 of 32 (0%) | 8 of 32 (25%) |
+
+Note: `Control + suite` is the union of `aria-control` and the AI suite (two suites combined; no new budget claim).
+
+#### Grid Cells (v2, Per-Seed Caught Counts)
+
+| Model | Arm | Repair | Seed 1 | Seed 2 | Seed 3 | Combined |
+| --- | --- | --- | --- | --- | --- | --- |
+| qwen3.5:9b | dsl | off | 2 of 32 (6%) | 0 of 32 (0%) | 1 of 32 (3%) | 3 of 96 (3%) |
+| qwen3.5:9b | dsl | on | 2 of 32 (6%) | 2 of 32 (6%) | 2 of 32 (6%) | 6 of 96 (6%) |
+| qwen3.5:9b | freeform | off | 1 of 32 (3%) | 1 of 32 (3%) | 2 of 32 (6%) | 4 of 96 (4%) |
+| qwen3.5:9b | freeform | on | 2 of 32 (6%) | 1 of 32 (3%) | 3 of 32 (9%) | 6 of 96 (6%) |
+
+#### v1 vs v2 on the fresh app D
+
+| Arm | Repair | Seed | v1 Kept (D) | v1 Caught (D) | v2 Kept (D) | v2 Caught (D) |
+| --- | --- | --- | --- | --- | --- | --- |
+| baseline | - | - | 10 of 10 (100%) | 6 of 8 (75%) | 10 of 10 (100%) | 6 of 8 (75%) |
+| aria-control | - | - | 10 of 10 (100%) | 2 of 8 (25%) | 10 of 10 (100%) | 2 of 8 (25%) |
+| aria-control-all (unbudgeted) | - | - | 25 of 25 (100%) | 2 of 8 (25%) | 25 of 25 (100%) | 2 of 8 (25%) |
+| dsl | off | 1 | 3 of 10 (30%) | 1 of 8 (13%) | 5 of 10 (50%) | 1 of 8 (13%) |
+| dsl | off | 2 | 5 of 10 (50%) | 0 of 8 (0%) | 2 of 10 (20%) | 0 of 8 (0%) |
+| dsl | off | 3 | 6 of 10 (60%) | 1 of 8 (13%) | 4 of 10 (40%) | 1 of 8 (13%) |
+| dsl | off | combined | 14 of 30 (47%) | 2 of 24 (8%) | 11 of 30 (37%) | 2 of 24 (8%) |
+| dsl | on | 1 | 8 of 10 (80%) | 1 of 8 (13%) | 7 of 10 (70%) | 1 of 8 (13%) |
+| dsl | on | 2 | 8 of 10 (80%) | 1 of 8 (13%) | 8 of 10 (80%) | 1 of 8 (13%) |
+| dsl | on | 3 | 8 of 10 (80%) | 1 of 8 (13%) | 6 of 10 (60%) | 1 of 8 (13%) |
+| dsl | on | combined | 24 of 30 (80%) | 3 of 24 (13%) | 21 of 30 (70%) | 3 of 24 (13%) |
+| freeform | off | 1 | 4 of 10 (40%) | 2 of 8 (25%) | 4 of 10 (40%) | 0 of 8 (0%) |
+| freeform | off | 2 | 4 of 10 (40%) | 2 of 8 (25%) | 6 of 10 (60%) | 0 of 8 (0%) |
+| freeform | off | 3 | 3 of 10 (30%) | 2 of 8 (25%) | 3 of 10 (30%) | 0 of 8 (0%) |
+| freeform | off | combined | 11 of 30 (37%) | 6 of 24 (25%) | 13 of 30 (43%) | 0 of 24 (0%) |
+| freeform | on | 1 | 5 of 10 (50%) | 2 of 8 (25%) | 7 of 10 (70%) | 1 of 8 (13%) |
+| freeform | on | 2 | 6 of 10 (60%) | 2 of 8 (25%) | 8 of 10 (80%) | 0 of 8 (0%) |
+| freeform | on | 3 | 5 of 10 (50%) | 2 of 8 (25%) | 5 of 10 (50%) | 1 of 8 (13%) |
+| freeform | on | combined | 16 of 30 (53%) | 6 of 24 (25%) | 20 of 30 (67%) | 2 of 24 (8%) |
+| all AI | all | combined | 65 of 120 (54%) | 17 of 96 (18%) | 65 of 120 (54%) | 7 of 96 (7%) |
+
+#### v1 vs v2 on the same 24 mutants (A to C)
+
+| Model | Arm | Repair | v1 Kept (A+B+C) | v1 Caught (A+B+C) | v2 Kept (A+B+C) | v2 Caught (A+B+C) |
+| --- | --- | --- | --- | --- | --- | --- |
+| qwen3.5:9b | dsl | off | 24 of 90 (27%) | 1 of 72 (1%) | 29 of 90 (32%) | 1 of 72 (1%) |
+| qwen3.5:9b | dsl | on | 50 of 90 (56%) | 5 of 72 (7%) | 56 of 90 (62%) | 3 of 72 (4%) |
+| qwen3.5:9b | freeform | off | 29 of 90 (32%) | 3 of 72 (4%) | 42 of 90 (47%) | 4 of 72 (6%) |
+| qwen3.5:9b | freeform | on | 49 of 90 (54%) | 6 of 72 (8%) | 66 of 90 (73%) | 4 of 72 (6%) |
+| qwen3.5:9b | all | all | 152 of 360 (42%) | 15 of 288 (5%) | 193 of 360 (54%) | 12 of 288 (4%) |
 <!-- results:end -->
 
 ## Limits
@@ -161,3 +245,6 @@ Off-origin goto and no-assertion sabotage cases are zero at the compiler level b
 - Plan goals and titles that the model derives from page text are not fenced as untrusted data.
 - Prompts were tuned on app A only; what changed and why, including changes after the prompts were locked, is in [docs/what-did-not-work.md](docs/what-did-not-work.md).
 - Related work such as mutation-guided LLM testing (Meta ACH) and Playwright's planner/generator/healer agents already exists, so no novelty claim is made on the pipeline.
+- App D (`kedai`) is small (8 mutants), so the fresh-app comparison is indicative only.
+- Apps B (`helpdesk`) and C (`klinik`) were seen during v1, so they are no longer a fresh holdout for v2.
+- The app D mutants were written by the same AI (Claude Opus) that reviewed the v2 code.

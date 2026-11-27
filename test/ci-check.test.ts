@@ -108,3 +108,19 @@ test('ci-check fails when a CI run drops an app that the stored run has', () => 
   assert.equal(res.ok, false);
   assert.ok(res.errors.some((e) => e.includes('9b-dsl-s1') && e.includes('klinik')), res.errors.join('\n'));
 });
+
+test('ci-check fails when a 32-mutant report has only 31 witnessed', () => {
+  const stored = loadSynthetic();
+  const current = loadSynthetic();
+  stored.mutants.total = 32;
+  stored.mutants.witnessed = { n: 32, of: 32 };
+  current.mutants.total = 32;
+  current.mutants.witnessed = { n: 31, of: 32 };
+
+  const res = evaluateCiCheck({ stored, current });
+  assert.equal(res.ok, false);
+  assert.ok(
+    res.errors.some((e) => e.includes('31 of 32') && /witness/i.test(e)),
+    `Expected 31 of 32 witness error, got: ${res.errors.join('; ')}`,
+  );
+});
