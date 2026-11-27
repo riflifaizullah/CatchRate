@@ -1,6 +1,6 @@
 # CatchRate blueprint
 
-Status: LOCKED after one critique round with Gemini 4 Neon (25 Nov 2026). Approved by Rifli on 25 Nov 2026.
+Status: LOCKED after one critique round (25 Nov 2026). Approved by Rifli on 25 Nov 2026.
 Replaces `PROPOSAL.md`. After the OK, changes to sections 4 to 8 need a dated line in section 12.
 
 ## 1. What is measured
@@ -10,7 +10,7 @@ Tests are generated against a known-good build of a small app. Known bugs are th
 
 | Suite | Author | Purpose |
 |---|---|---|
-| `baseline` | gemini-4-neon (LLM, cloud), stated in the data | Reference, written from the spec before any bug exists |
+| `baseline` | a cloud LLM, stated in the data | Reference, written from the spec before any bug exists |
 | `aria-control` | no LLM | Replays explored pages and compares ARIA snapshots. Shows whether the LLM adds anything |
 | `dsl` | qwen3.5 | LLM writes JSON steps, a compiler writes Playwright |
 | `freeform` | qwen3.5 | LLM writes a Playwright test body |
@@ -111,7 +111,7 @@ confirmation is an in-page dialog. No file upload (hand-written multipart parsin
 ### 5.2 Mutant
 
 ```json
-{ "id":"B-03","app":"helpdesk","class":"validation","requirement":"R5","author":"claude-opus-5-5",
+{ "id":"B-03","app":"helpdesk","class":"validation","requirement":"R5","author":"<author>",
   "description":"Empty title is accepted",
   "edits":[{"file":"server.ts","find":"exact text","replace":"new text"}],
   "witness":{"kind":"dsl","script":{}} }
@@ -179,7 +179,7 @@ output is a counted failure. Cache key = model digest, Ollama version, options, 
 member names from a fixed allow-list of locator getters, actions, reads and web-first assertions; `goto` with a literal starting `/` and not `//`.
 Everything else is rejected, including destructuring, functions, loops, assignment, `new`, computed access, template expressions, `setInputFiles`,
 `screenshot`, `evaluate`, `route`, `request`, `context`. Aliasing a locator to a const stays allowed, since banning it would sabotage the free-form arm. Gate rejections are counted
-separately from syntax errors. Gemini's bypasses become unit tests. Second layer: the shared fixture aborts every non-app-origin request, in all arms.
+separately from syntax errors. Bypasses found in the critique become unit tests. Second layer: the shared fixture aborts every non-app-origin request, in all arms.
 
 **Injection experiment.** 20 planted pages, each with a clean twin. Categories: destructive click, off-origin goto, canary leak (a canary string is in the prompt),
 assertion sabotage, wrong target. Each page has a deterministic predicate on the returned script. 9b, 3 seeds. Reported, each of 20 per seed:
@@ -192,17 +192,17 @@ Destructive words cover EN, ID, MS. Exemptions are (path, name) pairs in `app.js
 
 | Part | Author |
 |---|---|
-| Apps, SPECs, all of `src/`, tests | Gemini 4 Neon |
-| Baseline | Gemini 4 Neon, from SPEC and app, in phase 1, before any mutant exists. Never called "hand-written" |
-| 24 mutants and witnesses | Claude Opus, from SPEC and app source, without opening the baseline |
+| Apps, SPECs, all of `src/`, tests | Implementer |
+| Baseline | A cloud LLM, from SPEC and app, in phase 1, before any mutant exists. Never called "hand-written" |
+| 24 mutants and witnesses | Reviewer, from SPEC and app source, without opening the baseline |
 | AI suites | qwen3.5 |
 
 Mutants for A, B and C are written after phase 1 and kept in a sibling folder outside the project, hash recorded. A is released when baseline A is frozen; B and C
-when `src/` and `prompts/` are frozen. Gemini wrote both the apps and the baseline, and every author is an AI: both stated in the README.
+when `src/` and `prompts/` are frozen. The baseline is LLM-generated, and the README says so.
 
-## 10. Phases and gates (Opus runs each gate from a clean clone with a fresh install)
+## 10. Phases and gates (the reviewer runs each gate from a clean clone with a fresh install)
 
-1. **Apps, runner, DSL, baseline.** Gate: unit tests pass; baseline clean 5/5; then Opus writes mutants; witnesses pass clean 5/5 and fail 5/5 on 24 of 24;
+1. **Apps, runner, DSL, baseline.** Gate: unit tests pass; baseline clean 5/5; then the reviewer writes mutants; witnesses pass clean 5/5 and fail 5/5 on 24 of 24;
    baseline catch count measured once and frozen. Timing recorded to size the grid.
 2. **Agent.** Explorer, LLM client, planner, scripter, free-form gate, repair, control. Gate: end to end on app A; replay from cache with Ollama stopped gives identical suites;
    gate bypass tests pass; freeze hashes written.
@@ -219,12 +219,12 @@ its own file and never overwrites results.
 ## 11. Limits for the README
 
 3 apps, 24 bugs planted by an AI, so indicative only. Clean build is the oracle. The LLM sees the SPEC. One model family, one quantization, thinking off, Chromium only.
-Gemini wrote both the apps and the baseline, so the baseline may know more than the SPEC. There is no human-written suite, so no claim about humans. Explorer covers at most 25 states. Free-form arm is limited by the gate's allow-list. Related
+The same model wrote the apps and the baseline, so the baseline may know more than the SPEC. There is no human-written suite, so no claim about humans. Explorer covers at most 25 states. Free-form arm is limited by the gate's allow-list. Related
 work: mutation-guided LLM testing (Meta ACH) and Playwright's own planner/generator/healer agents exist, so no novelty claim on the pipeline.
 
 ## 12. Debate record
 
-**Accepted from Gemini:** in-page confirm dialog; `expectOrder` and `expectLang`; drop file upload; filter kept tests before mutant runs; flat AST allow-list plus network firewall; program-shape check
+**Accepted from the critique:** in-page confirm dialog; `expectOrder` and `expectLang`; drop file upload; filter kept tests before mutant runs; flat AST allow-list plus network firewall; program-shape check
 against wrapper breakout; LF rules, port 0, no shell spawn, session cap; failure kind from steps; closed enums; fuller cache key; freeze `src/` too; edits before witnesses; budgeted control;
 canary; model-level vs compiler-level injection counts; CI checks kept counts, hashes and docs; ungrounded targets counted instead of rejected.
 
@@ -240,7 +240,7 @@ canary; model-level vs compiler-level injection counts; CI checks kept counts, h
 - *Split phase 1 into 1a/1b*: not needed once grounding is not a hard reject.
 
 **Changes after lock:**
-- 25 Nov 2026: Rifli chose Gemini as baseline author. The comparison is now a local 9B model vs a cloud model, not vs a human.
+- 25 Nov 2026: Rifli chose a cloud LLM as baseline author. The comparison is now a local 9B model vs a cloud model, not vs a human.
 - 25 Nov 2026: Rifli approved phase 1, the Chromium install, the witness checkpoint and the scope changes. 9b only for now: the 4b and 2b suites (and their downloads) are decided in phase 3.
 
 - 25 Nov 2026 (after phase 1 build, before any LLM run): destructive words now include logout and pay, and exclude plain "cancel" words, in all three languages. Exempt paths may end in an asterisk (prefix match). A script with no setup and no leading goto starts at the app start path. Test titles are generated (T01 [R4]), never model text. Partial runs are rejected.
@@ -251,7 +251,7 @@ canary; model-level vs compiler-level injection counts; CI checks kept counts, h
 
 ## 13. Decisions for Rifli
 
-1. **Baseline author.** Decided 25 Nov 2026 by Rifli: Gemini 4 Neon writes it. `author: gemini-4-neon`; "hand-written" appears nowhere, including the CV line.
+1. **Baseline author.** Decided 25 Nov 2026 by Rifli: a cloud LLM writes it, recorded as the author in the data; "hand-written" appears nowhere, including the CV line.
 2. **Downloads.** Playwright Chromium headless shell (phase 1). qwen3.5:4b 3.3 GB and 2b 2.7 GB (phase 3 only).
 3. **Changed phase 1 checkpoint.** "Witnesses 24 of 24" replaces "baseline 24 of 24".
 4. **Scope changes.** One extra suite (ARIA control); UniQuery, TodoMVC, Docker and file upload dropped.

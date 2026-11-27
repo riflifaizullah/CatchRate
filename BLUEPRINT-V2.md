@@ -30,7 +30,7 @@ v1. v2 changes how the agent writes tests.
 4. **Control plus AI.** Reported, not a new run: for each AI suite, mutants caught by `aria-control` OR the suite, per app. This answers
    "does the AI add anything on top of the script". No new budget claim: it is labelled as two suites combined (20 tests).
 
-Nothing in prompts or `src/` may name an app, a page, a label or a mutant. Generic wording only. Opus reviews every diff for this.
+Nothing in prompts or `src/` may name an app, a page, a label or a mutant. Generic wording only. The reviewer checks every diff for this.
 
 ## 3. Fresh held-out app D
 
@@ -41,8 +41,8 @@ cart with quantity and remove, coupon code with validation, shipping choice, tot
 and history. `SPEC.md` has 12 numbered requirements. `app.json` lists setups and destructive exemptions as for the other apps.
 
 Order, as in v1 section 9:
-1. Gemini writes app D, SPEC, app.json and baseline D (10 tests, author gemini-4-neon) and freezes baseline D.
-2. Opus writes 8 mutants for D with witnesses, without opening baseline D, sealed in `../CatchRate-sealed/v2/`, hash recorded here.
+1. The implementer writes app D, SPEC and app.json, the cloud LLM writes baseline D (10 tests), and baseline D is frozen.
+2. The reviewer writes 8 mutants for D with witnesses, without opening baseline D, sealed in `../CatchRate-sealed/v2/`, hash recorded here.
 3. D mutants stay sealed until every v2 suite and the v1-on-D suites are generated and `frozen-v2.json` is written.
 
 Reported groups: dev A (8), seen held-out B+C (16), fresh held-out D (8). The headline v2 claim uses D, and D is small, so it is
@@ -64,21 +64,21 @@ indicative only.
   `frozen-v2.json`, report check, ci-check against the stored v2 run. v1 stays reproducible from tag `v1`.
 - README and site show v1 and v2 side by side, both rendered from metrics files.
 
-## 6. Phases (Opus runs each gate from a clean state)
+## 6. Phases (the reviewer runs each gate from a clean state)
 
-1. **App D + baseline D** (Gemini). Gate: unit tests pass, baseline D clean 5/5, explorer runs on D, no file outside `apps/kedai`,
+1. **App D + baseline D** (implementer). Gate: unit tests pass, baseline D clean 5/5, explorer runs on D, no file outside `apps/kedai`,
    `suites/baseline/kedai.spec.ts`, its FROZEN entry and tests changes.
-2. **Mutants D** (Opus), sealed. Gate: witnesses 8 of 8 (clean 5/5, mutant 5/5) via `witness --dir`.
-3. **Agent v2** (Gemini), developed on app A only, tests first for every pure part (target mapping, transition derivation and diff,
+2. **Mutants D** (reviewer), sealed. Gate: witnesses 8 of 8 (clean 5/5, mutant 5/5) via `witness --dir`.
+3. **Agent v2** (implementer), developed on app A only, tests first for every pure part (target mapping, transition derivation and diff,
    action-prefix generation, union metric, data-driven groups). Gate: unit tests, end to end on A, replay from cache with Ollama
    blocked gives identical suites, no app-specific text in the diff.
-4. **Measure** (Opus + Gemini). Generate v2 grid and v1-on-D, write `frozen-v2.json`, unseal D, run matrix, render report, CI green.
+4. **Measure** (reviewer + implementer). Generate v2 grid and v1-on-D, write `frozen-v2.json`, unseal D, run matrix, render report, CI green.
    Then Rifli decides about going public.
 
 ## 7. Change log
 
-- 26 Nov 2026: written by Opus after the v1 results; approved by Rifli the same day.
-- 26 Nov 2026: phase 1 gate passed (35a27b4). Phase 2: 8 D mutants written by Opus from SPEC.md and server.ts, baseline D not opened,
+- 26 Nov 2026: written after the v1 results; approved by Rifli the same day.
+- 26 Nov 2026: phase 1 gate passed (35a27b4). Phase 2: 8 D mutants written from SPEC.md and server.ts, baseline D not opened,
   sealed in `../CatchRate-sealed/v2/`. edits.mjs sha256 e9f4f62268ea024af506f70d4db1e0662f65c091c194b8ebc4034e14b4089ac5, mutant files
   (hashMutantFiles) 51f1a8a32944060cd6ca905f215bd6c35c696915587a9d5e072b0d6fe68d7711. Witnesses 8 of 8. D-08's first witness had one
   step (DSL minimum is 2); a leading `expectText` was added to the witness, the edit was not changed.

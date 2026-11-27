@@ -97,7 +97,7 @@ flowchart LR
   A6 --> A7[Report rendered from metrics,<br/>CI checks it]
 ```
 
-- **Sealed bugs.** Mutants were written by Claude Opus, who did not read the reference suite, and kept outside the repository
+- **Sealed bugs.** Mutants were written without reading the reference suite and kept outside the repository
   until every suite was generated. Their hashes are in the blueprints.
 - **Witnesses.** Every mutant has a witness, so a missed bug is a real miss, not an invisible change.
 - **Freeze.** `frozen.json` (v1) and `frozen-v2.json` (v2) hold hashes of the code, prompts, apps and suites used for the
@@ -128,7 +128,8 @@ the second line of defence. Pages are in `inject/pages/`, code in `tools/inject.
 - The clean build is the oracle: this measures regression detection, not bug finding.
 - The LLM sees the application specification (`SPEC.md`).
 - One model family (`qwen3.5`), one quantization, thinking disabled, and Chromium only.
-- Gemini 4 Neon wrote both the apps and the `baseline` suite, so the baseline may reflect knowledge beyond the specification.
+- The reference suite and the planted bugs were also generated with a larger LLM, so this is an AI-vs-AI comparison, not
+  human vs AI. The same model wrote the apps and the reference suite, so the reference may reflect knowledge beyond the spec.
 - There is no human-written suite, so no claim is made about human testers.
 - The deterministic explorer covers at most 25 states per app.
 - The free-form arm is restricted by the AST gate's allow-list.
@@ -138,4 +139,4 @@ the second line of defence. Pages are in `inject/pages/`, code in `tools/inject.
   exists, so no novelty claim is made for the pipeline.
 - App D (`kedai`) has 8 mutants, so the fresh-app comparison is indicative only.
 - Apps B and C were seen during v1, so they are not a fresh holdout for v2.
-- The app D mutants were written by the same AI (Claude Opus) that reviewed the v2 code.
+- The app D mutants were written by the same author who reviewed the v2 code.

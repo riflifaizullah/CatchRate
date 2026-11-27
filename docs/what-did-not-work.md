@@ -87,7 +87,7 @@ All v2 prompt iterations were run strictly on `tasklist` against the clean app (
 ## v2 freeze written before the matrix could use it (27 Nov 2026)
 
 `frozen-v2.json` was written (6fe52b1), then it turned out `node src/cli.ts matrix` always verified `frozen.json`, the v1 record, so
-it refused to run v2 suites on held-out mutants. Opus added `--freeze <file>` to the `matrix` and `metrics` commands (default unchanged,
+it refused to run v2 suites on held-out mutants. `--freeze <file>` was added to the `matrix` and `metrics` commands (default unchanged,
 test in `test/review4.test.ts`) and refroze. No matrix run had happened and the D mutants were still sealed, so no result was seen
 before the change.
 

@@ -98,21 +98,13 @@ Offline replay, the full measurement with Ollama, and the CI steps: [docs/reprod
 | `docs/` | [How it works](docs/how-it-works.md), [all results](docs/results.md), [what did not work](docs/what-did-not-work.md), [reproduce](docs/reproduce.md) |
 | `BLUEPRINT.md`, `BLUEPRINT-V2.md` | The design records written before each version was built |
 
-## Who wrote what
-
-Every author here is an AI, and that is part of the experiment's honesty:
-
-- **Gemini 4 Neon** wrote the apps, their specs, the runner and compiler (`src/`), the unit tests and the reference `baseline`
-  suite (from the spec, before any bug existed).
-- **Claude Opus** designed both versions, wrote the 32 planted bugs and their witnesses without reading the baseline, reviewed
-  every phase, and made the review fixes listed in [docs/what-did-not-work.md](docs/what-did-not-work.md).
-- **qwen3.5** (9b, 4b and 2b, run locally with Ollama) wrote the AI test suites.
-
 ## Limits
 
 - Four small apps and 32 AI-planted bugs: the numbers are indicative, not general.
 - The clean build is the oracle, so this measures regression detection, not bug finding.
-- One model family, one quantization, Chromium only. The reference suite was written by the same AI that wrote the apps.
+- One model family, one quantization, Chromium only.
+- The reference suite and the planted bugs were also generated with a larger LLM, so this is an AI-vs-AI comparison, not
+  human vs AI.
 
 The full list is in [docs/how-it-works.md#limits](docs/how-it-works.md#limits).
 
